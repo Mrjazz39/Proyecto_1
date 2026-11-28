@@ -1,56 +1,36 @@
-<!DOCTYPE html>
-<html lang="es">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Inicio - Mis Recetas</title>
-</head>
+{% extends 'base.html' %}
 
-<body>
+{% block titulo %}Inicio - Mis Recetas{% endblock %}
 
-    <header>
-        <h1>Mis Recetas</h1>
-        <p>Bienvenido a tu sistema de gestión de recetas.</p>
-    </header>
+{% block contenido %}
 
-    <main>
+<section>
+    <h2>Bienvenido a Mis Recetas</h2>
 
-        <section>
-            <h2>Panel principal</h2>
+    <p>
+        Desde esta aplicación puedes guardar, consultar,
+        modificar y organizar tus recetas de cocina.
+    </p>
 
-            <p>
-                Desde aquí puedes administrar tus recetas de cocina.
-                Selecciona la opción que deseas realizar.
-            </p>
-        </section>
+    <p>
+        Mantén todas tus preparaciones favoritas
+        en un solo lugar.
+    </p>
+</section>
 
-        <section>
-            <h2>Gestión de recetas</h2>
+<section>
+    <h2>Panel principal</h2>
 
-            <nav>
-                <ul>
-                    <li>
-                        <a href="{{ url_for('listar') }}">
-                            Listar recetas
-                        </a>
-                    </li>
+    <p>¿Qué deseas hacer?</p>
 
-                    <li>
-                        <a href="{{ url_for('agregar') }}">
-                            Agregar receta
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-        </section>
+    <a href="{{ url_for('listar') }}" class="boton">
+        Ver recetas
+    </a>
 
-    </main>
+    <a href="{{ url_for('agregar') }}" class="boton">
+        Agregar receta
+    </a>
+</section>
 
-    <footer>
-        <p>Mis Recetas - Sistema de gestión de recetas</p>
-    </footer>
-
-</body>
-
-</html>
+{% endblock %}

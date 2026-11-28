@@ -1,0 +1,39 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Detalle de receta{% endblock %}
+
+{% block contenido %}
+
+<h2>{{ receta.nombre }}</h2>
+
+<div class="tarjeta">
+
+    <h3>Descripción</h3>
+    <p>{{ receta.descripcion }}</p>
+
+    <h3>Ingredientes</h3>
+    <p style="white-space: pre-line;">{{ receta.ingredientes }}</p>
+
+    <h3>Preparación</h3>
+    <p style="white-space: pre-line;">{{ receta.preparacion }}</p>
+
+    <h3>Información de la receta</h3>
+
+    <p><strong>Categoría:</strong> {{ receta.categoria }}</p>
+
+    <p><strong>Tiempo de preparación:</strong> {{ receta.tiempo }}</p>
+
+    <p><strong>Dificultad:</strong> {{ receta.dificultad }}</p>
+
+</div>
+
+<a href="{{ url_for('editar', id=receta.id) }}" class="boton">
+    Editar receta
+</a>
+
+<a href="{{ url_for('listar') }}" class="boton">
+    Volver a las recetas
+</a>
+
+{% endblock %}

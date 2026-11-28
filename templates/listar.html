@@ -1,0 +1,63 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Lista de recetas{% endblock %}
+
+{% block contenido %}
+
+<h2>Mis recetas de cocina</h2>
+
+<a href="{{ url_for('agregar') }}" class="boton">
+    Agregar nueva receta
+</a>
+
+<hr>
+
+{% if recetas %}
+
+    {% for receta in recetas %}
+
+        <div class="tarjeta">
+
+            <h3>{{ receta.nombre }}</h3>
+
+            <p>{{ receta.descripcion }}</p>
+
+            <p><strong>Categoría:</strong> {{ receta.categoria }}</p>
+
+            <p><strong>Tiempo:</strong> {{ receta.tiempo }}</p>
+
+            <p><strong>Dificultad:</strong> {{ receta.dificultad }}</p>
+
+            <a href="{{ url_for('detalle', id=receta.id) }}" class="boton">
+                Ver detalles
+            </a>
+
+            <a href="{{ url_for('editar', id=receta.id) }}" class="boton">
+                Editar
+            </a>
+
+            <form action="{{ url_for('eliminar', id=receta.id) }}"
+                  method="POST"
+                  style="display:inline;"
+                  onsubmit="return confirm('¿Estás seguro de eliminar esta receta?');">
+
+                <button type="submit" class="eliminar">
+                    Eliminar
+                </button>
+
+            </form>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>Todavía no hay recetas registradas.</p>
+
+    <p>¡Agrega tu primera receta!</p>
+
+{% endif %}
+
+{% endblock %}
