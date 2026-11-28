@@ -1,0 +1,159 @@
+@import url('variables.css');
+@import url('base.css');
+@import url('layout.css');
+@import url('componentes.css');
+@import url('responsive.css');
+
+/* Sección principal */
+main > section:first-child {
+    position: relative;
+    padding: var(--spacing-2xl);
+    background: radial-gradient(
+        ellipse at 80% 20%,
+        rgba(255, 87, 34, 0.12),
+        transparent 55%
+    );
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+}
+
+/* Título destacado */
+main > section:first-child h2 {
+    font-size: var(--font-3xl);
+    max-width: 700px;
+    background: var(--gradient-text);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Texto principal */
+main > section:first-child p {
+    max-width: 650px;
+    font-size: var(--font-lg);
+    line-height: 1.8;
+}
+
+/* Segunda sección */
+main > section:nth-child(2) {
+    padding: var(--spacing-xl);
+    background: rgba(20, 20, 20, 0.5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+}
+
+/* Iconos de características */
+.feature-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    background: rgba(255, 87, 34, 0.12);
+    color: var(--color-secondary);
+    font-size: var(--font-xl);
+    border: 1px solid rgba(255, 87, 34, 0.2);
+}
+
+/* Sección de características */
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-lg);
+}
+
+.feature-item {
+    padding: var(--spacing-lg);
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-glow);
+}
+
+/* Testimonios */
+.testimonials {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-lg);
+}
+
+.testimonial-card {
+    padding: var(--spacing-lg);
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-glow);
+}
+
+.testimonial-card p {
+    font-style: italic;
+}
+
+.testimonial-author {
+    color: var(--color-secondary);
+    font-weight: 600;
+    margin-top: var(--spacing-md);
+}
+
+/* Logo principal */
+.logo-chef {
+    display: block;
+    width: 230px;
+    height: auto;
+    margin: 0 auto 10px;
+    object-fit: contain;
+}
+
+/* Decoración del encabezado */
+.decoracion-remy {
+    position: absolute;
+    top: 15px;
+    right: 5%;
+    width: 110px;
+    height: auto;
+    object-fit: contain;
+    z-index: 2;
+}
+
+/* Decoración inferior */
+.decoracion-pan,
+.decoracion-tacos {
+    position: fixed;
+    bottom: 15px;
+    width: 145px;
+    height: auto;
+    object-fit: contain;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+.decoracion-pan {
+    right: 15px;
+}
+
+.decoracion-tacos {
+    left: 15px;
+}
+
+/* Mantener el contenido por encima de las decoraciones */
+header,
+nav,
+main,
+footer {
+    position: relative;
+    z-index: 1;
+}

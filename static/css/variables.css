@@ -1,0 +1,64 @@
+:root {
+    /* Colores principales */
+    --color-background: #080808;
+    --color-surface: #101010;
+    --color-card: #141414;
+    --color-card-hover: #1B1B1B;
+
+    --color-primary: #FF5722;
+    --color-secondary: #FF9800;
+    --color-accent: #FFC107;
+
+    --color-text: #FFFFFF;
+    --color-text-secondary: #B3B3B3;
+    --color-text-muted: #777777;
+
+    --color-border: rgba(255, 255, 255, 0.08);
+    --color-border-hover: rgba(255, 152, 0, 0.4);
+
+    --color-success: #22C55E;
+    --color-danger: #EF4444;
+
+    /* Degradados */
+    --gradient-primary: linear-gradient(135deg, #FF5722, #FF9800);
+    --gradient-text: linear-gradient(90deg, #FF5722, #FF9800, #FFC107);
+
+    /* Tipografía */
+    --font-primary: 'Inter', 'Segoe UI', sans-serif;
+
+    --font-xs: 0.75rem;
+    --font-sm: 0.875rem;
+    --font-base: 1rem;
+    --font-lg: 1.125rem;
+    --font-xl: 1.5rem;
+    --font-2xl: 2rem;
+    --font-3xl: 3rem;
+    --font-4xl: 3.75rem;
+
+    /* Espaciados */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --spacing-2xl: 4rem;
+
+    /* Bordes */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+    --radius-full: 999px;
+
+    /* Sombras y resplandores */
+    --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.35);
+    --shadow-glow: 0 0 25px rgba(255, 87, 34, 0.20);
+    --shadow-glow-hover: 0 0 35px rgba(255, 87, 34, 0.35);
+
+    /* Transiciones */
+    --transition: all 0.3s ease;
+
+    /* Dimensiones */
+    --container-width: 1200px;
+    --navbar-height: 80px;
+}

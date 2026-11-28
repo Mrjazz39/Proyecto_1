@@ -1,110 +1,43 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>{% block titulo %}Mis Recetas{% endblock %}</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background-color: #f5f5f5;
-            color: #333;
-        }
-
-        header {
-            background-color: #276749;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-
-        nav {
-            background-color: #1f5139;
-            padding: 15px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 15px;
-            font-weight: bold;
-        }
-
-        nav a:hover {
-            color: #b7e4c7;
-        }
-
-        main {
-            max-width: 1000px;
-            margin: 30px auto;
-            padding: 20px;
-            background-color: white;
-            border-radius: 8px;
-        }
-
-        h2 {
-            color: #276749;
-        }
-
-        input, textarea, select {
-            width: 100%;
-            padding: 10px;
-            margin: 8px 0 15px;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-
-        button, .boton {
-            background-color: #276749;
-            color: white;
-            padding: 10px 18px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        button:hover, .boton:hover {
-            background-color: #1f5139;
-        }
-
-        .eliminar {
-            background-color: #c0392b;
-        }
-
-        .eliminar:hover {
-            background-color: #922b21;
-        }
-
-        .tarjeta {
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 15px;
-        }
-
-        footer {
-            background-color: #276749;
-            color: white;
-            text-align: center;
-            padding: 15px;
-            margin-top: 30px;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
 </head>
 
 <body>
 
-    <header>
-        <h1>Mis Recetas</h1>
-        <p>Tu espacio para organizar tus recetas favoritas</p>
-    </header>
+    <img
+    src="{{ url_for('static', filename='img/pan.png') }}"
+    alt=""
+    class="decoracion-pan"
+>
+
+<img
+    src="{{ url_for('static', filename='img/tacos.png') }}"
+    alt=""
+    class="decoracion-tacos"
+>
+
+   <header>
+    <img
+        src="{{ url_for('static', filename='img/chefsito.png') }}"
+        alt="Mis Recetas"
+        class="logo-chef"
+    >
+
+    <p>Tu espacio para organizar tus recetas favoritas</p>
+
+    <img
+        src="{{ url_for('static', filename='img/remy.png') }}"
+        alt=""
+        class="decoracion-remy"
+    >
+</header>
 
     <nav>
         <a href="{{ url_for('index') }}">Inicio</a>
