@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inicio - Mis Recetas</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Mis Recetas</h1>
+        <p>Bienvenido a tu sistema de gestión de recetas.</p>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Panel principal</h2>
+
+            <p>
+                Desde aquí puedes administrar tus recetas de cocina.
+                Selecciona la opción que deseas realizar.
+            </p>
+        </section>
+
+        <section>
+            <h2>Gestión de recetas</h2>
+
+            <nav>
+                <ul>
+                    <li>
+                        <a href="{{ url_for('listar') }}">
+                            Listar recetas
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('agregar') }}">
+                            Agregar receta
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Mis Recetas - Sistema de gestión de recetas</p>
+    </footer>
+
+</body>
+
+</html>
