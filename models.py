@@ -14,3 +14,5 @@ class Receta(db.Model):
     categoria = db.Column(db.String(50), nullable=False)
     tiempo = db.Column(db.String(50), nullable=False)
     dificultad = db.Column(db.String(30), nullable=False)
+
+

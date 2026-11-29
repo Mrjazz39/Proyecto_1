@@ -3,47 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <title>{% block titulo %}Mis Recetas{% endblock %}</title>
-
     <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
 </head>
 
 <body>
 
-    <img
-    src="{{ url_for('static', filename='img/pan.png') }}"
-    alt=""
-    class="decoracion-pan"
->
+    <!-- Decoraciones flotantes -->
+    <img src="{{ url_for('static', filename='img/pan.png') }}" alt="" class="decoracion-pan flotar">
+    <img src="{{ url_for('static', filename='img/tacos.png') }}" alt="" class="decoracion-tacos flotar">
 
-<img
-    src="{{ url_for('static', filename='img/tacos.png') }}"
-    alt=""
-    class="decoracion-tacos"
->
-
-   <header>
-    <img
-        src="{{ url_for('static', filename='img/chefsito.png') }}"
-        alt="Mis Recetas"
-        class="logo-chef"
-    >
-
-    <p>Tu espacio para organizar tus recetas favoritas</p>
-
-    <img
-        src="{{ url_for('static', filename='img/remy.png') }}"
-        alt=""
-        class="decoracion-remy"
-    >
-</header>
+    <header>
+        <div class="header-content">
+            <img src="{{ url_for('static', filename='img/chefsito.png') }}" alt="Mis Recetas" class="logo-chef">
+            <p>Tu espacio para organizar tus recetas favoritas</p>
+        </div>
+        <img src="{{ url_for('static', filename='img/remy.png') }}" alt="" class="decoracion-remy flotar">
+    </header>
 
     <nav>
         <a href="{{ url_for('index') }}">Inicio</a>
         <a href="{{ url_for('listar') }}">Ver recetas</a>
         <a href="{{ url_for('agregar') }}">Agregar receta</a>
     </nav>
+
+    <div class="container" style="margin-top: 20px;">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
 
     <main>
         {% block contenido %}

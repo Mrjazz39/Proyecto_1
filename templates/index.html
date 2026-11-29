@@ -1,36 +1,35 @@
-
 {% extends 'base.html' %}
 
 {% block titulo %}Inicio - Mis Recetas{% endblock %}
 
 {% block contenido %}
 
-<section>
-    <h2>Bienvenido a Mis Recetas</h2>
+<section style="display: flex; align-items: center; justify-content: space-between; gap: 40px; min-height: 60vh;">
+    
+    <div style="flex: 1;">
+        <h2 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px;">
+            Descubre <br>
+            <span style="color: var(--color-secondary);">Recetas Simples,</span><br>
+            Deliciosas y Rápidas.
+        </h2>
+        <p style="font-size: 1.2rem; max-width: 500px; margin-bottom: 30px;">
+            Bienvenido a Chefsito. Organiza, guarda y encuentra todas tus preparaciones favoritas en un solo lugar, con un diseño hecho para cocineros.
+        </p>
+        
+        <div style="display: flex; gap: 15px;">
+            <a href="{{ url_for('listar') }}" class="boton">Ver recetas</a>
+            <a href="{{ url_for('agregar') }}" class="boton boton-secundario">Agregar receta</a>
+        </div>
+    </div>
 
-    <p>
-        Desde esta aplicación puedes guardar, consultar,
-        modificar y organizar tus recetas de cocina.
-    </p>
+    <!-- Aquí puedes poner una imagen grande de comida si tienes una, 
+         o usar un gradiente bonito como placeholder -->
+    <div style="flex: 1; display: flex; justify-content: center;">
+        <div style="width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(255,87,34,0.2) 0%, transparent 70%); display: flex; align-items: center; justify-content: center; border: 2px dashed rgba(255, 152, 0, 0.3);">
+            <span style="font-size: 8rem; filter: drop-shadow(0 0 20px rgba(255,152,0,0.4));">🥘</span>
+        </div>
+    </div>
 
-    <p>
-        Mantén todas tus preparaciones favoritas
-        en un solo lugar.
-    </p>
-</section>
-
-<section>
-    <h2>Panel principal</h2>
-
-    <p>¿Qué deseas hacer?</p>
-
-    <a href="{{ url_for('listar') }}" class="boton">
-        Ver recetas
-    </a>
-
-    <a href="{{ url_for('agregar') }}" class="boton">
-        Agregar receta
-    </a>
 </section>
 
 {% endblock %}

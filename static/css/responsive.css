@@ -1,6 +1,9 @@
+/* =========================================
+   DISEÑO RESPONSIVO (TABLETS Y MÓVILES)
+   ========================================= */
+
 /* Tablets */
 @media (max-width: 1024px) {
-
     :root {
         --font-3xl: 2.5rem;
         --font-4xl: 3rem;
@@ -9,18 +12,32 @@
     .grid,
     .features,
     .testimonials,
-    .pricing-grid {
+    .pricing-grid,
+    .grid-recetas {
         grid-template-columns: repeat(2, 1fr);
     }
 
     main {
         width: min(100% - 32px, var(--container-width));
     }
+
+    /* Ajuste proporcional de imágenes para Tablets */
+    .logo-chef {
+        width: 240px;
+    }
+    .decoracion-remy {
+        width: 130px;
+        right: 3%;
+    }
+    .decoracion-pan,
+    .decoracion-tacos {
+        width: 260px;
+        opacity: 0.25; /* Un poco más sutiles */
+    }
 }
 
-/* Dispositivos móviles */
+/* Dispositivos móviles (Celulares) */
 @media (max-width: 768px) {
-
     :root {
         --font-3xl: 2rem;
         --font-2xl: 1.65rem;
@@ -51,10 +68,12 @@
         padding: var(--spacing-lg);
     }
 
+    /* Grillas a 1 columna */
     .grid,
     .features,
     .testimonials,
-    .pricing-grid {
+    .pricing-grid,
+    .grid-recetas {
         grid-template-columns: 1fr;
     }
 
@@ -75,11 +94,55 @@
     footer {
         padding: var(--spacing-lg) 15px;
     }
+
+    /* El header de la lista (Título y botón de agregar) se apila */
+    .header-listar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    /* Ajuste proporcional de imágenes para Celulares */
+    .logo-chef {
+        width: 200px;
+    }
+    .decoracion-remy {
+        width: 90px;
+        right: 10px;
+        top: 10px;
+    }
+    .decoracion-pan,
+    .decoracion-tacos {
+        width: 180px;
+        bottom: -20px;
+        opacity: 0.15; /* Muy sutiles para no molestar al leer */
+    }
+    
+    /* Ajustamos el fondo de la bienvenida en el index */
+    section[style*="display: flex"] {
+        flex-direction: column !important;
+        text-align: center;
+    }
+    section[style*="display: flex"] h2 {
+        font-size: 2.2rem !important;
+    }
+    section[style*="display: flex"] p {
+        margin: 0 auto 20px auto !important;
+    }
+    section[style*="display: flex"] div[style*="display: flex"] {
+        justify-content: center !important;
+    }
+    section[style*="display: flex"] div[style*="width: 400px"] {
+        width: 250px !important;
+        height: 250px !important;
+    }
+    section[style*="display: flex"] span {
+        font-size: 5rem !important;
+    }
 }
 
 /* Móviles pequeños */
 @media (max-width: 480px) {
-
     :root {
         --font-3xl: 1.75rem;
         --font-2xl: 1.4rem;
@@ -101,7 +164,7 @@
         padding: var(--spacing-md);
     }
 
-    .tarjeta {
+    .tarjeta, .tarjeta-receta {
         padding: var(--spacing-md);
     }
 
@@ -114,42 +177,17 @@
         padding: 11px 15px;
         font-size: var(--font-xs);
     }
-}
 
-/* Ajustes de imágenes en móviles */
-@media (max-width: 768px) {
-
+    /* Imágenes aún más pequeñas */
     .logo-chef {
-        width: 180px;
+        width: 170px;
     }
-
     .decoracion-remy {
-        width: 75px;
-        right: 10px;
-        top: 10px;
+        width: 70px;
     }
-
     .decoracion-pan,
     .decoracion-tacos {
-        width: 85px;
-        bottom: 5px;
-        opacity: 0.65;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .logo-chef {
-        width: 155px;
-    }
-
-    .decoracion-remy {
-        width: 55px;
-    }
-
-    .decoracion-pan,
-    .decoracion-tacos {
-        width: 65px;
-        opacity: 0.45;
+        width: 130px;
+        opacity: 0.1;
     }
 }

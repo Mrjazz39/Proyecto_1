@@ -108,4 +108,71 @@ footer p {
     color: var(--color-text-muted);
     font-size: var(--font-sm);
     margin: 0;
+}/* =========================================
+   TAMAÑO E INTEGRACIÓN DE LAS IMÁGENES
+   ========================================= */
+.logo-chef {
+    display: block;
+    width: 320px !important; /* !important fuerza el cambio */
+    height: auto;
+    margin: 0 auto 15px;
+    object-fit: contain;
+    filter: drop-shadow(0px 15px 30px rgba(255, 87, 34, 0.5)) !important; 
+}
+
+.decoracion-remy {
+    position: absolute;
+    top: 20px;
+    right: 5%;
+    width: 190px !important;
+    height: auto;
+    object-fit: contain;
+    z-index: 2;
+    opacity: 0.9;
+}
+
+.decoracion-pan,
+.decoracion-tacos {
+    position: fixed;
+    width: 380px !important;
+    height: auto;
+    object-fit: contain;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35 !important; 
+    filter: blur(3px) drop-shadow(0px 0px 40px rgba(255, 152, 0, 0.3)) !important;
+    transition: all 0.5s ease;
+}
+
+.decoracion-pan {
+    bottom: -60px;
+    right: -60px;
+    transform: rotate(-10deg);
+}
+
+.decoracion-tacos {
+    bottom: -70px;
+    left: -70px;
+    transform: rotate(15deg);
+}
+
+/* Mejoramos la barra de navegación con efecto de cristal */
+nav {
+    background: rgba(8, 8, 8, 0.6) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Hacemos que las imágenes de decoración floten */
+.flotar {
+    animation: flotarAnimacion 4s ease-in-out infinite;
+}
+
+@keyframes flotarAnimacion {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
 }

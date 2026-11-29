@@ -1,103 +1,60 @@
-
 {% extends 'base.html' %}
 
 {% block titulo %}Formulario de receta{% endblock %}
 
 {% block contenido %}
 
-{% if receta is defined %}
-    <h2>Editar receta</h2>
-{% else %}
-    <h2>Agregar nueva receta</h2>
-{% endif %}
-
-<form method="POST"
-      action="{{ url_for('editar', id=receta.id) if receta is defined else url_for('agregar') }}">
-
-    <label>Nombre de la receta:</label>
-    <input type="text" name="nombre"
-           value="{{ receta.nombre if receta is defined else '' }}"
-           required>
-
-    <label>Descripción:</label>
-    <textarea name="descripcion" rows="3" required>{{ receta.descripcion if receta is defined else '' }}</textarea>
-
-    <label>Ingredientes:</label>
-    <textarea name="ingredientes" rows="5" required>{{ receta.ingredientes if receta is defined else '' }}</textarea>
-
-    <label>Preparación:</label>
-    <textarea name="preparacion" rows="5" required>{{ receta.preparacion if receta is defined else '' }}</textarea>
-
-    <label>Categoría:</label>
-    <select name="categoria" required>
-
-        <option value="">Selecciona una categoría</option>
-
-        <option value="Desayuno"
-        {% if receta is defined and receta.categoria == 'Desayuno' %}selected{% endif %}>
-            Desayuno
-        </option>
-
-        <option value="Almuerzo"
-        {% if receta is defined and receta.categoria == 'Almuerzo' %}selected{% endif %}>
-            Almuerzo
-        </option>
-
-        <option value="Cena"
-        {% if receta is defined and receta.categoria == 'Cena' %}selected{% endif %}>
-            Cena
-        </option>
-
-        <option value="Postre"
-        {% if receta is defined and receta.categoria == 'Postre' %}selected{% endif %}>
-            Postre
-        </option>
-
-        <option value="Bebida"
-        {% if receta is defined and receta.categoria == 'Bebida' %}selected{% endif %}>
-            Bebida
-        </option>
-
-    </select>
-
-    <label>Tiempo de preparación:</label>
-    <input type="text" name="tiempo"
-           placeholder="Ejemplo: 30 minutos"
-           value="{{ receta.tiempo if receta is defined else '' }}"
-           required>
-
-    <label>Dificultad:</label>
-    <select name="dificultad" required>
-
-        <option value="">Selecciona la dificultad</option>
-
-        <option value="Fácil"
-        {% if receta is defined and receta.dificultad == 'Fácil' %}selected{% endif %}>
-            Fácil
-        </option>
-
-        <option value="Media"
-        {% if receta is defined and receta.dificultad == 'Media' %}selected{% endif %}>
-            Media
-        </option>
-
-        <option value="Difícil"
-        {% if receta is defined and receta.dificultad == 'Difícil' %}selected{% endif %}>
-            Difícil
-        </option>
-
-    </select>
-
+<div style="max-width: 800px; margin: 0 auto;">
     {% if receta is defined %}
-        <button type="submit">Guardar cambios</button>
+        <h2>Editar receta</h2>
     {% else %}
-        <button type="submit">Guardar receta</button>
+        <h2>Agregar nueva receta</h2>
     {% endif %}
 
-    <a href="{{ url_for('listar') }}" class="boton">
-        Cancelar
-    </a>
+    <form method="POST" action="{{ url_for('editar', id=receta.id) if receta is defined else url_for('agregar') }}">
+        
+        <label>Nombre de la receta:</label>
+        <input type="text" name="nombre" value="{{ receta.nombre if receta is defined else '' }}" required>
 
-</form>
+        <label>Descripción:</label>
+        <textarea name="descripcion" rows="3" required>{{ receta.descripcion if receta is defined else '' }}</textarea>
+
+        <label>Ingredientes:</label>
+        <textarea name="ingredientes" rows="5" required>{{ receta.ingredientes if receta is defined else '' }}</textarea>
+
+        <label>Preparación:</label>
+        <textarea name="preparacion" rows="5" required>{{ receta.preparacion if receta is defined else '' }}</textarea>
+
+        <label>Categoría:</label>
+        <select name="categoria" required>
+            <option value="">Selecciona una categoría</option>
+            <option value="Desayuno" {% if receta is defined and receta.categoria == 'Desayuno' %}selected{% endif %}>Desayuno</option>
+            <option value="Almuerzo" {% if receta is defined and receta.categoria == 'Almuerzo' %}selected{% endif %}>Almuerzo</option>
+            <option value="Cena" {% if receta is defined and receta.categoria == 'Cena' %}selected{% endif %}>Cena</option>
+            <option value="Postre" {% if receta is defined and receta.categoria == 'Postre' %}selected{% endif %}>Postre</option>
+            <option value="Bebida" {% if receta is defined and receta.categoria == 'Bebida' %}selected{% endif %}>Bebida</option>
+        </select>
+
+        <label>Tiempo de preparación:</label>
+        <input type="text" name="tiempo" placeholder="Ejemplo: 30 minutos" value="{{ receta.tiempo if receta is defined else '' }}" required>
+
+        <label>Dificultad:</label>
+        <select name="dificultad" required>
+            <option value="">Selecciona la dificultad</option>
+            <option value="Fácil" {% if receta is defined and receta.dificultad == 'Fácil' %}selected{% endif %}>Fácil</option>
+            <option value="Media" {% if receta is defined and receta.dificultad == 'Media' %}selected{% endif %}>Media</option>
+            <option value="Difícil" {% if receta is defined and receta.dificultad == 'Difícil' %}selected{% endif %}>Difícil</option>
+        </select>
+
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            {% if receta is defined %}
+                <button type="submit">Guardar cambios</button>
+            {% else %}
+                <button type="submit">Guardar receta</button>
+            {% endif %}
+            <a href="{{ url_for('listar') }}" class="boton boton-secundario">Cancelar</a>
+        </div>
+    </form>
+</div>
 
 {% endblock %}
