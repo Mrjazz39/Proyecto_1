@@ -9,7 +9,7 @@ RUTA_JSON = Path(__file__).parent / "data" / "recetas.json"
 
 
 def normalizar(texto):
-    return texto.strip().casefold()
+    return str(texto).strip().casefold()
 
 
 def importar_recetas():
@@ -25,6 +25,7 @@ def importar_recetas():
         return
 
     agregadas = 0
+    actualizadas = 0
     omitidas = 0
     errores = []
 
@@ -34,8 +35,8 @@ def importar_recetas():
             for categoria in Categoria.query.all()
         }
 
-        nombres_existentes = {
-            normalizar(receta.nombre)
+        recetas_existentes = {
+            normalizar(receta.nombre): receta
             for receta in Receta.query.all()
         }
 
@@ -53,16 +54,25 @@ def importar_recetas():
                     raise ValueError("Faltan campos obligatorios.")
 
                 categoria = categorias.get(normalizar(datos["categoria"]))
+
                 if categoria is None:
                     raise ValueError(
-                        f"La categoría '{datos['categoria']}' no existe en la base de datos."
+                        f"La categoría '{datos['categoria']}' no existe."
                     )
 
                 nombre = datos["nombre"].strip()
                 clave_nombre = normalizar(nombre)
+                imagen = str(datos.get("imagen") or "").strip()
 
-                if clave_nombre in nombres_existentes:
-                    omitidas += 1
+                receta_existente = recetas_existentes.get(clave_nombre)
+
+                if receta_existente:
+                    if imagen and receta_existente.imagen != imagen:
+                        receta_existente.imagen = imagen
+                        actualizadas += 1
+                    else:
+                        omitidas += 1
+
                     continue
 
                 receta = Receta(
@@ -72,11 +82,12 @@ def importar_recetas():
                     preparacion=datos["preparacion"].strip(),
                     tiempo=str(datos["tiempo"]).strip(),
                     dificultad=datos["dificultad"].strip(),
+                    imagen=imagen or None,
                     categoria_id=categoria.id
                 )
 
                 db.session.add(receta)
-                nombres_existentes.add(clave_nombre)
+                recetas_existentes[clave_nombre] = receta
                 agregadas += 1
 
             except (ValueError, TypeError, KeyError) as error:
@@ -92,7 +103,8 @@ def importar_recetas():
         print("\n===== RESULTADO DE LA IMPORTACIÓN =====")
         print(f"Recetas leídas: {len(recetas)}")
         print(f"Recetas agregadas: {agregadas}")
-        print(f"Recetas omitidas (ya existentes): {omitidas}")
+        print(f"Recetas actualizadas: {actualizadas}")
+        print(f"Recetas omitidas: {omitidas}")
 
         if errores:
             print(f"Registros con errores: {len(errores)}")
@@ -100,10 +112,15 @@ def importar_recetas():
                 print(f"- {error}")
 
         print("\n===== TOTAL POR CATEGORÍA =====")
+
         for nombre_categoria in ["Desayuno", "Almuerzo", "Cena", "Postre", "Bebida"]:
             categoria = categorias.get(normalizar(nombre_categoria))
+
             if categoria:
-                total = Receta.query.filter_by(categoria_id=categoria.id).count()
+                total = Receta.query.filter_by(
+                    categoria_id=categoria.id
+                ).count()
+
                 print(f"{nombre_categoria}: {total}")
 
 

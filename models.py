@@ -23,6 +23,7 @@ class Receta(db.Model):
     preparacion = db.Column(db.Text, nullable=False)
     tiempo = db.Column(db.String(50), nullable=False)
     dificultad = db.Column(db.String(30), nullable=False)
+    imagen = db.Column(db.String(500), nullable=True)
 
     # Clave foránea
     categoria_id = db.Column(

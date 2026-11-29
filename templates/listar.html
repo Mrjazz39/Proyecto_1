@@ -43,7 +43,11 @@
             <div class="tarjeta-receta">
 
                 <div class="card-imagen">
-                    <span class="icono-plato">🍲</span>
+                    <img
+                        src="{{ url_for('static', filename='img/comida.jpg') }}"
+                        alt="{{ receta.nombre }}"
+                        loading="lazy"
+                    >
                 </div>
 
                 <div class="card-contenido">
