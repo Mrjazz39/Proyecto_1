@@ -1,4 +1,5 @@
-/* Botones generales */
+/* BOTONES */
+
 .boton,
 button {
     display: inline-flex;
@@ -16,7 +17,6 @@ button {
     transition: all 0.3s ease;
 }
 
-/* Efecto de los botones */
 .boton:hover,
 button:hover {
     transform: translateY(-3px);
@@ -24,7 +24,6 @@ button:hover {
     filter: brightness(1.1);
 }
 
-/* Botón secundario */
 .boton-secundario {
     background: transparent;
     border: 1px solid var(--color-border);
@@ -36,12 +35,11 @@ button:hover {
     background: rgba(255, 87, 34, 0.08);
 }
 
-/* Botón de eliminación */
 .eliminar {
+    padding: 12px 18px;
     background: rgba(239, 68, 68, 0.12);
     color: #FF6B6B;
     border: 1px solid rgba(239, 68, 68, 0.25);
-    padding: 12px 18px;
 }
 
 .eliminar:hover {
@@ -50,16 +48,18 @@ button:hover {
     box-shadow: 0 0 20px rgba(239, 68, 68, 0.25);
 }
 
-/* Tarjetas */
+
+/* TARJETAS GENERALES */
+
 .tarjeta,
 .card {
+    padding: var(--spacing-lg);
     background: rgba(20, 20, 20, 0.85);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-    padding: var(--spacing-lg);
     box-shadow: var(--shadow-card);
-    transition: all 0.3s ease;
     backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
 }
 
 .tarjeta:hover,
@@ -70,14 +70,15 @@ button:hover {
     box-shadow: var(--shadow-glow);
 }
 
-/* Botones dentro de tarjetas */
 .tarjeta .boton,
 .tarjeta button {
     margin-top: var(--spacing-sm);
     margin-right: 6px;
 }
 
-/* Formularios */
+
+/* FORMULARIOS */
+
 form {
     width: 100%;
     max-width: 750px;
@@ -89,17 +90,15 @@ form {
     box-shadow: var(--shadow-card);
 }
 
-/* Etiquetas */
 label {
     display: block;
-    margin-bottom: 8px;
     margin-top: var(--spacing-md);
+    margin-bottom: 8px;
     color: var(--color-text);
     font-size: var(--font-sm);
     font-weight: 600;
 }
 
-/* Campos de entrada */
 input,
 textarea,
 select {
@@ -113,7 +112,6 @@ select {
     transition: var(--transition);
 }
 
-/* Enfoque de campos */
 input:focus,
 textarea:focus,
 select:focus {
@@ -121,33 +119,48 @@ select:focus {
     box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.12);
 }
 
-/* Área de texto */
 textarea {
-    resize: vertical;
     min-height: 100px;
+    resize: vertical;
 }
 
-/* Opciones de selección */
-select option {
-    background: var(--color-card);
-    color: var(--color-text);
-}
-
-/* Placeholder */
 input::placeholder,
 textarea::placeholder {
     color: var(--color-text-muted);
 }
 
-/* Separadores */
-hr {
-    border: none;
-    height: 1px;
-    background: var(--color-border);
-    margin: var(--spacing-xl) 0;
+
+/* SELECTORES */
+
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-right: 40px;
+    background-color: #0C0C0C;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FF9800%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200% A0%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 12px auto;
+    cursor: pointer;
 }
 
-/* Etiquetas informativas */
+select option {
+    padding: 10px;
+    background: var(--color-card);
+    color: var(--color-text);
+}
+
+
+/* ELEMENTOS GENERALES */
+
+hr {
+    height: 1px;
+    margin: var(--spacing-xl) 0;
+    border: none;
+    background: var(--color-border);
+}
+
 .badge {
     display: inline-block;
     padding: 5px 12px;
@@ -158,7 +171,247 @@ hr {
     font-weight: 600;
 }
 
-/* Tarjetas de precios */
+
+/* MENSAJES FLASH */
+
+.alert {
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    text-align: center;
+}
+
+.alert-exito {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22C55E;
+    border: 1px solid #22C55E;
+}
+
+.alert-error {
+    background: rgba(239, 68, 68, 0.1);
+    color: #EF4444;
+    border: 1px solid #EF4444;
+}
+
+
+/* LISTADO DE RECETAS */
+
+.header-listar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.grid-recetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+
+/* TARJETAS DE RECETAS */
+
+.tarjeta-receta {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: var(--transition);
+}
+
+.tarjeta-receta:hover {
+    transform: translateY(-8px);
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-glow);
+}
+
+.card-imagen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 140px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 87, 34, 0.2),
+        rgba(20, 20, 20, 0.8)
+    );
+    border-bottom: 1px solid var(--color-border);
+}
+
+.icono-plato {
+    font-size: 3.5rem;
+    filter: drop-shadow(0 0 10px rgba(255, 152, 0, 0.4));
+}
+
+.card-contenido {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    position: relative;
+    padding: var(--spacing-lg);
+}
+
+.badge-categoria {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    padding: 4px 15px;
+    background: var(--gradient-primary);
+    color: #FFFFFF;
+    border-radius: var(--radius-full);
+    font-size: var(--font-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(255, 87, 34, 0.3);
+}
+
+.tarjeta-receta h3 {
+    margin-top: 10px;
+    margin-bottom: 8px;
+    color: var(--color-text);
+    font-size: var(--font-xl);
+}
+
+.descripcion-corta {
+    flex-grow: 1;
+    margin-bottom: 15px;
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+}
+
+
+/* INFORMACIÓN DE LA RECETA */
+
+.info-receta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed var(--color-border);
+    color: var(--color-secondary);
+    font-size: var(--font-sm);
+    font-weight: 600;
+}
+
+.dato-receta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.dato-receta svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+
+/* ACCIONES DE LAS TARJETAS */
+
+.acciones-tarjeta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.acciones-tarjeta .boton,
+.acciones-tarjeta .eliminar {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 9px 8px;
+    font-size: var(--font-xs);
+}
+
+form.form-eliminar {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+
+/* FILTROS DEL LISTADO */
+
+.barra-filtros {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: none;
+    margin: 20px 0 25px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.barra-filtros label {
+    display: inline-block;
+    margin: 0;
+    font-size: var(--font-sm);
+}
+
+.barra-filtros select {
+    width: 210px;
+    margin: 0;
+    padding: 9px 35px 9px 12px;
+}
+
+.barra-filtros .boton {
+    margin: 0;
+    padding: 9px 16px;
+    font-size: var(--font-sm);
+}
+
+
+/* PAGINACIÓN */
+
+.paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 35px 0;
+}
+
+
+/* ESTADO VACÍO */
+
+.mensaje-vacio {
+    padding: 50px;
+    text-align: center;
+}
+
+.mensaje-vacio .boton {
+    margin-top: 20px;
+}
+
+
+/* TARJETAS DE PRECIOS */
+
 .pricing-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -166,10 +419,10 @@ hr {
 }
 
 .pricing-card {
+    padding: var(--spacing-xl);
     background: var(--color-card);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-    padding: var(--spacing-xl);
     text-align: center;
     transition: all 0.3s ease;
 }
@@ -185,253 +438,169 @@ hr {
     box-shadow: var(--shadow-glow);
 }
 
-/* --- Estilos para Mensajes Flash --- */
-.alert {
-    padding: 15px;
-    border-radius: var(--radius-md);
-    margin-bottom: 20px;
-    font-weight: 600;
-    text-align: center;
-}
-.alert-exito {
-    background: rgba(34, 197, 94, 0.1);
-    color: #22C55E;
-    border: 1px solid #22C55E;
-}
-.alert-error {
-    background: rgba(239, 68, 68, 0.1);
-    color: #EF4444;
-    border: 1px solid #EF4444;
-}
+/* INICIO */
 
-/* --- Estilos para la lista de recetas --- */
-.header-listar {
+.inicio-hero {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--spacing-lg);
+    gap: 25px;
+    min-height: 60vh;
 }
 
-.grid-recetas {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: var(--spacing-lg);
+.inicio-contenido {
+    flex: 1;
+    min-width: 0;
 }
 
-.tarjeta-receta {
-    background: var(--color-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    padding: var(--spacing-lg);
-    display: flex;
-    flex-direction: column;
-    transition: var(--transition);
-    position: relative;
-}
-
-.tarjeta-receta:hover {
-    transform: translateY(-5px);
-    border-color: var(--color-border-hover);
-    box-shadow: var(--shadow-glow);
-}
-
-.badge-categoria {
-    position: absolute;
-    top: -12px;
-    left: 20px;
-    background: var(--gradient-primary);
-    color: white;
-    padding: 4px 12px;
-    border-radius: var(--radius-full);
-    font-size: var(--font-xs);
-    font-weight: bold;
-    text-transform: uppercase;
-}
-
-.tarjeta-receta h3 {
-    margin-top: 15px;
-    color: var(--color-text);
-    font-size: var(--font-xl);
-}
-
-.descripcion-corta {
-    font-size: var(--font-sm);
-    color: var(--color-text-secondary);
-    flex-grow: 1; /* Empuja los botones hacia abajo */
-}
-
-.info-receta {
-    display: flex;
-    gap: 15px;
-    font-size: var(--font-sm);
-    color: var(--color-secondary);
-    margin: 15px 0;
-    font-weight: 600;
-}
-
-.acciones-tarjeta {
-    display: flex;
-    gap: 10px;
-    margin-top: auto;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-/* --- Acciones dentro de la tarjeta --- */
-.acciones-tarjeta {
-    display: flex;
-    gap: 10px;
-    margin-top: auto;
-    align-items: center;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-}
-
-/* QUITAMOS EL ESTILO DE FORMULARIO GRANDE AL BOTÓN DE ELIMINAR */
-form.form-eliminar {
-    width: auto !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    display: inline-block;
-}
-
-/* Ajuste de tamaño para los botones de la tarjeta */
-.acciones-tarjeta .boton,
-.acciones-tarjeta .eliminar {
-    padding: 8px 15px;
-    font-size: var(--font-xs);
-    margin: 0;
-}
-
-/* --- NUEVO DISEÑO DE TARJETAS --- */
-.grid-recetas {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: var(--spacing-lg);
-}
-
-.tarjeta-receta {
-    background: var(--color-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    display: flex;
-    flex-direction: column;
-    transition: var(--transition);
-    overflow: hidden; /* Para que la imagen no se salga de los bordes */
-}
-
-.tarjeta-receta:hover {
-    transform: translateY(-8px);
-    border-color: var(--color-border-hover);
-    box-shadow: var(--shadow-glow);
-}
-
-/* Imagen superior de la tarjeta */
-.card-imagen {
-    height: 140px;
-    background: linear-gradient(135deg, rgba(255, 87, 34, 0.2), rgba(20, 20, 20, 0.8));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-bottom: 1px solid var(--color-border);
-}
-
-.icono-plato {
+.inicio-contenido h2 {
     font-size: 3.5rem;
-    filter: drop-shadow(0 0 10px rgba(255, 152, 0, 0.4));
+    line-height: 1.1;
+    margin-bottom: 20px;
 }
 
-.card-contenido {
-    padding: var(--spacing-lg);
+.inicio-contenido h2 span {
+    color: var(--color-secondary);
+}
+
+.inicio-contenido p {
+    font-size: 1.2rem;
+    max-width: 500px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.inicio-botones {
     display: flex;
-    flex-direction: column;
-    flex-grow: 1;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+
+/* BANNER PRINCIPAL */
+
+.hero-visual {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     position: relative;
 }
 
-.badge-categoria {
+.hero-imagen-contenedor {
+    position: relative;
+    width: 100%;
+    max-width: 750px;
+    padding: 7px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, #FF5722, #FF9800, #FFC107);
+    box-shadow:
+        0 0 35px rgba(255, 87, 34, 0.20),
+        0 15px 45px rgba(0, 0, 0, 0.45);
+}
+
+.hero-imagen-contenedor::before {
+    content: "";
     position: absolute;
-    top: -12px;
-    right: 20px;
-    background: var(--gradient-primary);
-    color: white;
-    padding: 4px 15px;
-    border-radius: var(--radius-full);
-    font-size: var(--font-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    box-shadow: 0 4px 10px rgba(255, 87, 34, 0.3);
+    inset: -15px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255, 87, 34, 0.20), transparent 65%);
+    filter: blur(25px);
+    z-index: -1;
 }
 
-.tarjeta-receta h3 {
-    margin-top: 10px;
-    color: var(--color-text);
-    font-size: var(--font-xl);
-    margin-bottom: 8px;
+.hero-imagen {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 22px;
 }
 
-.descripcion-corta {
-    font-size: var(--font-sm);
-    color: var(--color-text-secondary);
-    flex-grow: 1;
-    margin-bottom: 15px;
+/* INICIO RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .inicio-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 0;
+    }
+
+    .inicio-contenido h2 {
+        font-size: 2.5rem;
+    }
+
+    .inicio-contenido p {
+        font-size: 1rem;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .inicio-botones {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        width: 100%;
+        margin-top: 25px;
+    }
+
+    .hero-imagen-contenedor {
+        max-width: 300px;
+    }
 }
 
-.info-receta {
-    display: flex;
-    gap: 15px;
-    font-size: var(--font-sm);
-    color: var(--color-secondary);
-    font-weight: 600;
-    margin-bottom: 20px;
-    padding-top: 15px;
-    border-top: 1px dashed var(--color-border);
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .grid-recetas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header-listar {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
 }
 
-.header-listar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--spacing-xl);
-    border-bottom: 1px solid var(--color-border);
-    padding-bottom: var(--spacing-md);
+@media (max-width: 500px) {
+
+    .grid-recetas {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .barra-filtros {
+        flex-wrap: wrap;
+    }
+
+    .barra-filtros select {
+        flex: 1;
+        min-width: 130px;
+    }
+
+    .acciones-tarjeta {
+        gap: 6px;
+    }
+
+    .acciones-tarjeta .boton,
+    .acciones-tarjeta .eliminar {
+        padding: 9px 5px;
+        font-size: 11px;
+    }
+
+    .mensaje-vacio {
+        padding: 30px;
+    }
 }
 
-/* Formulario de eliminar pequeño */
-form.form-eliminar {
-    width: auto !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    display: inline-flex;
-}
-
-/* --- ESTILO PREMIUM PARA LOS SELECT (MENÚS DESPLEGABLES) --- */
-select {
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background-color: #0C0C0C; /* Fondo oscuro de tu tema */
-    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FF9800%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
-    background-repeat: no-repeat;
-    background-position: right 15px top 50%;
-    background-size: 12px auto;
-    padding-right: 40px; /* Espacio para la flecha */
-    cursor: pointer;
-    border: 1px solid var(--color-border);
-    color: var(--color-text);
-}
-
-/* Evita el azul feo cuando pasas el mouse por las opciones */
-select option {
-    background-color: var(--color-card);
-    color: var(--color-text);
-    padding: 10px;
-}

@@ -4,156 +4,122 @@
 @import url('componentes.css');
 @import url('responsive.css');
 
-/* Sección principal */
-main > section:first-child {
+/* Logo */
+.logo-chef {
+    width: 230px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Tarjeta de bienvenida */
+.bienvenida {
     position: relative;
-    padding: var(--spacing-2xl);
-    background: radial-gradient(
-        ellipse at 80% 20%,
-        rgba(255, 87, 34, 0.12),
-        transparent 55%
-    );
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-}
-
-/* Título destacado */
-main > section:first-child h2 {
-    font-size: var(--font-3xl);
-    max-width: 700px;
-    background: var(--gradient-text);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-/* Texto principal */
-main > section:first-child p {
-    max-width: 650px;
-    font-size: var(--font-lg);
-    line-height: 1.8;
-}
-
-/* Segunda sección */
-main > section:nth-child(2) {
-    padding: var(--spacing-xl);
-    background: rgba(20, 20, 20, 0.5);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-}
-
-/* Iconos de características */
-.feature-icon {
-    width: 55px;
-    height: 55px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: var(--radius-md);
-    background: rgba(255, 87, 34, 0.12);
-    color: var(--color-secondary);
-    font-size: var(--font-xl);
-    border: 1px solid rgba(255, 87, 34, 0.2);
+    max-width: 1100px;
+    min-height: 430px;
+    margin: 30px auto;
+    padding: 70px 50px;
+    overflow: hidden;
+    isolation: isolate;
+    background: radial-gradient(circle at center, var(--color-card), #111827);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
 }
 
-/* Sección de características */
-.features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--spacing-lg);
-}
-
-.feature-item {
-    padding: var(--spacing-lg);
-    background: var(--color-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    transition: all 0.3s ease;
-}
-
-.feature-item:hover {
-    transform: translateY(-5px);
-    border-color: var(--color-border-hover);
-    box-shadow: var(--shadow-glow);
-}
-
-/* Testimonios */
-.testimonials {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--spacing-lg);
-}
-
-.testimonial-card {
-    padding: var(--spacing-lg);
-    background: var(--color-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    transition: all 0.3s ease;
-}
-
-.testimonial-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--color-border-hover);
-    box-shadow: var(--shadow-glow);
-}
-
-.testimonial-card p {
-    font-style: italic;
-}
-
-.testimonial-author {
-    color: var(--color-secondary);
-    font-weight: 600;
-    margin-top: var(--spacing-md);
-}
-
-/* Logo principal */
-.logo-chef {
-    display: block;
-    width: 230px;
-    height: auto;
-    margin: 0 auto 10px;
-    object-fit: contain;
-}
-
-/* Decoración del encabezado */
-.decoracion-remy {
-    position: absolute;
-    top: 15px;
-    right: 5%;
-    width: 110px;
-    height: auto;
-    object-fit: contain;
-    z-index: 2;
-}
-
-/* Decoración inferior */
-.decoracion-pan,
-.decoracion-tacos {
-    position: fixed;
-    bottom: 15px;
-    width: 145px;
-    height: auto;
-    object-fit: contain;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.9;
-}
-
-.decoracion-pan {
-    right: 15px;
-}
-
-.decoracion-tacos {
-    left: 15px;
-}
-
-/* Mantener el contenido por encima de las decoraciones */
-header,
-nav,
-main,
-footer {
+.bienvenida-contenido {
     position: relative;
+    z-index: 2;
+    max-width: 750px;
+    text-align: center;
+}
+
+.titulo-bienvenida {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.titulo-bienvenida h1 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    margin: 0;
+}
+
+.icono-pan {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+    animation: flotar 4s ease-in-out infinite;
+}
+
+.bienvenida-contenido > p {
+    max-width: 650px;
+    margin: 25px auto;
+    line-height: 1.8;
+}
+
+.bienvenida-acciones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* Imágenes decorativas */
+.decoracion {
+    position: absolute;
     z-index: 1;
+    width: 130px;
+    pointer-events: none;
+}
+
+.decoracion img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.85;
+    mix-blend-mode: screen;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.3));
+}
+
+.bienvenida .decoracion-remy {
+    top: 15px;
+    right: 20px;
+    width: 115px;
+    animation: flotar 4s ease-in-out infinite;
+}
+
+.bienvenida .decoracion-tacos {
+    bottom: 5px;
+    left: 15px;
+    width: 145px;
+    animation: flotar 5s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Panel principal */
+.panel-principal {
+    text-align: center;
+    margin: 40px auto;
+    max-width: 900px;
+}
+
+.panel-principal p {
+    margin: 15px 0 25px;
 }

@@ -5,6 +5,7 @@
 {% block contenido %}
 
 <div style="max-width: 800px; margin: 0 auto;">
+
     {% if receta is defined %}
         <h2>Editar receta</h2>
     {% else %}
@@ -12,9 +13,14 @@
     {% endif %}
 
     <form method="POST" action="{{ url_for('editar', id=receta.id) if receta is defined else url_for('agregar') }}">
-        
+
         <label>Nombre de la receta:</label>
-        <input type="text" name="nombre" value="{{ receta.nombre if receta is defined else '' }}" required>
+        <input
+            type="text"
+            name="nombre"
+            value="{{ receta.nombre if receta is defined else '' }}"
+            required
+        >
 
         <label>Descripción:</label>
         <textarea name="descripcion" rows="3" required>{{ receta.descripcion if receta is defined else '' }}</textarea>
@@ -26,17 +32,28 @@
         <textarea name="preparacion" rows="5" required>{{ receta.preparacion if receta is defined else '' }}</textarea>
 
         <label>Categoría:</label>
-        <select name="categoria" required>
+        <select name="categoria_id" required>
             <option value="">Selecciona una categoría</option>
-            <option value="Desayuno" {% if receta is defined and receta.categoria == 'Desayuno' %}selected{% endif %}>Desayuno</option>
-            <option value="Almuerzo" {% if receta is defined and receta.categoria == 'Almuerzo' %}selected{% endif %}>Almuerzo</option>
-            <option value="Cena" {% if receta is defined and receta.categoria == 'Cena' %}selected{% endif %}>Cena</option>
-            <option value="Postre" {% if receta is defined and receta.categoria == 'Postre' %}selected{% endif %}>Postre</option>
-            <option value="Bebida" {% if receta is defined and receta.categoria == 'Bebida' %}selected{% endif %}>Bebida</option>
+
+            {% for categoria in categorias %}
+                <option
+                    value="{{ categoria.id }}"
+                    {% if receta is defined and receta.categoria_id == categoria.id %}selected{% endif %}
+                >
+                    {{ categoria.nombre }}
+                </option>
+            {% endfor %}
+
         </select>
 
         <label>Tiempo de preparación:</label>
-        <input type="text" name="tiempo" placeholder="Ejemplo: 30 minutos" value="{{ receta.tiempo if receta is defined else '' }}" required>
+        <input
+            type="text"
+            name="tiempo"
+            placeholder="Ejemplo: 30 minutos"
+            value="{{ receta.tiempo if receta is defined else '' }}"
+            required
+        >
 
         <label>Dificultad:</label>
         <select name="dificultad" required>
@@ -47,14 +64,19 @@
         </select>
 
         <div style="margin-top: 20px; display: flex; gap: 10px;">
+
             {% if receta is defined %}
                 <button type="submit">Guardar cambios</button>
             {% else %}
                 <button type="submit">Guardar receta</button>
             {% endif %}
+
             <a href="{{ url_for('listar') }}" class="boton boton-secundario">Cancelar</a>
+
         </div>
+
     </form>
+
 </div>
 
 {% endblock %}

@@ -1,7 +1,3 @@
-/* =========================================
-   DISEÑO RESPONSIVO (TABLETS Y MÓVILES)
-   ========================================= */
-
 /* Tablets */
 @media (max-width: 1024px) {
     :root {
@@ -38,6 +34,11 @@
 
 /* Dispositivos móviles (Celulares) */
 @media (max-width: 768px) {
+
+    .hero-imagen-contenedor {
+    max-width: 350px;
+}
+
     :root {
         --font-3xl: 2rem;
         --font-2xl: 1.65rem;

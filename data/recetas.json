@@ -1,0 +1,902 @@
+[
+    {
+        "categoria": "Desayuno",
+        "nombre": "Tortilla de maíz con queso",
+        "descripcion": "Tortilla dorada por fuera y suave por dentro, acompañada de queso fresco.",
+        "ingredientes": "1 taza de harina de maíz; ¾ taza de agua tibia; ½ cucharadita de sal; ½ taza de queso blanco rallado; 1 cucharadita de aceite.",
+        "preparacion": "1. Mezcla la harina con la sal y agrega el agua poco a poco. 2. Incorpora el queso y amasa hasta obtener una masa suave. 3. Forma tortillas pequeñas. 4. Cocínalas en una sartén ligeramente engrasada durante 3 a 4 minutos por lado.",
+        "tiempo": "20 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Hojaldres panameños",
+        "descripcion": "Hojaldres tradicionales, ligeros y crujientes, ideales para acompañar el desayuno.",
+        "ingredientes": "2 tazas de harina de trigo; 1 cucharadita de polvo de hornear; ½ cucharadita de sal; 1 cucharada de azúcar; ¾ taza de agua; aceite para freír.",
+        "preparacion": "1. Mezcla harina, polvo de hornear, sal y azúcar. 2. Agrega el agua gradualmente y amasa. 3. Deja reposar la masa 15 minutos. 4. Divide, estira en círculos delgados y fríe en aceite caliente hasta dorar por ambos lados.",
+        "tiempo": "35 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Tostadas francesas con canela",
+        "descripcion": "Rebanadas de pan doradas en una mezcla de huevo, leche y canela.",
+        "ingredientes": "4 rebanadas de pan; 2 huevos; ½ taza de leche; 1 cucharadita de azúcar; ½ cucharadita de canela; 1 cucharadita de mantequilla.",
+        "preparacion": "1. Bate los huevos con la leche, el azúcar y la canela. 2. Remoja cada rebanada brevemente. 3. Derrite la mantequilla en una sartén. 4. Dora el pan 2 minutos por lado y sirve caliente.",
+        "tiempo": "15 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Omelette de vegetales",
+        "descripcion": "Tortilla de huevo rellena de vegetales salteados para un desayuno completo.",
+        "ingredientes": "3 huevos; ¼ de pimentón picado; ¼ de cebolla picada; ½ tomate sin semillas; 2 cucharadas de queso rallado; sal y pimienta.",
+        "preparacion": "1. Saltea la cebolla y el pimentón durante 3 minutos. 2. Agrega el tomate y cocina un minuto. 3. Bate los huevos con sal y pimienta. 4. Vierte en la sartén, añade los vegetales y el queso, dobla y cocina hasta cuajar.",
+        "tiempo": "15 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Arepas de queso",
+        "descripcion": "Arepas suaves de maíz rellenas con queso derretido.",
+        "ingredientes": "1½ tazas de harina de maíz precocida; 1½ tazas de agua tibia; ½ cucharadita de sal; 1 taza de queso mozzarella rallado.",
+        "preparacion": "1. Disuelve la sal en el agua. 2. Añade la harina y mezcla hasta formar una masa manejable. 3. Forma discos, coloca queso en el centro y cierra. 4. Cocina en sartén a fuego medio 5 a 6 minutos por lado.",
+        "tiempo": "25 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Avena caliente con manzana",
+        "descripcion": "Avena cremosa cocida con manzana, canela y un toque de vainilla.",
+        "ingredientes": "½ taza de avena; 1 taza de leche; ½ taza de agua; 1 manzana en cubos; ½ cucharadita de canela; 1 cucharadita de miel; unas gotas de vainilla.",
+        "preparacion": "1. Coloca la avena, la leche y el agua en una olla. 2. Cocina a fuego medio, removiendo. 3. Añade la manzana y la canela. 4. Cocina de 5 a 7 minutos hasta espesar y endulza con miel.",
+        "tiempo": "15 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Emparedado de huevo y aguacate",
+        "descripcion": "Pan tostado con huevo y aguacate sazonado, fácil de preparar.",
+        "ingredientes": "2 panes integrales; 2 huevos; ½ aguacate; 1 cucharadita de jugo de limón; sal y pimienta; unas hojas de lechuga.",
+        "preparacion": "1. Tuesta el pan. 2. Machaca el aguacate con limón, sal y pimienta. 3. Cocina los huevos al gusto. 4. Unta el aguacate en el pan, agrega lechuga y huevo, y cierra el emparedado.",
+        "tiempo": "15 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Panqueques esponjosos",
+        "descripcion": "Panqueques suaves para servir con frutas o miel.",
+        "ingredientes": "1 taza de harina; 1 huevo; ¾ taza de leche; 1 cucharada de azúcar; 1 cucharadita de polvo de hornear; 1 cucharada de mantequilla derretida.",
+        "preparacion": "1. Mezcla harina, azúcar y polvo de hornear. 2. Incorpora huevo, leche y mantequilla sin batir en exceso. 3. Vierte porciones en una sartén antiadherente. 4. Voltea cuando aparezcan burbujas y cocina el otro lado.",
+        "tiempo": "20 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Empanadas de pollo al horno",
+        "descripcion": "Empanadas horneadas con un relleno sencillo de pollo y vegetales.",
+        "ingredientes": "8 discos de masa para empanadas; 1 taza de pollo cocido y desmenuzado; ¼ de cebolla; ¼ de pimentón; 2 cucharadas de salsa de tomate; 1 huevo batido.",
+        "preparacion": "1. Sofríe la cebolla y el pimentón. 2. Agrega el pollo y la salsa de tomate; deja enfriar. 3. Rellena los discos y sella los bordes. 4. Pinta con huevo y hornea a 190 °C durante 18 a 22 minutos.",
+        "tiempo": "40 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Yogur con granola y frutas",
+        "descripcion": "Vaso de yogur natural con frutas frescas y granola crujiente.",
+        "ingredientes": "1 taza de yogur natural; ½ taza de granola; ½ banano en rodajas; ½ taza de fresas picadas; 1 cucharadita de miel.",
+        "preparacion": "1. Lava y corta las frutas. 2. Coloca una capa de yogur en un vaso. 3. Añade granola y frutas. 4. Repite las capas y termina con un poco de miel.",
+        "tiempo": "10 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Patacones con huevos revueltos",
+        "descripcion": "Rodajas de plátano verde fritas y acompañadas de huevos suaves.",
+        "ingredientes": "1 plátano verde; 2 huevos; 1 cucharada de leche; 1 cucharada de cebollina picada; aceite para freír; sal.",
+        "preparacion": "1. Pela el plátano y córtalo en trozos gruesos. 2. Fríe hasta que estén tiernos, aplasta y vuelve a freír hasta dorar. 3. Bate los huevos con leche y sal. 4. Revuelve a fuego bajo y sirve con los patacones.",
+        "tiempo": "25 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Muffins de banano",
+        "descripcion": "Muffins húmedos con banano maduro, ideales para preparar con anticipación.",
+        "ingredientes": "2 bananos maduros; 1½ tazas de harina; 1 huevo; ⅓ taza de azúcar; ¼ taza de aceite; 1 cucharadita de polvo de hornear; ½ cucharadita de canela.",
+        "preparacion": "1. Precalienta el horno a 180 °C. 2. Tritura los bananos y mezcla con huevo, azúcar y aceite. 3. Incorpora harina, polvo de hornear y canela. 4. Reparte en moldes y hornea de 18 a 22 minutos.",
+        "tiempo": "35 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Bollos de maíz con queso",
+        "descripcion": "Bollos caseros de maíz con un centro de queso derretido.",
+        "ingredientes": "2 tazas de harina de maíz; 1½ tazas de agua; ½ cucharadita de sal; ½ taza de queso blanco; hojas de bijao o papel para cocinar.",
+        "preparacion": "1. Mezcla harina, agua y sal hasta formar una masa. 2. Divide en porciones y coloca queso en el centro. 3. Envuelve cada bollo en hojas limpias o papel apto para cocción. 4. Cocina en agua hirviendo durante 25 a 30 minutos.",
+        "tiempo": "45 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Tortilla de papa y cebolla",
+        "descripcion": "Tortilla gruesa de papas tiernas y cebolla ligeramente caramelizada.",
+        "ingredientes": "2 papas medianas; 4 huevos; ½ cebolla; 2 cucharadas de aceite; sal y pimienta.",
+        "preparacion": "1. Pela y corta las papas en láminas finas. 2. Cocina las papas y la cebolla en aceite a fuego medio hasta ablandar. 3. Bate los huevos y mezcla con las papas escurridas. 4. Cocina la mezcla en sartén por ambos lados hasta cuajar.",
+        "tiempo": "30 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Batido de banano y avena",
+        "descripcion": "Bebida espesa de banano y avena para acompañar el desayuno.",
+        "ingredientes": "1 banano; 2 cucharadas de avena; 1 taza de leche; ½ cucharadita de canela; 1 cucharadita de miel; hielo al gusto.",
+        "preparacion": "1. Coloca todos los ingredientes en la licuadora. 2. Licúa durante 30 a 45 segundos. 3. Ajusta la textura con un poco más de leche si es necesario. 4. Sirve frío.",
+        "tiempo": "5 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Croquetas de atún",
+        "descripcion": "Croquetas doradas de atún y papa, fáciles de acompañar con ensalada.",
+        "ingredientes": "1 lata de atún escurrido; 1 papa grande cocida; 1 huevo; 2 cucharadas de pan rallado; 1 cucharada de perejil; sal y pimienta.",
+        "preparacion": "1. Tritura la papa y mézclala con el atún. 2. Añade huevo, perejil, sal y pimienta. 3. Forma croquetas y pásalas por pan rallado. 4. Dora en sartén con poco aceite por ambos lados.",
+        "tiempo": "30 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Pan con tomate y queso",
+        "descripcion": "Pan tostado cubierto con tomate fresco y queso gratinado.",
+        "ingredientes": "2 panes tipo baguette pequeños; 1 tomate maduro; ½ taza de queso mozzarella; 1 cucharadita de aceite de oliva; orégano y sal.",
+        "preparacion": "1. Corta el pan por la mitad. 2. Ralla el tomate y mézclalo con aceite y sal. 3. Distribuye sobre el pan y agrega queso y orégano. 4. Gratina en horno a 200 °C durante 5 a 7 minutos.",
+        "tiempo": "15 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Crepas de jamón y queso",
+        "descripcion": "Crepas delgadas rellenas de jamón y queso fundido.",
+        "ingredientes": "1 taza de harina; 1 huevo; 1 taza de leche; 1 cucharada de mantequilla derretida; 4 lonjas de jamón; ½ taza de queso rallado.",
+        "preparacion": "1. Bate harina, huevo, leche y mantequilla hasta eliminar grumos. 2. Vierte una capa fina en sartén antiadherente. 3. Cocina un minuto por lado. 4. Rellena con jamón y queso, dobla y calienta hasta fundir.",
+        "tiempo": "25 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Gallo pinto",
+        "descripcion": "Mezcla de arroz y frijoles sazonada con cebolla, pimentón y culantro.",
+        "ingredientes": "2 tazas de arroz cocido; 1 taza de frijoles cocidos; ¼ de cebolla; ¼ de pimentón; 2 cucharadas de culantro picado; 1 cucharada de aceite; sal.",
+        "preparacion": "1. Sofríe la cebolla y el pimentón en aceite. 2. Agrega los frijoles y un poco de su caldo. 3. Incorpora el arroz y mezcla. 4. Añade culantro, ajusta la sal y cocina 5 minutos.",
+        "tiempo": "20 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Desayuno",
+        "nombre": "Tostadas de ricota y fresas",
+        "descripcion": "Tostadas con ricota cremosa y fresas frescas.",
+        "ingredientes": "2 rebanadas de pan; ½ taza de ricota; ½ taza de fresas; 1 cucharadita de miel; ralladura de limón.",
+        "preparacion": "1. Tuesta las rebanadas de pan. 2. Mezcla la ricota con la ralladura de limón. 3. Unta la ricota sobre el pan. 4. Añade fresas en láminas y termina con miel.",
+        "tiempo": "10 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Arroz con pollo panameño",
+        "descripcion": "Arroz amarillo preparado con pollo, vegetales y culantro, un clásico para compartir.",
+        "ingredientes": "2 tazas de arroz; 2 muslos de pollo; ½ cebolla; ½ pimentón; 1 zanahoria; ½ taza de guisantes; 2 cucharadas de culantro; 3 tazas de caldo; achiote, sal y pimienta.",
+        "preparacion": "1. Sazona y dora el pollo. 2. Sofríe cebolla, pimentón y zanahoria; añade achiote. 3. Incorpora arroz, caldo y pollo. 4. Cocina tapado hasta que el arroz esté tierno. 5. Agrega guisantes y culantro al final.",
+        "tiempo": "55 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Sancocho de gallina",
+        "descripcion": "Caldo tradicional de gallina con ñame, culantro y vegetales aromáticos.",
+        "ingredientes": "1 kg de gallina en piezas; 500 g de ñame; 1 cebolla; 2 dientes de ajo; 1 manojo de culantro; 2 litros de agua; sal y pimienta.",
+        "preparacion": "1. Coloca la gallina en una olla con agua, cebolla y ajo. 2. Cocina hasta que comience a ablandar, retirando la espuma. 3. Añade el ñame en trozos. 4. Cocina hasta que la carne y el ñame estén tiernos. 5. Agrega culantro y ajusta la sazón.",
+        "tiempo": "90 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Pollo guisado con arroz",
+        "descripcion": "Pollo cocinado lentamente en una salsa de tomate y vegetales.",
+        "ingredientes": "4 piezas de pollo; 1 taza de arroz; 1 tomate; ½ cebolla; ½ pimentón; 2 dientes de ajo; 1 taza de caldo; 1 cucharada de aceite; sal y comino.",
+        "preparacion": "1. Sazona el pollo con sal y comino. 2. Dóralo en aceite. 3. Agrega ajo, cebolla, pimentón y tomate picados. 4. Vierte el caldo y cocina tapado 25 a 30 minutos. 5. Sirve con arroz cocido.",
+        "tiempo": "50 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Pescado al ajillo con patacones",
+        "descripcion": "Filete de pescado salteado con ajo y limón, acompañado de patacones.",
+        "ingredientes": "2 filetes de pescado blanco; 3 dientes de ajo; 1 cucharada de mantequilla; jugo de ½ limón; 1 plátano verde; aceite; sal y pimienta.",
+        "preparacion": "1. Sazona el pescado con sal, pimienta y limón. 2. Dora los filetes en una sartén. 3. Retira y cocina el ajo en mantequilla. 4. Devuelve el pescado a la sartén y baña con la salsa. 5. Prepara patacones y sirve.",
+        "tiempo": "30 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Lentejas guisadas con verduras",
+        "descripcion": "Guiso nutritivo de lentejas con zanahoria, papa y tomate.",
+        "ingredientes": "1 taza de lentejas; 1 zanahoria; 1 papa; ½ cebolla; 1 tomate; 2 dientes de ajo; 4 tazas de agua o caldo; comino y sal.",
+        "preparacion": "1. Lava las lentejas. 2. Sofríe cebolla, ajo y tomate. 3. Añade lentejas, agua, zanahoria y papa. 4. Cocina a fuego medio de 30 a 35 minutos, hasta que estén tiernas. 5. Ajusta sal y comino.",
+        "tiempo": "45 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Carne molida con papas",
+        "descripcion": "Carne molida guisada con papas en una salsa casera de tomate.",
+        "ingredientes": "500 g de carne molida; 2 papas; ½ cebolla; 1 tomate; ½ pimentón; 1 diente de ajo; ½ taza de caldo; sal, pimienta y comino.",
+        "preparacion": "1. Sofríe cebolla, ajo y pimentón. 2. Agrega la carne y cocina hasta que cambie de color. 3. Incorpora tomate y condimentos. 4. Añade papas en cubos y caldo. 5. Cocina tapado hasta que las papas estén suaves.",
+        "tiempo": "40 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Espaguetis con salsa de tomate y albahaca",
+        "descripcion": "Pasta acompañada de una salsa sencilla de tomate fresco y albahaca.",
+        "ingredientes": "250 g de espaguetis; 4 tomates maduros; 2 dientes de ajo; 1 cucharada de aceite de oliva; 6 hojas de albahaca; ¼ taza de queso rallado; sal.",
+        "preparacion": "1. Cocina la pasta en agua con sal según el empaque. 2. Sofríe ajo en aceite y añade los tomates picados. 3. Cocina la salsa 12 minutos y agrega albahaca. 4. Mezcla con la pasta escurrida y sirve con queso.",
+        "tiempo": "30 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Chuletas de cerdo en salsa de piña",
+        "descripcion": "Chuletas doradas acompañadas de una salsa agridulce de piña.",
+        "ingredientes": "4 chuletas de cerdo; 1 taza de piña en cubos; ¼ de cebolla; ½ taza de jugo de piña; 1 cucharada de salsa de soya; 1 cucharadita de aceite; sal y pimienta.",
+        "preparacion": "1. Sazona y dora las chuletas por ambos lados. 2. Retira y sofríe la cebolla. 3. Agrega piña, jugo y salsa de soya. 4. Devuelve las chuletas y cocina a fuego bajo hasta que estén bien cocidas y la salsa reduzca.",
+        "tiempo": "35 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Ensalada de pollo con aguacate",
+        "descripcion": "Ensalada fresca con pollo a la plancha, aguacate y vegetales.",
+        "ingredientes": "1 pechuga de pollo; 1 aguacate; 1 lechuga pequeña; 1 tomate; ½ pepino; 1 cucharada de jugo de limón; 1 cucharada de aceite; sal y pimienta.",
+        "preparacion": "1. Sazona el pollo y cocínalo a la plancha hasta que esté bien cocido. 2. Lava y corta los vegetales. 3. Rebana el aguacate. 4. Mezcla limón, aceite, sal y pimienta. 5. Sirve el pollo sobre la ensalada y añade el aderezo.",
+        "tiempo": "25 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Arroz con camarones",
+        "descripcion": "Arroz salteado con camarones, vegetales y un toque de limón.",
+        "ingredientes": "300 g de camarones limpios; 2 tazas de arroz cocido; ½ cebolla; ½ pimentón; 1 zanahoria; 2 dientes de ajo; 1 cucharada de aceite; limón y sal.",
+        "preparacion": "1. Sazona los camarones con limón y sal. 2. Sofríe ajo, cebolla, pimentón y zanahoria. 3. Añade los camarones y cocina hasta que estén rosados y opacos. 4. Incorpora el arroz y mezcla a fuego alto durante 3 minutos.",
+        "tiempo": "30 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Tacos de carne con pico de gallo",
+        "descripcion": "Tortillas rellenas de carne sazonada y una mezcla fresca de tomate y cebolla.",
+        "ingredientes": "400 g de carne de res en tiras; 8 tortillas pequeñas; 2 tomates; ¼ de cebolla; 1 limón; cilantro; 1 cucharadita de comino; sal y pimienta.",
+        "preparacion": "1. Sazona la carne con comino, sal y pimienta. 2. Cocínala en sartén caliente hasta dorar. 3. Pica tomate, cebolla y cilantro; mezcla con limón y sal. 4. Calienta las tortillas y rellena con carne y pico de gallo.",
+        "tiempo": "30 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Pasta cremosa con champiñones",
+        "descripcion": "Pasta en salsa cremosa con champiñones salteados y ajo.",
+        "ingredientes": "250 g de pasta corta; 200 g de champiñones; ½ taza de crema de leche; 2 dientes de ajo; ¼ de cebolla; ¼ taza de queso parmesano; aceite, sal y pimienta.",
+        "preparacion": "1. Cocina la pasta y reserva media taza del agua. 2. Saltea cebolla, ajo y champiñones. 3. Añade crema y queso. 4. Incorpora la pasta y un poco del agua reservada. 5. Mezcla hasta obtener una salsa uniforme.",
+        "tiempo": "30 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Filete de pollo empanizado",
+        "descripcion": "Pechuga cubierta con una capa crujiente de pan rallado.",
+        "ingredientes": "2 filetes de pechuga; 1 huevo; ½ taza de pan rallado; ¼ taza de harina; ½ cucharadita de ajo en polvo; aceite, sal y pimienta.",
+        "preparacion": "1. Sazona los filetes. 2. Pásalos por harina, huevo batido y pan rallado. 3. Colócalos en una bandeja ligeramente aceitada. 4. Hornea a 200 °C durante 18 a 22 minutos, volteando a mitad de cocción, hasta que estén bien cocidos.",
+        "tiempo": "35 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Garbanzos guisados con espinaca",
+        "descripcion": "Garbanzos tiernos en salsa de tomate con espinaca fresca.",
+        "ingredientes": "2 tazas de garbanzos cocidos; 2 tazas de espinaca; 1 tomate; ½ cebolla; 2 dientes de ajo; ½ taza de caldo; 1 cucharadita de pimentón dulce; sal.",
+        "preparacion": "1. Sofríe cebolla y ajo. 2. Añade tomate y pimentón; cocina hasta formar una salsa. 3. Incorpora garbanzos y caldo. 4. Cocina 10 minutos. 5. Agrega espinaca y cocina hasta que se marchite.",
+        "tiempo": "25 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Bistec encebollado",
+        "descripcion": "Bistec de res cocinado con abundante cebolla y una salsa ligera.",
+        "ingredientes": "4 bistecs finos; 2 cebollas; 2 dientes de ajo; ½ taza de caldo; 1 cucharada de salsa inglesa; 1 cucharada de aceite; sal y pimienta.",
+        "preparacion": "1. Sazona los bistecs con ajo, sal y pimienta. 2. Dóralos en aceite por ambos lados y reserva. 3. Cocina las cebollas en la misma sartén. 4. Añade caldo y salsa inglesa. 5. Regresa la carne y cocina hasta alcanzar el término deseado.",
+        "tiempo": "30 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Cazuela de pescado con vegetales",
+        "descripcion": "Pescado horneado con tomate, pimentón y cebolla en una salsa ligera.",
+        "ingredientes": "500 g de filete de pescado; 1 tomate; ½ pimentón; ½ cebolla; ½ taza de caldo; 1 cucharada de aceite de oliva; limón, sal y orégano.",
+        "preparacion": "1. Precalienta el horno a 190 °C. 2. Coloca el pescado en una fuente y sazona con limón, sal y orégano. 3. Distribuye los vegetales picados. 4. Añade caldo y aceite. 5. Hornea de 18 a 22 minutos, hasta que el pescado se desmenuce fácilmente.",
+        "tiempo": "35 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Arroz con vegetales",
+        "descripcion": "Arroz suelto mezclado con zanahoria, guisantes, maíz y pimentón.",
+        "ingredientes": "1 taza de arroz; ½ zanahoria; ¼ de pimentón; ¼ taza de guisantes; ¼ taza de maíz; 2 tazas de caldo; 1 cucharada de aceite; sal.",
+        "preparacion": "1. Corta los vegetales en cubos pequeños. 2. Sofríelos en aceite durante 3 minutos. 3. Agrega el arroz y mezcla. 4. Vierte el caldo, ajusta la sal y cocina tapado a fuego bajo hasta que el arroz esté listo.",
+        "tiempo": "30 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Albóndigas en salsa de tomate",
+        "descripcion": "Albóndigas de carne cocinadas en una salsa de tomate casera.",
+        "ingredientes": "500 g de carne molida; 1 huevo; ¼ taza de pan rallado; 2 dientes de ajo; 4 tomates; ½ cebolla; ½ taza de caldo; sal, pimienta y orégano.",
+        "preparacion": "1. Mezcla carne, huevo, pan rallado, un ajo picado, sal y pimienta. 2. Forma albóndigas. 3. Dóralas en una sartén. 4. Licúa tomates con cebolla y cocina la salsa con el otro ajo. 5. Agrega las albóndigas y cocina 15 minutos.",
+        "tiempo": "45 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Ensalada de atún y garbanzos",
+        "descripcion": "Ensalada fría de atún, garbanzos y vegetales con aderezo de limón.",
+        "ingredientes": "1 lata de atún escurrido; 1 taza de garbanzos cocidos; ½ pepino; 1 tomate; ¼ de cebolla morada; 1 cucharada de limón; 1 cucharada de aceite; perejil y sal.",
+        "preparacion": "1. Enjuaga y escurre los garbanzos. 2. Corta pepino, tomate y cebolla. 3. Mezcla con el atún. 4. Adereza con limón, aceite, perejil y sal. 5. Refrigera 10 minutos antes de servir.",
+        "tiempo": "15 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Almuerzo",
+        "nombre": "Pollo al curry con arroz",
+        "descripcion": "Trozos de pollo en salsa especiada de curry y leche de coco.",
+        "ingredientes": "400 g de pechuga de pollo; 1 cebolla; 1 diente de ajo; 1 cucharada de curry; 200 ml de leche de coco; 1 taza de arroz; 1 cucharada de aceite; sal.",
+        "preparacion": "1. Cocina el arroz por separado. 2. Corta el pollo en cubos y dóralo en aceite. 3. Añade cebolla y ajo. 4. Incorpora curry y leche de coco. 5. Cocina a fuego bajo de 12 a 15 minutos, hasta que el pollo esté bien cocido. Sirve con arroz.",
+        "tiempo": "35 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Crema de zapallo",
+        "descripcion": "Sopa cremosa de zapallo con cebolla y un toque de leche.",
+        "ingredientes": "500 g de zapallo; ½ cebolla; 1 diente de ajo; 3 tazas de caldo de vegetales; ¼ taza de leche; 1 cucharada de aceite; sal y pimienta.",
+        "preparacion": "1. Pela y corta el zapallo. 2. Sofríe cebolla y ajo. 3. Añade zapallo y caldo; cocina hasta ablandar. 4. Licúa con cuidado hasta obtener una crema. 5. Agrega leche, ajusta la sazón y calienta sin hervir.",
+        "tiempo": "35 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Ensalada César con pollo",
+        "descripcion": "Lechuga crujiente con pollo a la plancha, crutones y aderezo César.",
+        "ingredientes": "1 pechuga de pollo; 1 lechuga romana; ½ taza de crutones; ¼ taza de parmesano; 3 cucharadas de aderezo César; sal y pimienta.",
+        "preparacion": "1. Sazona y cocina el pollo a la plancha. 2. Lava y seca la lechuga; córtala. 3. Rebana el pollo. 4. Mezcla la lechuga con el aderezo. 5. Añade pollo, crutones y parmesano al servir.",
+        "tiempo": "25 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Quesadillas de queso y vegetales",
+        "descripcion": "Tortillas doradas rellenas de queso fundido y vegetales salteados.",
+        "ingredientes": "4 tortillas de harina; 1 taza de queso rallado; ½ pimentón; ½ cebolla; ½ taza de maíz; 1 cucharadita de aceite.",
+        "preparacion": "1. Saltea pimentón y cebolla en aceite. 2. Coloca queso y vegetales sobre la mitad de cada tortilla. 3. Dobla las tortillas. 4. Dora en sartén por ambos lados hasta que el queso se derrita. 5. Corta en triángulos.",
+        "tiempo": "20 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Tortilla española",
+        "descripcion": "Tortilla de huevo con papas y cebolla, servida en porciones.",
+        "ingredientes": "3 papas medianas; 5 huevos; 1 cebolla pequeña; 3 cucharadas de aceite; sal.",
+        "preparacion": "1. Pela y corta las papas en láminas finas. 2. Cocina las papas y la cebolla en aceite hasta ablandar. 3. Escurre el exceso de aceite. 4. Mezcla con los huevos batidos. 5. Cocina en sartén a fuego bajo, voltea con ayuda de un plato y termina de cuajar.",
+        "tiempo": "35 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Sopa de pollo con fideos",
+        "descripcion": "Caldo casero de pollo con fideos y vegetales.",
+        "ingredientes": "2 piezas de pollo; 1 zanahoria; 1 papa; ½ cebolla; 1 diente de ajo; 1 taza de fideos; 6 tazas de agua; culantro y sal.",
+        "preparacion": "1. Hierve el pollo con cebolla y ajo. 2. Retira la espuma y cocina hasta que el pollo esté tierno. 3. Añade zanahoria y papa. 4. Incorpora los fideos y cocina según el empaque. 5. Agrega culantro y ajusta la sal.",
+        "tiempo": "50 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Tostadas de aguacate y tomate",
+        "descripcion": "Pan tostado con aguacate cremoso y tomate fresco.",
+        "ingredientes": "2 rebanadas de pan integral; 1 aguacate pequeño; 1 tomate; 1 cucharadita de limón; sal, pimienta y orégano.",
+        "preparacion": "1. Tuesta el pan. 2. Tritura el aguacate con limón, sal y pimienta. 3. Unta sobre las tostadas. 4. Añade tomate en rodajas y espolvorea orégano.",
+        "tiempo": "10 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Papas rellenas de carne",
+        "descripcion": "Papas horneadas rellenas de carne molida sazonada y queso.",
+        "ingredientes": "4 papas grandes; 250 g de carne molida; ½ cebolla; ½ tomate; ½ taza de queso rallado; 1 cucharada de aceite; sal y pimienta.",
+        "preparacion": "1. Hornea las papas a 200 °C durante 40 a 50 minutos, hasta que estén tiernas. 2. Sofríe cebolla y tomate. 3. Agrega la carne y cocina completamente. 4. Abre las papas, retira un poco del centro y rellena. 5. Añade queso y gratina 5 minutos.",
+        "tiempo": "60 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Wrap de pollo y vegetales",
+        "descripcion": "Tortilla de trigo enrollada con pollo, lechuga y vegetales frescos.",
+        "ingredientes": "2 tortillas grandes; 1 pechuga de pollo; ½ zanahoria rallada; ½ pepino; 1 taza de lechuga; 2 cucharadas de yogur natural; limón y sal.",
+        "preparacion": "1. Cocina el pollo a la plancha y córtalo en tiras. 2. Mezcla yogur, limón y sal. 3. Coloca lechuga, zanahoria, pepino y pollo sobre las tortillas. 4. Añade el aderezo, enrolla y corta por la mitad.",
+        "tiempo": "20 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Pescado en papillote",
+        "descripcion": "Filete de pescado horneado en papel con limón y vegetales.",
+        "ingredientes": "2 filetes de pescado; ½ zanahoria en tiras; ½ calabacín; ½ limón; 1 cucharada de aceite de oliva; perejil, sal y pimienta; papel para hornear.",
+        "preparacion": "1. Precalienta el horno a 190 °C. 2. Coloca cada filete sobre papel para hornear. 3. Distribuye los vegetales y añade limón, aceite y perejil. 4. Cierra los paquetes dejando espacio para el vapor. 5. Hornea de 15 a 18 minutos.",
+        "tiempo": "30 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Crepas de espinaca y queso",
+        "descripcion": "Crepas saladas rellenas de espinaca salteada y queso.",
+        "ingredientes": "1 taza de harina; 1 huevo; 1 taza de leche; 1 cucharada de mantequilla; 2 tazas de espinaca; ½ taza de ricota; 1 diente de ajo; sal.",
+        "preparacion": "1. Bate harina, huevo y leche para formar la mezcla. 2. Cocina crepas finas en sartén. 3. Saltea ajo y espinaca hasta marchitar. 4. Mezcla con ricota y sal. 5. Rellena las crepas y calienta antes de servir.",
+        "tiempo": "30 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Arroz frito con vegetales y huevo",
+        "descripcion": "Arroz salteado al estilo casero con vegetales y huevo revuelto.",
+        "ingredientes": "2 tazas de arroz frío cocido; 2 huevos; ½ zanahoria; ¼ de pimentón; ¼ taza de guisantes; 1 cucharada de salsa de soya; 1 cucharada de aceite.",
+        "preparacion": "1. Bate los huevos y cocínalos revueltos; reserva. 2. Saltea zanahoria, pimentón y guisantes. 3. Añade el arroz frío y separa los granos. 4. Incorpora salsa de soya y huevo. 5. Saltea 2 minutos y sirve.",
+        "tiempo": "20 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Berenjenas gratinadas",
+        "descripcion": "Rodajas de berenjena horneadas con salsa de tomate y queso.",
+        "ingredientes": "1 berenjena grande; 1 taza de salsa de tomate; ¾ taza de mozzarella; 2 cucharadas de parmesano; 1 cucharada de aceite; orégano y sal.",
+        "preparacion": "1. Corta la berenjena en rodajas y sala ligeramente durante 10 minutos; seca. 2. Coloca en una bandeja con aceite. 3. Hornea a 200 °C durante 15 minutos. 4. Añade salsa y quesos. 5. Gratina de 8 a 10 minutos.",
+        "tiempo": "40 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Sándwich caliente de pavo y queso",
+        "descripcion": "Sándwich tostado con pavo, queso y tomate.",
+        "ingredientes": "4 rebanadas de pan; 4 lonjas de pavo; 2 lonjas de queso; 1 tomate; 1 cucharada de mantequilla; hojas de espinaca.",
+        "preparacion": "1. Coloca pavo, queso, tomate y espinaca entre las rebanadas de pan. 2. Unta ligeramente mantequilla por fuera. 3. Calienta en sartén o sandwichera. 4. Voltea si usas sartén y cocina hasta dorar y fundir el queso.",
+        "tiempo": "10 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Ensalada de quinoa y vegetales",
+        "descripcion": "Quinoa esponjosa mezclada con pepino, tomate y hierbas frescas.",
+        "ingredientes": "1 taza de quinoa; 2 tazas de agua; ½ pepino; 1 tomate; ¼ de cebolla morada; 2 cucharadas de perejil; 1 cucharada de limón; 1 cucharada de aceite; sal.",
+        "preparacion": "1. Enjuaga la quinoa y cocínala con agua durante 15 minutos. 2. Deja reposar y enfría. 3. Pica los vegetales. 4. Mezcla quinoa, vegetales y perejil. 5. Adereza con limón, aceite y sal.",
+        "tiempo": "25 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Omelette de champiñones",
+        "descripcion": "Omelette relleno de champiñones salteados y queso.",
+        "ingredientes": "3 huevos; 100 g de champiñones; ¼ de cebolla; ¼ taza de queso; 1 cucharadita de aceite; sal y pimienta.",
+        "preparacion": "1. Rebana los champiñones y la cebolla. 2. Saltéalos en aceite hasta dorar. 3. Bate los huevos con sal y pimienta. 4. Cocina los huevos en una sartén antiadherente. 5. Añade champiñones y queso, dobla y cocina hasta cuajar.",
+        "tiempo": "15 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Sopa de lentejas con verduras",
+        "descripcion": "Sopa reconfortante de lentejas con papa, zanahoria y especias suaves.",
+        "ingredientes": "1 taza de lentejas; 1 zanahoria; 1 papa; ½ cebolla; 1 tomate; 5 tazas de caldo; 1 hoja de laurel; sal y comino.",
+        "preparacion": "1. Lava las lentejas. 2. Sofríe cebolla y tomate. 3. Agrega lentejas, caldo, laurel y comino. 4. Cocina 20 minutos. 5. Incorpora zanahoria y papa y continúa hasta que todo esté tierno.",
+        "tiempo": "45 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Pizza casera de vegetales",
+        "descripcion": "Pizza sencilla con salsa de tomate, queso y vegetales variados.",
+        "ingredientes": "1 base de pizza mediana; ½ taza de salsa de tomate; 1 taza de mozzarella; ½ pimentón; ½ cebolla; 4 champiñones; orégano.",
+        "preparacion": "1. Precalienta el horno a 220 °C. 2. Extiende la salsa sobre la base. 3. Distribuye queso y vegetales en láminas. 4. Espolvorea orégano. 5. Hornea de 12 a 15 minutos, hasta que el borde esté dorado.",
+        "tiempo": "25 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Tazón de frijoles negros y arroz",
+        "descripcion": "Plato sencillo de arroz con frijoles negros, aguacate y pico de gallo.",
+        "ingredientes": "1 taza de arroz cocido; 1 taza de frijoles negros cocidos; ½ aguacate; 1 tomate; ¼ de cebolla; cilantro; limón y sal.",
+        "preparacion": "1. Calienta los frijoles con un poco de su caldo. 2. Prepara el pico de gallo con tomate, cebolla, cilantro y limón. 3. Coloca el arroz en un tazón. 4. Añade frijoles, aguacate y pico de gallo.",
+        "tiempo": "15 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Pollo salteado con brócoli",
+        "descripcion": "Tiras de pollo cocinadas con brócoli en una salsa ligera de soya.",
+        "ingredientes": "350 g de pechuga de pollo; 2 tazas de brócoli; 1 zanahoria; 1 diente de ajo; 2 cucharadas de salsa de soya; ½ taza de agua; 1 cucharadita de maicena; aceite.",
+        "preparacion": "1. Corta el pollo en tiras y el brócoli en ramitos. 2. Dora el pollo en una sartén. 3. Añade ajo, zanahoria y brócoli. 4. Mezcla soya, agua y maicena; vierte sobre la preparación. 5. Cocina hasta que la salsa espese y el pollo esté bien cocido.",
+        "tiempo": "25 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Cena",
+        "nombre": "Tostadas de frijoles y queso",
+        "descripcion": "Tostadas crujientes cubiertas con frijoles molidos, queso y vegetales.",
+        "ingredientes": "4 tostadas de maíz; 1 taza de frijoles cocidos; ½ taza de queso fresco; 1 tomate; ¼ de cebolla; lechuga picada; limón.",
+        "preparacion": "1. Tritura los frijoles y caliéntalos en una olla. 2. Unta una capa sobre cada tostada. 3. Añade lechuga, tomate y cebolla. 4. Termina con queso fresco y unas gotas de limón.",
+        "tiempo": "15 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Flan de vainilla",
+        "descripcion": "Postre suave y cremoso con caramelo y aroma de vainilla.",
+        "ingredientes": "1 taza de azúcar para el caramelo; 4 huevos; 2 tazas de leche; ½ taza de azúcar; 1 cucharadita de vainilla.",
+        "preparacion": "1. Derrite la taza de azúcar a fuego bajo hasta formar caramelo y distribúyelo en un molde. 2. Bate huevos, leche, azúcar y vainilla sin incorporar demasiado aire. 3. Vierte en el molde. 4. Hornea a baño María a 170 °C durante 45 a 55 minutos. 5. Enfría y refrigera antes de desmoldar.",
+        "tiempo": "70 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Arroz con leche",
+        "descripcion": "Arroz cocido lentamente en leche con canela y un toque de vainilla.",
+        "ingredientes": "½ taza de arroz; 4 tazas de leche; ½ taza de agua; ⅓ taza de azúcar; 1 rama de canela; ½ cucharadita de vainilla; canela molida.",
+        "preparacion": "1. Lava el arroz. 2. Cocínalo con agua y la rama de canela hasta que absorba casi todo el líquido. 3. Añade leche y azúcar. 4. Cocina a fuego bajo, removiendo, hasta que esté cremoso. 5. Agrega vainilla y sirve con canela.",
+        "tiempo": "45 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Tres leches",
+        "descripcion": "Bizcocho esponjoso bañado con una mezcla de tres tipos de leche.",
+        "ingredientes": "1 bizcocho sencillo de 20 cm; 1 taza de leche evaporada; 1 taza de leche condensada; ½ taza de crema de leche; 1 taza de crema para batir; 2 cucharadas de azúcar.",
+        "preparacion": "1. Coloca el bizcocho frío en una fuente y haz pequeños agujeros. 2. Mezcla leche evaporada, condensada y crema. 3. Vierte poco a poco sobre el bizcocho. 4. Refrigera al menos 4 horas. 5. Bate la crema con azúcar y cubre antes de servir.",
+        "tiempo": "40 minutos + refrigeración",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Mousse de chocolate",
+        "descripcion": "Postre aireado de chocolate con textura suave y sabor intenso.",
+        "ingredientes": "200 g de chocolate semiamargo; 3 huevos separados; 2 cucharadas de azúcar; ½ taza de crema para batir; 1 pizca de sal.",
+        "preparacion": "1. Derrite el chocolate a baño María y deja entibiar. 2. Bate las claras con sal hasta formar picos suaves. 3. Bate las yemas con azúcar e incorpora el chocolate. 4. Añade la crema batida y luego las claras con movimientos envolventes. 5. Refrigera al menos 3 horas.",
+        "tiempo": "25 minutos + refrigeración",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Gelatina de frutas",
+        "descripcion": "Gelatina fresca con trozos de frutas para un postre ligero.",
+        "ingredientes": "1 sobre de gelatina sin sabor; 2 tazas de jugo de naranja; 1 cucharada de azúcar; ½ taza de fresas; ½ taza de uvas partidas; ½ taza de piña en cubos.",
+        "preparacion": "1. Hidrata la gelatina según las indicaciones del empaque. 2. Calienta una parte del jugo y disuelve la gelatina y el azúcar. 3. Mezcla con el resto del jugo. 4. Distribuye las frutas en moldes y vierte el líquido. 5. Refrigera hasta cuajar.",
+        "tiempo": "15 minutos + refrigeración",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Brownies de chocolate",
+        "descripcion": "Cuadritos húmedos de chocolate con una superficie ligeramente crujiente.",
+        "ingredientes": "120 g de chocolate semiamargo; ½ taza de mantequilla; ¾ taza de azúcar; 2 huevos; ½ taza de harina; 2 cucharadas de cacao; 1 pizca de sal.",
+        "preparacion": "1. Precalienta el horno a 175 °C. 2. Derrite chocolate y mantequilla. 3. Incorpora azúcar y huevos. 4. Agrega harina, cacao y sal sin mezclar en exceso. 5. Vierte en un molde y hornea de 20 a 25 minutos. 6. Enfría antes de cortar.",
+        "tiempo": "40 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Cocadas de coco",
+        "descripcion": "Bocaditos horneados de coco rallado con bordes dorados.",
+        "ingredientes": "2 tazas de coco rallado; ½ taza de leche condensada; 1 huevo; ½ cucharadita de vainilla; 1 pizca de sal.",
+        "preparacion": "1. Precalienta el horno a 170 °C. 2. Mezcla coco, leche condensada, huevo, vainilla y sal. 3. Forma montoncitos sobre una bandeja con papel para hornear. 4. Hornea de 15 a 18 minutos hasta dorar. 5. Deja enfriar antes de retirar.",
+        "tiempo": "30 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Dulce de plátano maduro",
+        "descripcion": "Plátano maduro cocido lentamente con canela y panela.",
+        "ingredientes": "3 plátanos maduros; ½ taza de agua; ¼ taza de panela rallada; 1 rama de canela; 2 clavos de olor; 1 cucharadita de mantequilla.",
+        "preparacion": "1. Pela y corta los plátanos en rodajas gruesas. 2. Colócalos en una olla con agua, panela, canela y clavos. 3. Cocina tapado a fuego bajo durante 15 minutos. 4. Destapa y añade mantequilla. 5. Reduce el almíbar hasta que los plátanos estén brillantes y tiernos.",
+        "tiempo": "30 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Tarta de limón",
+        "descripcion": "Tarta fresca con base de galleta y relleno cremoso de limón.",
+        "ingredientes": "200 g de galletas dulces; 80 g de mantequilla derretida; 1 lata de leche condensada; ½ taza de jugo de limón; 3 yemas; ralladura de limón.",
+        "preparacion": "1. Tritura las galletas y mezcla con mantequilla. 2. Presiona en un molde y refrigera 15 minutos. 3. Mezcla leche condensada, jugo, ralladura y yemas. 4. Vierte sobre la base. 5. Hornea a 170 °C durante 15 minutos y refrigera hasta enfriar.",
+        "tiempo": "40 minutos + refrigeración",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Cheesecake frío de fresa",
+        "descripcion": "Pastel frío de queso crema con una cubierta de fresas.",
+        "ingredientes": "200 g de galletas; 80 g de mantequilla; 300 g de queso crema; ½ taza de azúcar; ½ taza de crema para batir; 1 cucharadita de vainilla; 1 taza de fresas; 1 cucharadita de gelatina sin sabor.",
+        "preparacion": "1. Tritura galletas y mezcla con mantequilla; presiona en un molde. 2. Bate queso crema, azúcar y vainilla. 3. Incorpora crema batida. 4. Disuelve la gelatina e intégrala a la mezcla. 5. Vierte sobre la base y refrigera 4 horas. 6. Decora con fresas.",
+        "tiempo": "30 minutos + refrigeración",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Torrejas de pan",
+        "descripcion": "Rebanadas de pan remojadas en leche y huevo, doradas y espolvoreadas con canela.",
+        "ingredientes": "6 rebanadas de pan del día anterior; 1 taza de leche; 2 huevos; 2 cucharadas de azúcar; ½ cucharadita de canela; aceite; azúcar adicional.",
+        "preparacion": "1. Mezcla leche, azúcar y canela. 2. Remoja brevemente las rebanadas de pan. 3. Pásalas por huevo batido. 4. Dora en una sartén con poco aceite por ambos lados. 5. Escurre y espolvorea azúcar y canela.",
+        "tiempo": "20 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Pie de manzana",
+        "descripcion": "Tarta de manzana con canela y una cubierta dorada.",
+        "ingredientes": "2 láminas de masa para pie; 3 manzanas; ⅓ taza de azúcar; 1 cucharadita de canela; 1 cucharada de harina; 1 cucharada de jugo de limón; 1 huevo.",
+        "preparacion": "1. Precalienta el horno a 190 °C. 2. Pela y corta las manzanas; mezcla con azúcar, canela, harina y limón. 3. Coloca una lámina de masa en el molde y añade el relleno. 4. Cubre con la otra lámina y sella los bordes. 5. Pinta con huevo y hornea de 35 a 40 minutos.",
+        "tiempo": "60 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Helado casero de banano",
+        "descripcion": "Helado cremoso preparado con bananos congelados y un toque de vainilla.",
+        "ingredientes": "3 bananos maduros congelados en rodajas; 2 cucharadas de leche; ½ cucharadita de vainilla; 1 cucharada de cacao opcional.",
+        "preparacion": "1. Congela las rodajas de banano durante al menos 4 horas. 2. Colócalas en un procesador o licuadora potente. 3. Añade leche y vainilla. 4. Procesa hasta lograr una textura cremosa. 5. Sirve inmediatamente o congela 30 minutos para una consistencia más firme.",
+        "tiempo": "10 minutos + congelación",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Galletas de avena y pasas",
+        "descripcion": "Galletas suaves con avena, pasas y canela.",
+        "ingredientes": "1 taza de avena; ¾ taza de harina; ½ taza de azúcar morena; 1 huevo; ⅓ taza de mantequilla; ½ taza de pasas; ½ cucharadita de canela; ½ cucharadita de polvo de hornear.",
+        "preparacion": "1. Precalienta el horno a 180 °C. 2. Bate mantequilla y azúcar. 3. Añade huevo. 4. Incorpora harina, avena, canela y polvo de hornear. 5. Agrega pasas, forma porciones y hornea de 12 a 15 minutos.",
+        "tiempo": "30 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Pan de banano",
+        "descripcion": "Pan dulce y húmedo elaborado con bananos maduros.",
+        "ingredientes": "3 bananos maduros; 1½ tazas de harina; 1 huevo; ½ taza de azúcar; ⅓ taza de aceite; 1 cucharadita de polvo de hornear; ½ cucharadita de canela.",
+        "preparacion": "1. Precalienta el horno a 180 °C. 2. Tritura los bananos. 3. Mezcla con huevo, azúcar y aceite. 4. Incorpora harina, polvo de hornear y canela. 5. Vierte en un molde engrasado y hornea de 45 a 50 minutos.",
+        "tiempo": "60 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Natilla de maíz",
+        "descripcion": "Postre espeso de maíz con leche, canela y vainilla.",
+        "ingredientes": "2 tazas de leche; ½ taza de maíz dulce licuado y colado; ¼ taza de azúcar; 2 cucharadas de maicena; 1 rama de canela; ½ cucharadita de vainilla.",
+        "preparacion": "1. Disuelve la maicena en ¼ taza de leche fría. 2. Calienta el resto de la leche con el maíz, azúcar y canela. 3. Añade la maicena disuelta. 4. Cocina removiendo hasta espesar. 5. Agrega vainilla, vierte en recipientes y enfría.",
+        "tiempo": "25 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Trufas de chocolate y coco",
+        "descripcion": "Pequeñas bolitas de chocolate cubiertas con coco rallado.",
+        "ingredientes": "200 g de chocolate semiamargo; ½ taza de crema de leche; 1 taza de coco rallado; 1 cucharadita de vainilla.",
+        "preparacion": "1. Calienta la crema sin dejar que hierva. 2. Viértela sobre el chocolate picado y espera 2 minutos. 3. Mezcla hasta fundir y añade vainilla. 4. Refrigera 2 horas. 5. Forma bolitas y pásalas por coco rallado.",
+        "tiempo": "20 minutos + refrigeración",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Pastel de zanahoria",
+        "descripcion": "Bizcocho especiado de zanahoria con una cubierta suave de queso crema.",
+        "ingredientes": "1½ tazas de harina; 1 taza de zanahoria rallada; ¾ taza de azúcar; 2 huevos; ½ taza de aceite; 1 cucharadita de canela; 1 cucharadita de polvo de hornear; 150 g de queso crema; ¼ taza de azúcar glas.",
+        "preparacion": "1. Precalienta el horno a 180 °C. 2. Bate huevos, azúcar y aceite. 3. Añade harina, canela y polvo de hornear. 4. Incorpora zanahoria y vierte en un molde. 5. Hornea de 30 a 35 minutos. 6. Enfría y cubre con queso crema batido con azúcar glas.",
+        "tiempo": "55 minutos",
+        "dificultad": "Media"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Crumble de piña",
+        "descripcion": "Piña horneada con una cubierta crocante de avena y mantequilla.",
+        "ingredientes": "2 tazas de piña en cubos; 1 cucharada de azúcar; 1 cucharadita de jugo de limón; ½ taza de avena; ¼ taza de harina; ¼ taza de azúcar morena; 3 cucharadas de mantequilla fría.",
+        "preparacion": "1. Precalienta el horno a 180 °C. 2. Mezcla piña con azúcar y limón y coloca en una fuente. 3. Combina avena, harina y azúcar morena. 4. Integra la mantequilla con los dedos hasta formar migas. 5. Distribuye sobre la piña y hornea 25 minutos.",
+        "tiempo": "40 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Postre",
+        "nombre": "Pudín de pan",
+        "descripcion": "Postre tradicional que aprovecha pan del día anterior con leche y canela.",
+        "ingredientes": "4 tazas de pan en cubos; 2 tazas de leche; 2 huevos; ½ taza de azúcar; ¼ taza de pasas; 1 cucharadita de vainilla; ½ cucharadita de canela.",
+        "preparacion": "1. Remoja el pan en la leche durante 10 minutos. 2. Añade huevos, azúcar, vainilla y canela. 3. Incorpora las pasas. 4. Vierte en un molde engrasado. 5. Hornea a baño María a 180 °C durante 40 a 45 minutos.",
+        "tiempo": "60 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Chicha de arroz con piña",
+        "descripcion": "Bebida casera de arroz y piña, aromatizada con canela.",
+        "ingredientes": "½ taza de arroz; 2 tazas de piña en cubos; 5 tazas de agua; 1 rama de canela; ¼ taza de azúcar; hielo al gusto.",
+        "preparacion": "1. Cocina el arroz con la canela y 3 tazas de agua hasta que esté muy suave. 2. Cocina la piña con el resto del agua durante 10 minutos y deja enfriar. 3. Retira la canela y licúa el arroz con la piña y su líquido. 4. Cuela si deseas, endulza y sirve con hielo.",
+        "tiempo": "40 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Limonada natural",
+        "descripcion": "Bebida refrescante de limón recién exprimido con agua y hielo.",
+        "ingredientes": "5 limones; 1 litro de agua fría; ¼ taza de azúcar; hielo; hojas de hierbabuena opcionales.",
+        "preparacion": "1. Exprime los limones y retira las semillas. 2. Disuelve el azúcar en un poco de agua. 3. Mezcla el jugo con el resto del agua. 4. Prueba y ajusta el dulzor. 5. Sirve con hielo y hierbabuena.",
+        "tiempo": "10 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Chicha de maracuyá",
+        "descripcion": "Bebida tropical de maracuyá con sabor ácido y dulce equilibrado.",
+        "ingredientes": "6 maracuyás; 1 litro de agua fría; ¼ taza de azúcar; hielo al gusto.",
+        "preparacion": "1. Extrae la pulpa de los maracuyás. 2. Licúa brevemente con parte del agua, usando pulsos cortos para separar la pulpa de las semillas. 3. Cuela. 4. Mezcla con el resto del agua y azúcar. 5. Sirve bien fría.",
+        "tiempo": "10 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Jugo de sandía",
+        "descripcion": "Jugo ligero de sandía fresca, ideal para días calurosos.",
+        "ingredientes": "3 tazas de sandía sin semillas en cubos; ½ taza de agua fría; 1 cucharada de jugo de limón; hielo al gusto.",
+        "preparacion": "1. Retira las semillas de la sandía y corta en cubos. 2. Coloca la fruta en la licuadora con el agua. 3. Añade el jugo de limón. 4. Licúa hasta integrar. 5. Sirve con hielo; cuela si prefieres una textura más ligera.",
+        "tiempo": "5 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Batido de fresa y banano",
+        "descripcion": "Batido cremoso de fresas, banano y leche.",
+        "ingredientes": "1 taza de fresas; 1 banano; 1 taza de leche; ½ taza de yogur natural; 1 cucharadita de miel; hielo.",
+        "preparacion": "1. Lava y retira las hojas de las fresas. 2. Pela el banano. 3. Coloca frutas, leche, yogur y miel en la licuadora. 4. Licúa hasta que quede cremoso. 5. Agrega hielo y licúa unos segundos más.",
+        "tiempo": "5 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Agua de pepino y limón",
+        "descripcion": "Agua fresca infusionada con pepino, limón y hierbabuena.",
+        "ingredientes": "½ pepino; 2 limones; 1 litro de agua; 6 hojas de hierbabuena; hielo al gusto.",
+        "preparacion": "1. Lava el pepino y córtalo en rodajas finas. 2. Corta un limón en rodajas y exprime el otro. 3. Coloca todo en una jarra con agua y hierbabuena. 4. Refrigera durante 20 minutos. 5. Sirve con hielo.",
+        "tiempo": "25 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Horchata de arroz",
+        "descripcion": "Bebida fría de arroz con canela y vainilla, de textura suave.",
+        "ingredientes": "1 taza de arroz; 1 rama de canela; 4 tazas de agua; 1 taza de leche; ¼ taza de azúcar; ½ cucharadita de vainilla.",
+        "preparacion": "1. Enjuaga el arroz y colócalo en un recipiente con agua y canela. 2. Refrigera de 4 a 6 horas. 3. Licúa el arroz con el agua de remojo. 4. Cuela y mezcla con leche, azúcar y vainilla. 5. Sirve con hielo.",
+        "tiempo": "15 minutos + remojo",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Jugo de mango",
+        "descripcion": "Bebida tropical preparada con mango maduro y agua fría.",
+        "ingredientes": "2 mangos maduros; 3 tazas de agua fría; 1 cucharada de limón; azúcar al gusto; hielo.",
+        "preparacion": "1. Pela los mangos y corta la pulpa. 2. Coloca la fruta en la licuadora con el agua. 3. Añade limón y azúcar si hace falta. 4. Licúa hasta obtener una mezcla uniforme. 5. Cuela si deseas y sirve frío.",
+        "tiempo": "10 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Limonada de hierbabuena",
+        "descripcion": "Limonada aromática con hojas frescas de hierbabuena.",
+        "ingredientes": "4 limones; 1 litro de agua; ¼ taza de azúcar; 10 hojas de hierbabuena; hielo.",
+        "preparacion": "1. Exprime los limones. 2. Disuelve el azúcar en media taza de agua. 3. Coloca el jugo, el resto del agua y la hierbabuena en una jarra. 4. Presiona suavemente algunas hojas para liberar su aroma. 5. Añade hielo y sirve.",
+        "tiempo": "10 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Batido de papaya",
+        "descripcion": "Batido suave de papaya con leche y un toque de vainilla.",
+        "ingredientes": "2 tazas de papaya madura en cubos; 1 taza de leche fría; ½ taza de yogur natural; ½ cucharadita de vainilla; hielo.",
+        "preparacion": "1. Retira las semillas y la cáscara de la papaya. 2. Corta la pulpa en cubos. 3. Coloca todos los ingredientes en la licuadora. 4. Licúa hasta obtener una bebida homogénea. 5. Sirve inmediatamente.",
+        "tiempo": "5 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Jugo de piña con hierbabuena",
+        "descripcion": "Jugo refrescante de piña con un aroma herbal suave.",
+        "ingredientes": "2 tazas de piña en cubos; 3 tazas de agua fría; 6 hojas de hierbabuena; 1 cucharada de limón; azúcar al gusto.",
+        "preparacion": "1. Pela y corta la piña. 2. Licúa con el agua y las hojas de hierbabuena. 3. Cuela si lo prefieres. 4. Añade limón y endulza al gusto. 5. Refrigera o sirve con hielo.",
+        "tiempo": "10 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Chocolate caliente",
+        "descripcion": "Bebida cremosa de leche y cacao, perfecta para una tarde fresca.",
+        "ingredientes": "2 tazas de leche; 2 cucharadas de cacao en polvo; 1 cucharada de azúcar; ¼ cucharadita de canela; ½ cucharadita de vainilla.",
+        "preparacion": "1. Coloca la leche en una olla a fuego medio. 2. Disuelve el cacao y el azúcar en un poco de leche fría. 3. Incorpora la mezcla a la olla. 4. Añade canela y vainilla. 5. Calienta removiendo, sin dejar que hierva.",
+        "tiempo": "10 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Té frío de limón",
+        "descripcion": "Té negro enfriado con limón y un toque de azúcar.",
+        "ingredientes": "2 bolsitas de té negro; 3 tazas de agua; 2 cucharadas de jugo de limón; 2 cucharadas de azúcar; hielo; rodajas de limón.",
+        "preparacion": "1. Hierve una taza de agua y añade las bolsitas de té durante 4 minutos. 2. Retira las bolsitas y disuelve el azúcar. 3. Agrega el resto del agua fría y el jugo de limón. 4. Refrigera. 5. Sirve con hielo y rodajas de limón.",
+        "tiempo": "10 minutos + enfriado",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Licuado de avena y canela",
+        "descripcion": "Bebida nutritiva de avena con leche, canela y vainilla.",
+        "ingredientes": "½ taza de avena; 2 tazas de leche; ½ cucharadita de canela; ½ cucharadita de vainilla; 1 cucharada de miel; hielo.",
+        "preparacion": "1. Coloca la avena y la leche en la licuadora. 2. Añade canela, vainilla y miel. 3. Licúa hasta integrar. 4. Deja reposar 5 minutos para que la avena se hidrate. 5. Vuelve a licuar con hielo y sirve.",
+        "tiempo": "10 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Jugo de guayaba",
+        "descripcion": "Jugo de guayaba fresca con un sabor dulce y ligeramente ácido.",
+        "ingredientes": "4 guayabas maduras; 3 tazas de agua fría; 1 cucharada de limón; azúcar al gusto; hielo.",
+        "preparacion": "1. Lava las guayabas y retira los extremos. 2. Córtalas y licúa con el agua. 3. Cuela para retirar las semillas. 4. Añade limón y endulza al gusto. 5. Sirve frío.",
+        "tiempo": "10 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Agua de tamarindo",
+        "descripcion": "Bebida tradicional de tamarindo con un equilibrio de acidez y dulzor.",
+        "ingredientes": "½ taza de pulpa de tamarindo; 1 litro de agua; ⅓ taza de azúcar; hielo.",
+        "preparacion": "1. Coloca la pulpa de tamarindo en 2 tazas de agua tibia durante 15 minutos. 2. Deshaz la pulpa con una cuchara. 3. Cuela para retirar fibras y semillas. 4. Mezcla con el resto del agua y el azúcar. 5. Refrigera y sirve con hielo.",
+        "tiempo": "20 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Batido de piña y coco",
+        "descripcion": "Bebida cremosa de piña con leche de coco y hielo.",
+        "ingredientes": "1½ tazas de piña; ¾ taza de leche de coco; ½ taza de yogur natural; 1 cucharadita de miel; hielo.",
+        "preparacion": "1. Corta la piña en cubos. 2. Coloca piña, leche de coco y yogur en la licuadora. 3. Añade miel y hielo. 4. Licúa hasta obtener una textura cremosa. 5. Sirve inmediatamente.",
+        "tiempo": "5 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Café frío con leche",
+        "descripcion": "Café preparado y enfriado, mezclado con leche y hielo.",
+        "ingredientes": "1 taza de café fuerte preparado y frío; ½ taza de leche; 1 cucharadita de azúcar o miel; hielo; canela opcional.",
+        "preparacion": "1. Prepara el café y deja que se enfríe. 2. Disuelve el azúcar mientras aún está tibio, si lo utilizas. 3. Llena un vaso con hielo. 4. Añade el café y la leche. 5. Mezcla y termina con una pizca de canela.",
+        "tiempo": "5 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Refresco de naranja y zanahoria",
+        "descripcion": "Bebida de naranja natural combinada con zanahoria para un sabor suave.",
+        "ingredientes": "3 naranjas; 1 zanahoria pequeña; 1 taza de agua fría; 1 cucharadita de limón; hielo.",
+        "preparacion": "1. Exprime las naranjas. 2. Pela y corta la zanahoria en trozos pequeños. 3. Licúa la zanahoria con el agua y cuela. 4. Mezcla con el jugo de naranja y el limón. 5. Sirve con hielo.",
+        "tiempo": "10 minutos",
+        "dificultad": "Fácil"
+    },
+    {
+        "categoria": "Bebida",
+        "nombre": "Chicha de limón con raspadura",
+        "descripcion": "Bebida casera de limón endulzada con raspadura y servida bien fría.",
+        "ingredientes": "5 limones; 1 litro de agua; 80 g de raspadura; hielo; 1 trocito de jengibre opcional.",
+        "preparacion": "1. Calienta una taza de agua con la raspadura hasta disolverla. 2. Deja enfriar el jarabe. 3. Exprime los limones y cuela el jugo. 4. Mezcla con el resto del agua y el jarabe. 5. Refrigera y sirve con hielo.",
+        "tiempo": "15 minutos",
+        "dificultad": "Fácil"
+    }
+]

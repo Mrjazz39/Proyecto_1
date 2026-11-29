@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block titulo %}Detalle de receta{% endblock %}
@@ -20,7 +19,7 @@
 
     <h3>Información de la receta</h3>
 
-    <p><strong>Categoría:</strong> {{ receta.categoria }}</p>
+    <p><strong>Categoría:</strong> {{ receta.categoria.nombre }}</p>
 
     <p><strong>Tiempo de preparación:</strong> {{ receta.tiempo }}</p>
 

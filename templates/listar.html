@@ -9,44 +9,163 @@
     <a href="{{ url_for('agregar') }}" class="boton">+ Agregar Receta</a>
 </div>
 
+<form method="GET" action="{{ url_for('listar') }}" class="barra-filtros">
+
+    <label for="categoria_id">Categoría:</label>
+
+    <select name="categoria_id" id="categoria_id">
+        <option value="">Todas las categorías</option>
+
+        {% for categoria in categorias %}
+            <option
+                value="{{ categoria.id }}"
+                {% if categoria_seleccionada == categoria.id|string %}selected{% endif %}
+            >
+                {{ categoria.nombre }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit" class="boton">Filtrar</button>
+
+    <a href="{{ url_for('listar') }}" class="boton boton-secundario">
+        Limpiar
+    </a>
+
+</form>
+
 {% if recetas %}
+
     <div class="grid-recetas">
+
         {% for receta in recetas %}
+
             <div class="tarjeta-receta">
-                <!-- Imagen decorativa superior -->
+
                 <div class="card-imagen">
                     <span class="icono-plato">🍲</span>
                 </div>
-                
+
                 <div class="card-contenido">
-                    <span class="badge-categoria">{{ receta.categoria }}</span>
-                    
+
+                    <span class="badge-categoria">
+                        {{ receta.categoria.nombre }}
+                    </span>
+
                     <h3>{{ receta.nombre }}</h3>
-                    <p class="descripcion-corta">{{ receta.descripcion[:80] }}...</p>
-                    
+
+                    <p class="descripcion-corta">
+                        {{ receta.descripcion[:80] }}{% if receta.descripcion|length > 80 %}...{% endif %}
+                    </p>
+
                     <div class="info-receta">
-                        <span>⏱ {{ receta.tiempo }}</span>
-                        <span>📊 {{ receta.dificultad }}</span>
+
+                        <span class="dato-receta">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path d="M12 7v5l3 2"></path>
+                            </svg>
+                            {{ receta.tiempo }}
+                        </span>
+
+                        <span class="dato-receta">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 19a8 8 0 1 1 16 0"></path>
+                                <path d="M12 11l4-4"></path>
+                                <circle cx="12" cy="19" r="1"></circle>
+                            </svg>
+                            {{ receta.dificultad }}
+                        </span>
+
                     </div>
 
                     <div class="acciones-tarjeta">
-                        <a href="{{ url_for('detalle', id=receta.id) }}" class="boton boton-secundario">Ver</a>
-                        <a href="{{ url_for('editar', id=receta.id) }}" class="boton boton-secundario">Editar</a>
-                        
-                        <form action="{{ url_for('eliminar', id=receta.id) }}" method="POST" class="form-eliminar" onsubmit="return confirm('¿Eliminar esta receta?');">
-                            <button type="submit" class="eliminar">X</button>
+
+                        <a href="{{ url_for('detalle', id=receta.id) }}" class="boton boton-secundario">
+                            Ver
+                        </a>
+
+                        <a href="{{ url_for('editar', id=receta.id) }}" class="boton boton-secundario">
+                            Editar
+                        </a>
+
+                        <form
+                            action="{{ url_for('eliminar', id=receta.id) }}"
+                            method="POST"
+                            class="form-eliminar"
+                            onsubmit="return confirm('¿Eliminar esta receta?');"
+                        >
+                            <button type="submit" class="eliminar">
+                                Eliminar
+                            </button>
                         </form>
+
                     </div>
+
                 </div>
+
             </div>
+
         {% endfor %}
+
     </div>
+
+    {% if paginacion.pages > 1 %}
+
+        <div class="paginacion">
+
+            {% if paginacion.has_prev %}
+                <a
+                    href="{{ url_for('listar', pagina=paginacion.prev_num, categoria_id=categoria_seleccionada) }}"
+                    class="boton boton-secundario"
+                >
+                    ← Anterior
+                </a>
+            {% endif %}
+
+            <span>
+                Página {{ paginacion.page }} de {{ paginacion.pages }}
+            </span>
+
+            {% if paginacion.has_next %}
+                <a
+                    href="{{ url_for('listar', pagina=paginacion.next_num, categoria_id=categoria_seleccionada) }}"
+                    class="boton boton-secundario"
+                >
+                    Siguiente →
+                </a>
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
 {% else %}
-    <div class="tarjeta" style="text-align: center; padding: 50px;">
-        <h3>Todavía no hay recetas registradas 🍽️</h3>
-        <p>¡Agrega tu primera receta para empezar!</p>
-        <a href="{{ url_for('agregar') }}" class="boton" style="margin-top: 20px;">Crear Receta</a>
+
+    <div class="tarjeta mensaje-vacio">
+
+        {% if categoria_seleccionada %}
+
+            <h3>No se encontraron recetas en esta categoría.</h3>
+            <p>Prueba seleccionando otra categoría.</p>
+
+            <a href="{{ url_for('listar') }}" class="boton">
+                Ver todas las recetas
+            </a>
+
+        {% else %}
+
+            <h3>Todavía no hay recetas registradas 🍽️</h3>
+            <p>¡Agrega tu primera receta para empezar!</p>
+
+            <a href="{{ url_for('agregar') }}" class="boton">
+                Crear Receta
+            </a>
+
+        {% endif %}
+
     </div>
+
 {% endif %}
 
 {% endblock %}
