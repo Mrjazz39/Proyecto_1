@@ -9,15 +9,21 @@
 
 <body>
 
-    <!-- Decoraciones flotantes -->
+    <!-- Decoraciones flotantes de fondo -->
     <img src="{{ url_for('static', filename='img/pan.png') }}" alt="" class="decoracion-pan flotar">
     <img src="{{ url_for('static', filename='img/tacos.png') }}" alt="" class="decoracion-tacos flotar">
 
     <header>
+        <!-- NUEVO: Imagen de cubiertos a la izquierda -->
+        <img src="{{ url_for('static', filename='img/tenedor_izq.png') }}" alt="Cubiertos" class="cubierto-decorativo cubierto-izq">
+
         <div class="header-content">
             <img src="{{ url_for('static', filename='img/chefsito.png') }}" alt="Mis Recetas" class="logo-chef">
             <p>Tu espacio para organizar tus recetas favoritas</p>
         </div>
+
+        <!-- NUEVO: Imagen de cubiertos a la derecha -->
+        <img src="{{ url_for('static', filename='img/tenedor_der.png') }}" alt="Cubiertos" class="cubierto-decorativo cubierto-der">
     </header>
 
     <nav>

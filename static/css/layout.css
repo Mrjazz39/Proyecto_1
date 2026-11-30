@@ -176,3 +176,63 @@ nav {
     50% { transform: translateY(-15px); }
     100% { transform: translateY(0px); }
 }
+
+/* =========================================
+   CUBIERTOS EN LAS ESQUINAS DEL HEADER
+   ========================================= */
+
+.cubierto-decorativo {
+    position: absolute;
+    top: 50%; 
+    transform: translateY(-50%); 
+    width: 420px; 
+    height: auto;
+    object-fit: contain;
+    
+   
+    mix-blend-mode: screen; 
+    
+    /* Brillo naranja */
+    filter: drop-shadow(0px 0px 25px rgba(255, 152, 0, 0.6));
+    transition: all 0.5s ease;
+    z-index: 1;
+}
+
+/* Efecto al pasar el mouse */
+.cubierto-decorativo:hover {
+    transform: translateY(-50%) scale(1.1);
+    filter: drop-shadow(0px 0px 40px rgba(255, 152, 0, 0.9));
+}
+
+
+.cubierto-izq {
+    left: 3%; /* Antes 5% */
+}
+
+.cubierto-der {
+    right: 3%; /* Antes 5% */
+}
+
+/* Ajuste para Tablets */
+@media (max-width: 1024px) {
+    .cubierto-decorativo {
+        width: 150px;
+    }
+}
+
+/* Ajuste para celulares  */
+@media (max-width: 900px) {
+    .cubierto-decorativo {
+        width: 90px; 
+        opacity: 0.5; 
+    }
+    .cubierto-izq { left: 1%; }
+    .cubierto-der { right: 1%; }
+}
+
+@media (max-width: 600px) {
+    .cubierto-decorativo {
+        width: 60px;
+        opacity: 0.3;
+    }
+}
