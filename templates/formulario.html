@@ -14,54 +14,56 @@
 
     <form method="POST" action="{{ url_for('editar', id=receta.id) if receta is defined else url_for('agregar') }}">
 
+        {{ form.hidden_tag() }}
+
         <label>Nombre de la receta:</label>
-        <input
-            type="text"
-            name="nombre"
-            value="{{ receta.nombre if receta is defined else '' }}"
-            required
-        >
+        {{ form.nombre() }}
+
+        {% for error in form.nombre.errors %}
+            <div class="alert alert-error">{{ error }}</div>
+        {% endfor %}
 
         <label>Descripción:</label>
-        <textarea name="descripcion" rows="3" required>{{ receta.descripcion if receta is defined else '' }}</textarea>
+        {{ form.descripcion(rows=3) }}
+
+        {% for error in form.descripcion.errors %}
+            <div class="alert alert-error">{{ error }}</div>
+        {% endfor %}
 
         <label>Ingredientes:</label>
-        <textarea name="ingredientes" rows="5" required>{{ receta.ingredientes if receta is defined else '' }}</textarea>
+        {{ form.ingredientes(rows=5) }}
+
+        {% for error in form.ingredientes.errors %}
+            <div class="alert alert-error">{{ error }}</div>
+        {% endfor %}
 
         <label>Preparación:</label>
-        <textarea name="preparacion" rows="5" required>{{ receta.preparacion if receta is defined else '' }}</textarea>
+        {{ form.preparacion(rows=5) }}
+
+        {% for error in form.preparacion.errors %}
+            <div class="alert alert-error">{{ error }}</div>
+        {% endfor %}
 
         <label>Categoría:</label>
-        <select name="categoria_id" required>
-            <option value="">Selecciona una categoría</option>
+        {{ form.categoria_id() }}
 
-            {% for categoria in categorias %}
-                <option
-                    value="{{ categoria.id }}"
-                    {% if receta is defined and receta.categoria_id == categoria.id %}selected{% endif %}
-                >
-                    {{ categoria.nombre }}
-                </option>
-            {% endfor %}
-
-        </select>
+        {% for error in form.categoria_id.errors %}
+            <div class="alert alert-error">{{ error }}</div>
+        {% endfor %}
 
         <label>Tiempo de preparación:</label>
-        <input
-            type="text"
-            name="tiempo"
-            placeholder="Ejemplo: 30 minutos"
-            value="{{ receta.tiempo if receta is defined else '' }}"
-            required
-        >
+        {{ form.tiempo(placeholder='Ejemplo: 30 minutos') }}
+
+        {% for error in form.tiempo.errors %}
+            <div class="alert alert-error">{{ error }}</div>
+        {% endfor %}
 
         <label>Dificultad:</label>
-        <select name="dificultad" required>
-            <option value="">Selecciona la dificultad</option>
-            <option value="Fácil" {% if receta is defined and receta.dificultad == 'Fácil' %}selected{% endif %}>Fácil</option>
-            <option value="Media" {% if receta is defined and receta.dificultad == 'Media' %}selected{% endif %}>Media</option>
-            <option value="Difícil" {% if receta is defined and receta.dificultad == 'Difícil' %}selected{% endif %}>Difícil</option>
-        </select>
+        {{ form.dificultad() }}
+
+        {% for error in form.dificultad.errors %}
+            <div class="alert alert-error">{{ error }}</div>
+        {% endfor %}
 
         <div style="margin-top: 20px; display: flex; gap: 10px;">
 

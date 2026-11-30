@@ -1,14 +1,82 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
+from flask_wtf import FlaskForm
+from wtforms import StringField, TextAreaField, SelectField
+from wtforms.validators import DataRequired, Length, InputRequired, NumberRange
 from models import db, Receta, Categoria
 
 app = Flask(__name__)
-app.secret_key = 'mi_clave_secreta_super_segura'
+
+app.config['SECRET_KEY'] = 'mi_clave_secreta_super_segura'
 
 # Configuración de la base de datos
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///recetas.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db.init_app(app)
+
+
+# Formulario de recetas
+class RecetaForm(FlaskForm):
+
+    nombre = StringField(
+        'Nombre',
+        validators=[
+            DataRequired(message='El nombre es obligatorio.'),
+            Length(max=100, message='Máximo 100 caracteres.')
+        ]
+    )
+
+    descripcion = TextAreaField(
+        'Descripción',
+        validators=[
+            DataRequired(message='La descripción es obligatoria.')
+        ]
+    )
+
+    ingredientes = TextAreaField(
+        'Ingredientes',
+        validators=[
+            DataRequired(message='Los ingredientes son obligatorios.')
+        ]
+    )
+
+    preparacion = TextAreaField(
+        'Preparación',
+        validators=[
+            DataRequired(message='La preparación es obligatoria.')
+        ]
+    )
+
+    categoria_id = SelectField(
+        'Categoría',
+        coerce=int,
+        validators=[
+            InputRequired(message='Selecciona una categoría.'),
+            NumberRange(min=1, message='Selecciona una categoría válida.')
+        ]
+    )
+
+    tiempo = StringField(
+        'Tiempo',
+        validators=[
+            DataRequired(message='El tiempo es obligatorio.'),
+            Length(max=50, message='Máximo 50 caracteres.')
+        ]
+    )
+
+    dificultad = SelectField(
+        'Dificultad',
+        choices=[
+            ('', 'Selecciona la dificultad'),
+            ('Fácil', 'Fácil'),
+            ('Media', 'Media'),
+            ('Difícil', 'Difícil')
+        ],
+        validators=[
+            DataRequired(message='Selecciona una dificultad.')
+        ]
+    )
+
 
 with app.app_context():
     db.create_all()
@@ -30,6 +98,7 @@ with app.app_context():
     db.session.commit()
 
 
+# INICIO
 @app.route('/')
 def index():
     return render_template('index.html')
@@ -39,17 +108,13 @@ def index():
 @app.route('/listar')
 def listar():
 
-    # Obtener el filtro de categoría y el número de página
     categoria_id = request.args.get('categoria_id', '').strip()
     pagina = request.args.get('pagina', 1, type=int)
 
-    # Obtener las categorías para el filtro
     categorias = Categoria.query.order_by(Categoria.nombre.asc()).all()
 
-    # Consulta de recetas con JOIN
     consulta = Receta.query.join(Categoria)
 
-    # Filtrar por categoría si se seleccionó una válida
     if categoria_id:
         if categoria_id.isdigit():
             consulta = consulta.filter(
@@ -58,10 +123,8 @@ def listar():
         else:
             categoria_id = ''
 
-    # Ordenar alfabéticamente por nombre
     consulta = consulta.order_by(Receta.nombre.asc())
 
-    # Mostrar máximo 12 recetas por página
     paginacion = consulta.paginate(
         page=max(1, pagina),
         per_page=12,
@@ -82,41 +145,36 @@ def listar():
 @app.route('/agregar', methods=['GET', 'POST'])
 def agregar():
 
+    form = RecetaForm()
     categorias = Categoria.query.order_by(Categoria.nombre).all()
 
-    if request.method == 'POST':
+    form.categoria_id.choices = [
+        (0, 'Selecciona una categoría')
+    ] + [
+        (categoria.id, categoria.nombre)
+        for categoria in categorias
+    ]
 
-        nombre = request.form.get('nombre', '').strip()
-        descripcion = request.form.get('descripcion', '').strip()
-        ingredientes = request.form.get('ingredientes', '').strip()
-        preparacion = request.form.get('preparacion', '').strip()
-        categoria_id = request.form.get('categoria_id', '').strip()
-        tiempo = request.form.get('tiempo', '').strip()
-        dificultad = request.form.get('dificultad', '').strip()
+    if form.validate_on_submit():
 
-        # Validar campos obligatorios
-        if not all([
-            nombre, descripcion, ingredientes, preparacion,
-            categoria_id, tiempo, dificultad
-        ]):
-            flash('¡Error! Todos los campos son obligatorios.', 'error')
-            return redirect(url_for('agregar'))
-
-        # Comprobar que la categoría exista
-        categoria = db.session.get(Categoria, categoria_id)
+        categoria = db.session.get(Categoria, form.categoria_id.data)
 
         if not categoria:
             flash('La categoría seleccionada no es válida.', 'error')
-            return redirect(url_for('agregar'))
+            return render_template(
+                'formulario.html',
+                form=form,
+                categorias=categorias
+            )
 
         nueva_receta = Receta(
-            nombre=nombre,
-            descripcion=descripcion,
-            ingredientes=ingredientes,
-            preparacion=preparacion,
+            nombre=form.nombre.data.strip(),
+            descripcion=form.descripcion.data.strip(),
+            ingredientes=form.ingredientes.data.strip(),
+            preparacion=form.preparacion.data.strip(),
             categoria_id=categoria.id,
-            tiempo=tiempo,
-            dificultad=dificultad
+            tiempo=form.tiempo.data.strip(),
+            dificultad=form.dificultad.data
         )
 
         db.session.add(nueva_receta)
@@ -125,7 +183,11 @@ def agregar():
         flash('¡Receta guardada exitosamente!', 'exito')
         return redirect(url_for('listar'))
 
-    return render_template('formulario.html', categorias=categorias)
+    return render_template(
+        'formulario.html',
+        form=form,
+        categorias=categorias
+    )
 
 
 # DETALLE DE UNA RECETA
@@ -147,38 +209,44 @@ def editar(id):
     receta = Receta.query.get_or_404(id)
     categorias = Categoria.query.order_by(Categoria.nombre).all()
 
-    if request.method == 'POST':
+    form = RecetaForm()
 
-        nombre = request.form.get('nombre', '').strip()
-        descripcion = request.form.get('descripcion', '').strip()
-        ingredientes = request.form.get('ingredientes', '').strip()
-        preparacion = request.form.get('preparacion', '').strip()
-        categoria_id = request.form.get('categoria_id', '').strip()
-        tiempo = request.form.get('tiempo', '').strip()
-        dificultad = request.form.get('dificultad', '').strip()
+    form.categoria_id.choices = [
+        (0, 'Selecciona una categoría')
+    ] + [
+        (categoria.id, categoria.nombre)
+        for categoria in categorias
+    ]
 
-        # Validar campos obligatorios
-        if not all([
-            nombre, descripcion, ingredientes, preparacion,
-            categoria_id, tiempo, dificultad
-        ]):
-            flash('¡Error! Todos los campos son obligatorios.', 'error')
-            return redirect(url_for('editar', id=id))
+    if request.method == 'GET':
+        form.nombre.data = receta.nombre
+        form.descripcion.data = receta.descripcion
+        form.ingredientes.data = receta.ingredientes
+        form.preparacion.data = receta.preparacion
+        form.categoria_id.data = receta.categoria_id
+        form.tiempo.data = receta.tiempo
+        form.dificultad.data = receta.dificultad
 
-        # Comprobar que la categoría exista
-        categoria = db.session.get(Categoria, categoria_id)
+    if form.validate_on_submit():
+
+        categoria = db.session.get(Categoria, form.categoria_id.data)
 
         if not categoria:
             flash('La categoría seleccionada no es válida.', 'error')
-            return redirect(url_for('editar', id=id))
+            return render_template(
+                'formulario.html',
+                form=form,
+                categorias=categorias,
+                receta=receta
+            )
 
-        receta.nombre = nombre
-        receta.descripcion = descripcion
-        receta.ingredientes = ingredientes
-        receta.preparacion = preparacion
+        receta.nombre = form.nombre.data.strip()
+        receta.descripcion = form.descripcion.data.strip()
+        receta.ingredientes = form.ingredientes.data.strip()
+        receta.preparacion = form.preparacion.data.strip()
         receta.categoria_id = categoria.id
-        receta.tiempo = tiempo
-        receta.dificultad = dificultad
+        receta.tiempo = form.tiempo.data.strip()
+        receta.dificultad = form.dificultad.data
 
         db.session.commit()
 
@@ -187,8 +255,9 @@ def editar(id):
 
     return render_template(
         'formulario.html',
-        receta=receta,
-        categorias=categorias
+        form=form,
+        categorias=categorias,
+        receta=receta
     )
 
 
