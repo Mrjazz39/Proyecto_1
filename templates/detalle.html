@@ -8,6 +8,10 @@
 
 <div class="tarjeta">
 
+    {% if receta.imagen and 'loremflickr' not in receta.imagen %}
+        <img src="{{ receta.imagen }}" alt="{{ receta.nombre }}" class="imagen-detalle">
+    {% endif %}
+
     <h3>Descripción</h3>
     <p>{{ receta.descripcion }}</p>
 

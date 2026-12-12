@@ -1,8 +1,14 @@
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, abort
 from flask_wtf import FlaskForm
 from wtforms import StringField, TextAreaField, SelectField
 from wtforms.validators import DataRequired, Length, InputRequired, NumberRange
 from models import db, Receta, Categoria
+from sqlalchemy import func, or_
+from concurrent.futures import ThreadPoolExecutor
+from api_recetas import (
+    ErrorAPI, buscar_comidas, buscar_bebidas, recomendaciones,
+    obtener_por_id, traducir_busqueda, normalizar
+)
 
 app = Flask(__name__)
 
@@ -272,6 +278,174 @@ def eliminar(id):
 
     flash('La receta ha sido eliminada.', 'exito')
     return redirect(url_for('listar'))
+
+
+# BUSCADOR (recomendaciones + búsqueda en mis recetas y en la API)
+def consultar_api(funcion, *args):
+    """Ejecuta una consulta a la API; si falla devuelve ([], True)."""
+    try:
+        return funcion(*args), False
+    except ErrorAPI:
+        return [], True
+
+
+def marcar_guardadas(recetas_api):
+    """Agrega 'local_id' a cada receta de la API que ya esté en mi base."""
+    existentes = {
+        normalizar(nombre): id_receta
+        for id_receta, nombre in db.session.query(Receta.id, Receta.nombre).all()
+    }
+    for receta in recetas_api:
+        receta['local_id'] = existentes.get(normalizar(receta['nombre']))
+    return recetas_api
+
+
+@app.route('/buscar')
+def buscar():
+
+    q = request.args.get('q', '').strip()[:60]
+    tipo = request.args.get('tipo', 'todo')
+
+    if tipo not in ('todo', 'comida', 'bebida'):
+        tipo = 'todo'
+
+    quiere_comidas = tipo in ('todo', 'comida')
+    quiere_bebidas = tipo in ('todo', 'bebida')
+
+    locales = []
+    comidas = []
+    bebidas = []
+    rec_comidas = []
+    rec_bebidas = []
+    error_api = False
+
+    if q:
+        # 1) Lo que ya tengo guardado
+        terminos = {q.casefold(), traducir_busqueda(q)}
+        condiciones = []
+        for termino in terminos:
+            condiciones.append(
+                func.lower(Receta.nombre).contains(termino, autoescape=True)
+            )
+            condiciones.append(
+                func.lower(Receta.ingredientes).contains(termino, autoescape=True)
+            )
+
+        consulta = Receta.query.join(Categoria).filter(or_(*condiciones))
+
+        if tipo == 'comida':
+            consulta = consulta.filter(Categoria.nombre != 'Bebida')
+        elif tipo == 'bebida':
+            consulta = consulta.filter(Categoria.nombre == 'Bebida')
+
+        locales = consulta.order_by(Receta.nombre.asc()).limit(12).all()
+
+        # 2) Lo que hay en las APIs (comidas y bebidas al mismo tiempo)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futuro_comidas = pool.submit(consultar_api, buscar_comidas, q) if quiere_comidas else None
+            futuro_bebidas = pool.submit(consultar_api, buscar_bebidas, q) if quiere_bebidas else None
+
+            if futuro_comidas:
+                comidas, fallo = futuro_comidas.result()
+                error_api = error_api or fallo
+            if futuro_bebidas:
+                bebidas, fallo = futuro_bebidas.result()
+                error_api = error_api or fallo
+
+        marcar_guardadas(comidas)
+        marcar_guardadas(bebidas)
+
+    # 3) Recomendaciones: al entrar sin buscar, o si no se encontró nada
+    if not (locales or comidas or bebidas):
+        datos, fallo = consultar_api(recomendaciones)
+        error_api = error_api or fallo
+
+        if datos:
+            if quiere_comidas:
+                rec_comidas = marcar_guardadas(datos['comidas'])
+            if quiere_bebidas:
+                rec_bebidas = marcar_guardadas(datos['bebidas'])
+
+    return render_template(
+        'buscador/buscar.html',
+        q=q,
+        tipo=tipo,
+        locales=locales,
+        comidas=comidas,
+        bebidas=bebidas,
+        rec_comidas=rec_comidas,
+        rec_bebidas=rec_bebidas,
+        error_api=error_api
+    )
+
+
+# VER UNA RECETA DE LA API (antes de guardarla)
+@app.route('/receta-api/<tipo>/<int:id_api>')
+def detalle_api(tipo, id_api):
+
+    if tipo not in ('comida', 'bebida'):
+        abort(404)
+
+    try:
+        receta = obtener_por_id(tipo, id_api)
+    except ErrorAPI:
+        flash('No se pudo conectar con la API. Revisa tu conexión a internet.', 'error')
+        return redirect(url_for('buscar'))
+
+    if not receta:
+        abort(404)
+
+    marcar_guardadas([receta])
+
+    return render_template('buscador/detalle_api.html', receta=receta)
+
+
+# GUARDAR UNA RECETA DE LA API EN MI BASE DE DATOS
+@app.route('/guardar-api/<tipo>/<int:id_api>', methods=['POST'])
+def guardar_api(tipo, id_api):
+
+    if tipo not in ('comida', 'bebida'):
+        abort(404)
+
+    try:
+        datos = obtener_por_id(tipo, id_api)
+    except ErrorAPI:
+        flash('No se pudo conectar con la API. Revisa tu conexión a internet.', 'error')
+        return redirect(url_for('buscar'))
+
+    if not datos:
+        abort(404)
+
+    existente = Receta.query.filter(
+        func.lower(Receta.nombre) == datos['nombre'].lower()
+    ).first()
+
+    if existente:
+        flash('Esa receta ya está en tus recetas.', 'exito')
+        return redirect(url_for('detalle', id=existente.id))
+
+    categoria = Categoria.query.filter_by(nombre=datos['categoria']).first()
+
+    if not categoria:
+        flash('No se encontró la categoría para esta receta.', 'error')
+        return redirect(url_for('buscar'))
+
+    nueva_receta = Receta(
+        nombre=datos['nombre'],
+        descripcion=datos['descripcion'],
+        ingredientes=datos['ingredientes'],
+        preparacion=datos['preparacion'],
+        tiempo=datos['tiempo'],
+        dificultad=datos['dificultad'],
+        imagen=datos['imagen'] or None,
+        categoria_id=categoria.id
+    )
+
+    db.session.add(nueva_receta)
+    db.session.commit()
+
+    flash('¡Receta guardada en tus recetas!', 'exito')
+    return redirect(url_for('detalle', id=nueva_receta.id))
 
 
 if __name__ == '__main__':

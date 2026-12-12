@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Buscar recetas{% endblock %}
+
+{# ---------- Tarjeta de una receta que ya tengo guardada ---------- #}
+{% macro tarjeta_local(receta) %}
+<div class="tarjeta-receta">
+    <div class="card-imagen">
+        <img
+            src="{% if receta.imagen and 'loremflickr' not in receta.imagen %}{{ receta.imagen }}{% else %}{{ url_for('static', filename='img/comida.jpg') }}{% endif %}"
+            alt="{{ receta.nombre }}"
+            loading="lazy"
+        >
+    </div>
+    <div class="card-contenido">
+        <span class="badge-categoria">{{ receta.categoria.nombre }}</span>
+        <h3>{{ receta.nombre }}</h3>
+        <p class="descripcion-corta">
+            {{ receta.descripcion[:80] }}{% if receta.descripcion|length > 80 %}...{% endif %}
+        </p>
+        <div class="info-receta">
+            <span class="dato-receta">{{ receta.tiempo }}</span>
+            <span class="dato-receta">{{ receta.dificultad }}</span>
+        </div>
+        <div class="acciones-tarjeta acciones-api">
+            <a href="{{ url_for('detalle', id=receta.id) }}" class="boton boton-secundario">Ver</a>
+        </div>
+    </div>
+</div>
+{% endmacro %}
+
+{# ---------- Tarjeta de una receta que viene de la API ---------- #}
+{% macro tarjeta_api(r) %}
+<div class="tarjeta-receta">
+    <div class="card-imagen">
+        <img
+            src="{{ r.imagen or url_for('static', filename='img/comida.jpg') }}"
+            alt="{{ r.nombre }}"
+            loading="lazy"
+        >
+    </div>
+    <div class="card-contenido">
+        <span class="badge-categoria">{{ r.categoria }}</span>
+        <h3>{{ r.nombre }}</h3>
+        <p class="descripcion-corta">{{ r.descripcion }}</p>
+        <div class="info-receta">
+            <span class="dato-receta">{{ r.tiempo }}</span>
+            <span class="dato-receta">{{ r.dificultad }}</span>
+        </div>
+        <div class="acciones-tarjeta acciones-api">
+            {% if r.local_id %}
+                <a href="{{ url_for('detalle', id=r.local_id) }}" class="boton boton-secundario">
+                    ✓ Guardada · Ver
+                </a>
+            {% else %}
+                <a href="{{ url_for('detalle_api', tipo=r.tipo, id_api=r.id) }}" class="boton boton-secundario">
+                    Ver receta
+                </a>
+                <form action="{{ url_for('guardar_api', tipo=r.tipo, id_api=r.id) }}" method="POST" class="form-eliminar">
+                    <button type="submit" class="boton">Guardar</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endmacro %}
+
+{% block contenido %}
+
+<div class="header-listar">
+    <h2>Buscar recetas</h2>
+    <a href="{{ url_for('listar') }}" class="boton boton-secundario">Ver mis recetas</a>
+</div>
+
+<form method="GET" action="{{ url_for('buscar') }}" class="barra-filtros">
+
+    <input
+        type="text"
+        name="q"
+        value="{{ q }}"
+        placeholder="Ej: pollo, chocolate, mojito..."
+        maxlength="60"
+        aria-label="Buscar receta"
+    >
+
+    <select name="tipo" aria-label="Tipo de receta">
+        <option value="todo"   {% if tipo == 'todo' %}selected{% endif %}>Comidas y bebidas</option>
+        <option value="comida" {% if tipo == 'comida' %}selected{% endif %}>Solo comidas</option>
+        <option value="bebida" {% if tipo == 'bebida' %}selected{% endif %}>Solo bebidas</option>
+    </select>
+
+    <button type="submit" class="boton">Buscar</button>
+
+    {% if q %}
+        <a href="{{ url_for('buscar') }}" class="boton boton-secundario">Limpiar</a>
+    {% endif %}
+
+</form>
+
+{% if error_api %}
+    <div class="alert alert-error">
+        No se pudo conectar con la API de recetas. Revisa tu conexión a internet; mientras tanto se muestran solo tus recetas guardadas.
+    </div>
+{% endif %}
+
+{# ---------------- RESULTADOS DE LA BÚSQUEDA ---------------- #}
+{% if q %}
+
+    {% if locales or comidas or bebidas %}
+
+        <h3 class="seccion-titulo">Resultados para «{{ q }}»</h3>
+
+        {% if locales %}
+            <h4 class="subseccion-titulo">En mis recetas</h4>
+            <div class="grid-recetas">
+                {% for receta in locales %}{{ tarjeta_local(receta) }}{% endfor %}
+            </div>
+        {% endif %}
+
+        {% if comidas %}
+            <h4 class="subseccion-titulo">Comidas</h4>
+            <div class="grid-recetas">
+                {% for r in comidas %}{{ tarjeta_api(r) }}{% endfor %}
+            </div>
+        {% endif %}
+
+        {% if bebidas %}
+            <h4 class="subseccion-titulo">Bebidas</h4>
+            <div class="grid-recetas">
+                {% for r in bebidas %}{{ tarjeta_api(r) }}{% endfor %}
+            </div>
+        {% endif %}
+
+    {% else %}
+
+        <div class="tarjeta mensaje-vacio">
+            <h3>No encontramos «{{ q }}» 🔍</h3>
+            <p>Prueba con otra palabra (por ejemplo «pollo», «arroz» o «chocolate»).</p>
+        </div>
+
+    {% endif %}
+
+{% endif %}
+
+{# ---------------- RECOMENDACIONES ---------------- #}
+{% if rec_comidas or rec_bebidas %}
+
+    <h3 class="seccion-titulo">
+        {% if q %}Mientras tanto, quizá te guste{% else %}Te recomendamos{% endif %}
+    </h3>
+
+    {% if rec_comidas %}
+        <h4 class="subseccion-titulo">Comidas</h4>
+        <div class="grid-recetas">
+            {% for r in rec_comidas %}{{ tarjeta_api(r) }}{% endfor %}
+        </div>
+    {% endif %}
+
+    {% if rec_bebidas %}
+        <h4 class="subseccion-titulo">Bebidas</h4>
+        <div class="grid-recetas">
+            {% for r in rec_bebidas %}{{ tarjeta_api(r) }}{% endfor %}
+        </div>
+    {% endif %}
+
+{% endif %}
+
+{% if comidas or bebidas or rec_comidas or rec_bebidas %}
+    <p class="fuente-api">
+        Recetas de <a href="https://www.themealdb.com" target="_blank" rel="noopener">TheMealDB</a>
+        y <a href="https://www.thecocktaildb.com" target="_blank" rel="noopener">TheCocktailDB</a>.
+        El tiempo y la dificultad son estimados.
+    </p>
+{% endif %}
+
+{% endblock %}

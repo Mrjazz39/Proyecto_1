@@ -44,7 +44,7 @@
 
                 <div class="card-imagen">
                     <img
-                        src="{{ url_for('static', filename='img/comida.jpg') }}"
+                        src="{% if receta.imagen and 'loremflickr' not in receta.imagen %}{{ receta.imagen }}{% else %}{{ url_for('static', filename='img/comida.jpg') }}{% endif %}"
                         alt="{{ receta.nombre }}"
                         loading="lazy"
                     >

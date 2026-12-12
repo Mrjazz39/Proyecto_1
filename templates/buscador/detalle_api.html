@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block titulo %}{{ receta.nombre }}{% endblock %}
+
+{% block contenido %}
+
+<h2>{{ receta.nombre }}</h2>
+
+<div class="tarjeta">
+
+    {% if receta.imagen %}
+        <img src="{{ receta.imagen }}" alt="{{ receta.nombre }}" class="imagen-detalle">
+    {% endif %}
+
+    <h3>Descripción</h3>
+    <p>{{ receta.descripcion }}</p>
+
+    <h3>Ingredientes</h3>
+    <ul class="lista-ingredientes">
+        {% for ingrediente in receta.ingredientes.rstrip('.').split(';') %}
+            {% if ingrediente.strip() %}<li>{{ ingrediente.strip() }}</li>{% endif %}
+        {% endfor %}
+    </ul>
+
+    <h3>Preparación</h3>
+    <p style="white-space: pre-line;">{{ receta.preparacion }}</p>
+
+    <h3>Información de la receta</h3>
+
+    <p><strong>Categoría:</strong> {{ receta.categoria }}</p>
+    <p><strong>Tiempo de preparación (estimado):</strong> {{ receta.tiempo }}</p>
+    <p><strong>Dificultad (estimada):</strong> {{ receta.dificultad }}</p>
+
+</div>
+
+<div class="acciones-detalle">
+
+    {% if receta.local_id %}
+        <a href="{{ url_for('detalle', id=receta.local_id) }}" class="boton">
+            ✓ Ya está en tus recetas · Ver
+        </a>
+    {% else %}
+        <form action="{{ url_for('guardar_api', tipo=receta.tipo, id_api=receta.id) }}" method="POST" class="form-eliminar form-inline">
+            <button type="submit" class="boton">Guardar en mis recetas</button>
+        </form>
+    {% endif %}
+
+    <a href="{{ url_for('buscar') }}" class="boton boton-secundario">Volver al buscador</a>
+
+</div>
+
+<p class="fuente-api">
+    {% if receta.tipo == 'bebida' %}
+        Fuente: <a href="https://www.thecocktaildb.com" target="_blank" rel="noopener">TheCocktailDB</a>.
+    {% else %}
+        Fuente: <a href="https://www.themealdb.com" target="_blank" rel="noopener">TheMealDB</a>.
+    {% endif %}
+    La receta está en inglés.
+</p>
+
+{% endblock %}

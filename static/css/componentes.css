@@ -613,3 +613,69 @@ form.form-eliminar {
         padding: 30px;
     }
 }
+
+
+/* BUSCADOR Y RECETAS DE LA API */
+
+.barra-filtros {
+    flex-wrap: wrap;
+}
+
+.barra-filtros input[type="text"] {
+    flex: 1 1 220px;
+    width: auto;
+    margin: 0;
+    padding: 9px 12px;
+}
+
+.seccion-titulo {
+    margin: 35px 0 5px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.subseccion-titulo {
+    margin: 22px 0 22px;
+    color: var(--color-text-muted);
+}
+
+.acciones-api {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.acciones-api > .boton:only-child {
+    grid-column: 1 / -1;
+}
+
+.imagen-detalle {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin: 0 0 20px;
+    border-radius: var(--radius-lg);
+}
+
+.lista-ingredientes {
+    margin: 0 0 20px 20px;
+    line-height: 1.8;
+}
+
+.acciones-detalle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+form.form-inline {
+    display: inline-block;
+    width: auto;
+}
+
+.fuente-api {
+    margin-top: 30px;
+    font-size: var(--font-xs);
+    color: var(--color-text-muted);
+}
