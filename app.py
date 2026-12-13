@@ -370,7 +370,7 @@ def buscar():
                 rec_bebidas = marcar_guardadas(datos['bebidas'])
 
     return render_template(
-        'buscador/buscar.html',
+        'buscar.html',
         q=q,
         tipo=tipo,
         locales=locales,
@@ -400,7 +400,7 @@ def detalle_api(tipo, id_api):
 
     marcar_guardadas([receta])
 
-    return render_template('buscador/detalle_api.html', receta=receta)
+    return render_template('detalle_api.html', receta=receta)
 
 
 # GUARDAR UNA RECETA DE LA API EN MI BASE DE DATOS
