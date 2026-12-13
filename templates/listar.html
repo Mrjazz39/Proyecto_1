@@ -112,7 +112,7 @@
                             Editar
                         </a>
 
-                        <form action="{{ url_for('auth.alternar_favorito', receta_id=receta.id) }}" method="POST">
+                        <form class="form-favorito-inline" action="{{ url_for('auth.alternar_favorito', receta_id=receta.id) }}" method="POST">
                             <button type="submit" class="boton boton-secundario">
                                 {% if receta in usuario_actual().favoritos %}♥ Quitar favorito{% else %}♡ Favorito{% endif %}
                             </button>

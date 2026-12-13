@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
 {% block titulo %}Crear cuenta{% endblock %}
 {% block contenido %}
-<div class="tarjeta" style="max-width:600px;margin:0 auto;">
+<div class="auth-form-panel">
     <h2>Crear cuenta</h2>
-    <form method="POST">
+    <form class="formulario-control" method="POST">
         {{ form.hidden_tag() }}
         <label for="nombre">Nombre</label>{{ form.nombre(id='nombre', autocomplete='name') }}
         {% for error in form.nombre.errors %}<div class="alert alert-error">{{ error }}</div>{% endfor %}

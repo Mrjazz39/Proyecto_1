@@ -124,7 +124,35 @@ with app.app_context():
 # INICIO
 @app.route('/')
 def index():
-    return render_template('index.html')
+    usuario = usuario_actual()
+    resultado_api, error_api = consultar_api(recomendaciones, 3, 3)
+    recetas_api = resultado_api.get('comidas', [])[:3] if resultado_api else []
+    bebidas_api = resultado_api.get('bebidas', [])[:3] if resultado_api else []
+    marcar_guardadas(recetas_api)
+    marcar_guardadas(bebidas_api)
+
+    recientes = []
+    total_coleccion = 0
+    total_favoritas = 0
+    if usuario:
+        total_coleccion = Receta.query.filter_by(usuario_id=usuario.id).count()
+        total_favoritas = len(usuario.favoritos)
+        recientes = (
+            Receta.query.filter_by(usuario_id=usuario.id)
+            .order_by(Receta.id.desc())
+            .limit(3)
+            .all()
+        )
+
+    return render_template(
+        'index.html',
+        recetas_api=recetas_api,
+        bebidas_api=bebidas_api,
+        recientes=recientes,
+        total_coleccion=total_coleccion,
+        total_favoritas=total_favoritas,
+        error_api=error_api
+    )
 
 
 # LISTAR RECETAS

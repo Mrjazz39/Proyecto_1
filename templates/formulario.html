@@ -4,7 +4,7 @@
 
 {% block contenido %}
 
-<div style="max-width: 800px; margin: 0 auto;">
+<div class="formulario-receta-panel">
 
     {% if receta is defined %}
         <h2>Editar receta</h2>
@@ -12,7 +12,7 @@
         <h2>Agregar nueva receta</h2>
     {% endif %}
 
-    <form method="POST" action="{{ url_for('editar', id=receta.id) if receta is defined else url_for('agregar') }}">
+    <form class="formulario-control" method="POST" action="{{ url_for('editar', id=receta.id) if receta is defined else url_for('agregar') }}">
 
         {{ form.hidden_tag() }}
 

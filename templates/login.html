@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
 {% block titulo %}Iniciar sesión{% endblock %}
 {% block contenido %}
-<div class="tarjeta" style="max-width:600px;margin:0 auto;">
+<div class="auth-form-panel">
     <h2>Iniciar sesión</h2>
-    <form method="POST">
+    <form class="formulario-control" method="POST">
         {{ form.hidden_tag() }}
         <label for="correo">Correo electrónico</label>{{ form.correo(id='correo', type='email', autocomplete='email') }}
         {% for error in form.correo.errors %}<div class="alert alert-error">{{ error }}</div>{% endfor %}

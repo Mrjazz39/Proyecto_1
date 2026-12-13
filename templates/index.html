@@ -1,38 +1,112 @@
 {% extends 'base.html' %}
 
-{% block titulo %}Inicio - Mis Recetas{% endblock %}
+{% block titulo %}Inicio - Chefsito{% endblock %}
+
+{% macro tarjeta_api(item, tipo_texto) %}
+<article class="inicio-receta">
+    <a class="inicio-receta-imagen" href="{{ url_for('detalle_api', tipo=item.tipo, id_api=item.id) if not item.local_id else url_for('detalle', id=item.local_id) }}" aria-label="Ver {{ item.nombre }}">
+        <img src="{{ item.imagen or url_for('static', filename='img/comida.jpg') }}" alt="" loading="lazy">
+        <span>{{ tipo_texto }}</span>
+    </a>
+    <div class="inicio-receta-info">
+        <p class="inicio-receta-categoria">{{ item.categoria }}</p>
+        <h3>{{ item.nombre }}</h3>
+        <div class="inicio-receta-meta"><span>{{ item.tiempo }}</span><span>{{ item.dificultad }}</span></div>
+        <div class="inicio-receta-acciones">
+            {% if item.local_id %}
+                <a href="{{ url_for('detalle', id=item.local_id) }}" class="inicio-link-ver">En mi colección <span aria-hidden="true">→</span></a>
+            {% else %}
+                <a href="{{ url_for('detalle_api', tipo=item.tipo, id_api=item.id) }}" class="inicio-link-ver">Ver detalle <span aria-hidden="true">→</span></a>
+                {% if usuario_actual() %}
+                <form class="form-eliminar" action="{{ url_for('guardar_api', tipo=item.tipo, id_api=item.id) }}" method="POST">
+                    <button type="submit" class="inicio-guardar" aria-label="Guardar {{ item.nombre }} en mi colección">＋</button>
+                </form>
+                {% else %}
+                <a class="inicio-guardar" href="{{ url_for('auth.login') }}" aria-label="Inicia sesión para guardar {{ item.nombre }}">＋</a>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</article>
+{% endmacro %}
 
 {% block contenido %}
-
-<section class="inicio-hero">
-
-    <div class="inicio-contenido">
-        <h2>
-            Descubre <br>
-            <span>Recetas Simples,</span><br>
-            Deliciosas y Rápidas.
-        </h2>
-
-        <p>
-            Bienvenido a Chefsito. Organiza, guarda y encuentra todas tus preparaciones favoritas en un solo lugar, con un diseño hecho para cocineros.
-        </p>
-
-        <div class="inicio-botones">
-            <a href="{{ url_for('listar') }}" class="boton">Ver recetas</a>
-            <a href="{{ url_for('agregar') }}" class="boton boton-secundario">Agregar receta</a>
+<div class="inicio-pagina">
+    <section class="inicio-portada">
+        <div class="inicio-portada-copy">
+            <span class="inicio-sobrelinea">CHEFSITO · IDEAS PARA COCINAR</span>
+            <h1>Hoy se come <span>rico.</span></h1>
+            <p>Encuentra una receta para preparar ahora o guarda tus favoritas en tu colección personal.</p>
+            <form class="inicio-busqueda" action="{{ url_for('explorar') }}" method="GET">
+                <label class="sr-only" for="inicio-q">Busca recetas por nombre</label>
+                <input id="inicio-q" type="search" name="q" placeholder="Busca pollo, pasta, postre…" maxlength="60">
+                <input type="hidden" name="tipo" value="todo">
+                <button type="submit">Buscar <span aria-hidden="true">→</span></button>
+            </form>
+            <div class="inicio-portada-enlaces">
+                <a href="{{ url_for('recetas_catalogo') }}">Ver recetas y bebidas <span aria-hidden="true">↗</span></a>
+                {% if usuario_actual() %}
+                    <a href="{{ url_for('listar') }}">Ir a mi colección <span aria-hidden="true">→</span></a>
+                {% else %}
+                    <a href="{{ url_for('auth.registro') }}">Crear mi cuenta <span aria-hidden="true">→</span></a>
+                {% endif %}
+            </div>
         </div>
-    </div>
+    </section>
 
-    <div class="hero-visual">
-        <div class="hero-imagen-contenedor">
-            <img
-                src="{{ url_for('static', filename='img/banner.jpeg') }}"
-                alt="Preparaciones deliciosas de Chefsito"
-                class="hero-imagen"
-            >
+    {% if usuario_actual() %}
+    <section class="inicio-resumen" aria-label="Resumen de mi colección">
+        <div class="inicio-resumen-texto"><span>Tu cocina</span><strong>en un vistazo</strong></div>
+        <a href="{{ url_for('listar') }}"><strong>{{ total_coleccion }}</strong><span>en mi colección</span></a>
+        <a href="{{ url_for('listar', favoritas='1') }}"><strong>{{ total_favoritas }}</strong><span>favoritas</span></a>
+        <a class="inicio-resumen-link" href="{{ url_for('agregar') }}">Agregar receta <span aria-hidden="true">＋</span></a>
+    </section>
+    {% endif %}
+
+    {% if error_api %}
+    <div class="alert alert-error inicio-api-error">No se pudieron cargar las sugerencias ahora. Puedes buscar recetas desde el catálogo.</div>
+    {% endif %}
+
+    {% if recetas_api %}
+    <section class="inicio-seccion">
+        <div class="inicio-seccion-cabecera">
+            <div><span class="inicio-sobrelinea">PARA PREPARAR</span><h2>Una receta para hoy</h2></div>
+            <a href="{{ url_for('recetas_catalogo') }}">Ver todas <span aria-hidden="true">→</span></a>
         </div>
-    </div>
+        <div class="inicio-grid">
+            {% for item in recetas_api %}{{ tarjeta_api(item, 'Receta') }}{% endfor %}
+        </div>
+    </section>
+    {% endif %}
 
-</section>
+    {% if bebidas_api %}
+    <section class="inicio-seccion inicio-bebidas-seccion">
+        <div class="inicio-seccion-cabecera">
+            <div><span class="inicio-sobrelinea">ALGO PARA ACOMPAÑAR</span><h2>Bebidas, tragos y cócteles</h2></div>
+            <a href="{{ url_for('recetas_catalogo') }}">Ver todas <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="inicio-grid">
+            {% for item in bebidas_api %}{{ tarjeta_api(item, 'Bebida') }}{% endfor %}
+        </div>
+    </section>
+    {% endif %}
 
+    {% if usuario_actual() and recientes %}
+    <section class="inicio-seccion inicio-recientes-seccion">
+        <div class="inicio-seccion-cabecera">
+            <div><span class="inicio-sobrelinea">TU COLECCIÓN</span><h2>Agregadas recientemente</h2></div>
+            <a href="{{ url_for('listar') }}">Abrir colección <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="inicio-recientes">
+            {% for receta in recientes %}
+            <a href="{{ url_for('detalle', id=receta.id) }}" class="inicio-reciente">
+                <img src="{{ receta.imagen or url_for('static', filename='img/comida.jpg') }}" alt="" loading="lazy">
+                <span><small>{{ receta.categoria.nombre }}</small><strong>{{ receta.nombre }}</strong><small>{{ receta.tiempo }}</small></span>
+                <span class="inicio-reciente-flecha" aria-hidden="true">↗</span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</div>
 {% endblock %}
