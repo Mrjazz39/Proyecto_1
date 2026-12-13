@@ -8,6 +8,7 @@ from models import db, Receta, Categoria, Usuario
 from auth import auth, login_required, usuario_actual
 from sqlalchemy import func, inspect, text
 from concurrent.futures import ThreadPoolExecutor
+from dashboard import dashboard_bp
 from api_recetas import (
     ErrorAPI, buscar_con_sugerencia, recomendaciones,
     buscar_por_letra, obtener_por_id, normalizar
@@ -25,6 +26,8 @@ db.init_app(app)
 app.register_blueprint(auth)
 app.jinja_env.globals['usuario_actual'] = usuario_actual
 
+# Registrar el modulo del dashboard
+app.register_blueprint(dashboard_bp)
 
 # Formulario de recetas
 class RecetaForm(FlaskForm):
@@ -128,9 +131,9 @@ def index():
 @app.route('/listar')
 @login_required
 def listar():
-
     categoria_id = request.args.get('categoria_id', '').strip()
     solo_favoritas = request.args.get('favoritas', '') == '1'
+    filtro_tiempo = request.args.get('tiempo', '').strip() # NUEVO FILTRO
     pagina = request.args.get('pagina', 1, type=int)
 
     categorias = Categoria.query.order_by(Categoria.nombre.asc()).all()
@@ -144,11 +147,17 @@ def listar():
 
     if categoria_id:
         if categoria_id.isdigit():
-            consulta = consulta.filter(
-                Receta.categoria_id == int(categoria_id)
-            )
+            consulta = consulta.filter(Receta.categoria_id == int(categoria_id))
         else:
             categoria_id = ''
+
+    # Logica del filtro por tiempo
+    if filtro_tiempo == 'rapido':
+        consulta = consulta.filter(Receta.tiempo.like('%15%') | Receta.tiempo.like('%20%') | Receta.tiempo.like('%25%') | Receta.tiempo.like('%30%'))
+    elif filtro_tiempo == 'medio':
+        consulta = consulta.filter(Receta.tiempo.like('%40%') | Receta.tiempo.like('%45%') | Receta.tiempo.like('%50%') | Receta.tiempo.like('%60%'))
+    elif filtro_tiempo == 'largo':
+        consulta = consulta.filter(Receta.tiempo.like('%hora%') | Receta.tiempo.like('%90%') | Receta.tiempo.like('%120%'))
 
     consulta = consulta.order_by(Receta.nombre.asc())
 
@@ -164,7 +173,8 @@ def listar():
         categorias=categorias,
         paginacion=paginacion,
         categoria_seleccionada=categoria_id,
-        solo_favoritas=solo_favoritas
+        solo_favoritas=solo_favoritas,
+        filtro_tiempo=filtro_tiempo # Pasamos la variable al template
     )
 
 

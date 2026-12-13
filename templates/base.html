@@ -33,6 +33,7 @@
         {% if usuario_actual() %}
             <a href="{{ url_for('listar') }}">Mi colección</a>
             <a href="{{ url_for('agregar') }}">Agregar receta</a>
+            <a href="{{ url_for('dashboard.ver_dashboard') }}">Dashboard</a>
         {% else %}
             <a href="{{ url_for('auth.login') }}">Iniciar sesión</a>
             <a href="{{ url_for('auth.registro') }}">Crear cuenta</a>

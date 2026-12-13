@@ -29,6 +29,16 @@
         {% endfor %}
     </select>
 
+    <!-- NUEVO FILTRO DE TIEMPO (Integrante 3) -->
+    <label for="tiempo">Tiempo:</label>
+    <select name="tiempo" id="tiempo">
+        <option value="">Cualquier tiempo</option>
+        <option value="rapido" {% if filtro_tiempo == 'rapido' %}selected{% endif %}>Rápidas (15-30 min)</option>
+        <option value="medio" {% if filtro_tiempo == 'medio' %}selected{% endif %}>Medias (40-60 min)</option>
+        <option value="largo" {% if filtro_tiempo == 'largo' %}selected{% endif %}>Largas (Más de 1 hora)</option>
+    </select>
+    <!-- FIN NUEVO FILTRO -->
+
     <label for="favoritas">Mostrar:</label>
     <select name="favoritas" id="favoritas">
         <option value="" {% if not solo_favoritas %}selected{% endif %}>Todas</option>
@@ -133,9 +143,10 @@
 
         <div class="paginacion">
 
+            <!-- PAGINACION ACTUALIZADA CON EL FILTRO DE TIEMPO -->
             {% if paginacion.has_prev %}
                 <a
-                    href="{{ url_for('listar', pagina=paginacion.prev_num, categoria_id=categoria_seleccionada, favoritas='1' if solo_favoritas else '') }}"
+                    href="{{ url_for('listar', pagina=paginacion.prev_num, categoria_id=categoria_seleccionada, favoritas='1' if solo_favoritas else '', tiempo=filtro_tiempo) }}"
                     class="boton boton-secundario"
                 >
                     ← Anterior
@@ -148,7 +159,7 @@
 
             {% if paginacion.has_next %}
                 <a
-                    href="{{ url_for('listar', pagina=paginacion.next_num, categoria_id=categoria_seleccionada, favoritas='1' if solo_favoritas else '') }}"
+                    href="{{ url_for('listar', pagina=paginacion.next_num, categoria_id=categoria_seleccionada, favoritas='1' if solo_favoritas else '', tiempo=filtro_tiempo) }}"
                     class="boton boton-secundario"
                 >
                     Siguiente →
@@ -163,11 +174,11 @@
 
     <div class="tarjeta mensaje-vacio">
 
-        {% if solo_favoritas %}
+        {% if solo_favoritas or filtro_tiempo %}
 
-            <h3>No hay recetas favoritas con estos filtros.</h3>
-            <p>Prueba otra categoría o muestra toda tu colección.</p>
-            <a href="{{ url_for('listar') }}" class="boton">Ver mi colección</a>
+            <h3>No hay recetas que coincidan con los filtros.</h3>
+            <p>Prueba cambiando los filtros de tiempo, categoría o favoritos.</p>
+            <a href="{{ url_for('listar') }}" class="boton">Limpiar filtros</a>
 
         {% elif categoria_seleccionada %}
 

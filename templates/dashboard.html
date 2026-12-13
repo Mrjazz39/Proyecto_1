@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Dashboard - Chefsito{% endblock %}
+
+{% block contenido %}
+
+<div class="banner-seccion" style="margin-bottom: 30px;">
+    <div class="banner-contenido">
+        <div class="banner-texto">
+            <h1 class="banner-titulo">Panel de Control</h1>
+            <p class="banner-subtitulo">Estadisticas de tu recetario personal.</p>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="stat-card">
+        <div class="stat-icon">Total</div>
+        <div class="stat-info">
+            <h3>{{ total_recetas }}</h3>
+            <p>Recetas Creadas</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">Tiempo</div>
+        <div class="stat-info">
+            <h3>{{ tiempo_promedio }} min</h3>
+            <p>Promedio de Preparacion</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">Favoritas</div>
+        <div class="stat-info">
+            <h3>{{ total_favoritos }}</h3>
+            <p>En Favoritos</p>
+        </div>
+    </div>
+</div>
+
+<div class="grafico-container">
+    <h2>Recetas por Categoria</h2>
+    <canvas id="graficoCategorias"></canvas>
+</div>
+
+<!-- Cargamos Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Esperamos a que la pagina cargue por completo
+    document.addEventListener("DOMContentLoaded", function() {
+        
+        // Convertimos los datos de Python a JSON seguro usando JSON.parse
+        const labelsRaw = JSON.parse('{{ categorias_labels | tojson | safe }}');
+        const dataRaw = JSON.parse('{{ categorias_data | tojson | safe }}');
+
+        // Verificamos que haya datos
+        if (labelsRaw.length > 0 && dataRaw.length > 0) {
+            const ctx = document.getElementById('graficoCategorias').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labelsRaw,
+                    datasets: [{
+                        data: dataRaw,
+                        backgroundColor: [
+                            '#FF5722', '#FF9800', '#FFC107', '#E64A19', '#F57C00'
+                        ],
+                        borderColor: 'rgba(20, 20, 20, 0.85)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#FFFFFF' }
+                        }
+                    }
+                }
+            });
+        } else {
+            // Si no hay recetas, borramos el canvas y mostramos un mensaje
+            document.getElementById('graficoCategorias').outerHTML = '<p style="text-align:center; color:gray; padding: 20px;">No hay datos suficientes para mostrar el grafico. Agrega algunas recetas primero.</p>';
+        }
+    });
+</script>
+{% endblock %}
