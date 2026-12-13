@@ -33,15 +33,65 @@ header p {
 
 /* Navegación principal */
 nav {
-    min-height: var(--navbar-height);
+    min-height: 64px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: var(--spacing-xl);
-    padding: var(--spacing-sm) 20px;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 10px clamp(16px, 4vw, 56px);
     background: rgba(12, 12, 12, 0.85);
     border-bottom: 1px solid var(--color-border);
     backdrop-filter: blur(15px);
+}
+
+.nav-enlaces,
+.nav-cuenta {
+    display: flex;
+    align-items: center;
+}
+
+.nav-enlaces {
+    gap: clamp(14px, 2vw, 28px);
+}
+
+.nav-cuenta {
+    gap: 14px;
+    flex: 0 0 auto;
+}
+
+.nav-saludo {
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+    white-space: nowrap;
+}
+
+nav .nav-logout {
+    display: inline-flex;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+nav .nav-logout button {
+    min-height: 36px;
+    padding: 7px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-text);
+    font-size: var(--font-xs);
+    line-height: 1;
+}
+
+nav .nav-logout button:hover {
+    border-color: var(--color-primary);
+    background: rgba(255, 87, 34, 0.1);
+    box-shadow: none;
+    transform: none;
 }
 
 nav a {

@@ -1,24 +1,29 @@
+import os
+
 from flask import Flask, render_template, request, redirect, url_for, flash, abort
 from flask_wtf import FlaskForm
 from wtforms import StringField, TextAreaField, SelectField
 from wtforms.validators import DataRequired, Length, InputRequired, NumberRange
 from models import db, Receta, Categoria
-from sqlalchemy import func, or_
+from auth import auth, login_required, usuario_actual
+from sqlalchemy import func, inspect, text
 from concurrent.futures import ThreadPoolExecutor
 from api_recetas import (
     ErrorAPI, buscar_comidas, buscar_bebidas, recomendaciones,
-    obtener_por_id, traducir_busqueda, normalizar
+    obtener_por_id, normalizar
 )
 
 app = Flask(__name__)
 
-app.config['SECRET_KEY'] = 'mi_clave_secreta_super_segura'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'chefsito-local-dev-key-change-before-deploy')
 
 # Configuración de la base de datos
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///recetas.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db.init_app(app)
+app.register_blueprint(auth)
+app.jinja_env.globals['usuario_actual'] = usuario_actual
 
 
 # Formulario de recetas
@@ -87,6 +92,15 @@ class RecetaForm(FlaskForm):
 with app.app_context():
     db.create_all()
 
+    # db.create_all() no añade columnas a tablas existentes. Esta migración
+    # conserva el catálogo local anterior y añade la nueva relación nullable.
+    columnas_receta = {columna['name'] for columna in inspect(db.engine).get_columns('Recetas')}
+    if 'usuario_id' not in columnas_receta:
+        db.session.execute(text(
+            'ALTER TABLE "Recetas" ADD COLUMN usuario_id INTEGER REFERENCES "Usuarios"(id)'
+        ))
+        db.session.commit()
+
     categorias_iniciales = [
         'Desayuno',
         'Almuerzo',
@@ -112,6 +126,7 @@ def index():
 
 # LISTAR RECETAS
 @app.route('/listar')
+@login_required
 def listar():
 
     categoria_id = request.args.get('categoria_id', '').strip()
@@ -119,7 +134,7 @@ def listar():
 
     categorias = Categoria.query.order_by(Categoria.nombre.asc()).all()
 
-    consulta = Receta.query.join(Categoria)
+    consulta = Receta.query.join(Categoria).filter(Receta.usuario_id == usuario_actual().id)
 
     if categoria_id:
         if categoria_id.isdigit():
@@ -149,6 +164,7 @@ def listar():
 # CREAR RECETA
 @app.route('/crear', methods=['GET', 'POST'])
 @app.route('/agregar', methods=['GET', 'POST'])
+@login_required
 def agregar():
 
     form = RecetaForm()
@@ -180,7 +196,8 @@ def agregar():
             preparacion=form.preparacion.data.strip(),
             categoria_id=categoria.id,
             tiempo=form.tiempo.data.strip(),
-            dificultad=form.dificultad.data
+            dificultad=form.dificultad.data,
+            usuario_id=usuario_actual().id
         )
 
         db.session.add(nueva_receta)
@@ -198,10 +215,12 @@ def agregar():
 
 # DETALLE DE UNA RECETA
 @app.route('/detalle/<int:id>')
+@login_required
 def detalle(id):
 
     receta = Receta.query.join(Categoria).filter(
-        Receta.id == id
+        Receta.id == id,
+        Receta.usuario_id == usuario_actual().id
     ).first_or_404()
 
     return render_template('detalle.html', receta=receta)
@@ -210,9 +229,10 @@ def detalle(id):
 # ACTUALIZAR RECETA
 @app.route('/actualizar/<int:id>', methods=['GET', 'POST'])
 @app.route('/editar/<int:id>', methods=['GET', 'POST'])
+@login_required
 def editar(id):
 
-    receta = Receta.query.get_or_404(id)
+    receta = Receta.query.filter_by(id=id, usuario_id=usuario_actual().id).first_or_404()
     categorias = Categoria.query.order_by(Categoria.nombre).all()
 
     form = RecetaForm()
@@ -269,9 +289,10 @@ def editar(id):
 
 # ELIMINAR RECETA
 @app.route('/eliminar/<int:id>', methods=['POST'])
+@login_required
 def eliminar(id):
 
-    receta = Receta.query.get_or_404(id)
+    receta = Receta.query.filter_by(id=id, usuario_id=usuario_actual().id).first_or_404()
 
     db.session.delete(receta)
     db.session.commit()
@@ -293,8 +314,9 @@ def marcar_guardadas(recetas_api):
     """Agrega 'local_id' a cada receta de la API que ya esté en mi base."""
     existentes = {
         normalizar(nombre): id_receta
-        for id_receta, nombre in db.session.query(Receta.id, Receta.nombre).all()
-    }
+        for id_receta, nombre in db.session.query(Receta.id, Receta.nombre)
+        .filter(Receta.usuario_id == usuario_actual().id).all()
+    } if usuario_actual() else {}
     for receta in recetas_api:
         receta['local_id'] = existentes.get(normalizar(receta['nombre']))
     return recetas_api
@@ -320,27 +342,8 @@ def buscar():
     error_api = False
 
     if q:
-        # 1) Lo que ya tengo guardado
-        terminos = {q.casefold(), traducir_busqueda(q)}
-        condiciones = []
-        for termino in terminos:
-            condiciones.append(
-                func.lower(Receta.nombre).contains(termino, autoescape=True)
-            )
-            condiciones.append(
-                func.lower(Receta.ingredientes).contains(termino, autoescape=True)
-            )
-
-        consulta = Receta.query.join(Categoria).filter(or_(*condiciones))
-
-        if tipo == 'comida':
-            consulta = consulta.filter(Categoria.nombre != 'Bebida')
-        elif tipo == 'bebida':
-            consulta = consulta.filter(Categoria.nombre == 'Bebida')
-
-        locales = consulta.order_by(Receta.nombre.asc()).limit(12).all()
-
-        # 2) Lo que hay en las APIs (comidas y bebidas al mismo tiempo)
+        # Los resultados de búsqueda vienen de las APIs; las recetas guardadas
+        # por el usuario se administran en /listar y no se mezclan aquí.
         with ThreadPoolExecutor(max_workers=2) as pool:
             futuro_comidas = pool.submit(consultar_api, buscar_comidas, q) if quiere_comidas else None
             futuro_bebidas = pool.submit(consultar_api, buscar_bebidas, q) if quiere_bebidas else None
@@ -356,7 +359,7 @@ def buscar():
         marcar_guardadas(bebidas)
 
     # 3) Recomendaciones: al entrar sin buscar, o si no se encontró nada
-    if not (locales or comidas or bebidas):
+    if not (comidas or bebidas):
         datos, fallo = consultar_api(recomendaciones)
         error_api = error_api or fallo
 
@@ -402,6 +405,7 @@ def detalle_api(tipo, id_api):
 
 # GUARDAR UNA RECETA DE LA API EN MI BASE DE DATOS
 @app.route('/guardar-api/<tipo>/<int:id_api>', methods=['POST'])
+@login_required
 def guardar_api(tipo, id_api):
 
     if tipo not in ('comida', 'bebida'):
@@ -417,7 +421,8 @@ def guardar_api(tipo, id_api):
         abort(404)
 
     existente = Receta.query.filter(
-        func.lower(Receta.nombre) == datos['nombre'].lower()
+        func.lower(Receta.nombre) == datos['nombre'].lower(),
+        Receta.usuario_id == usuario_actual().id
     ).first()
 
     if existente:
@@ -438,7 +443,8 @@ def guardar_api(tipo, id_api):
         tiempo=datos['tiempo'],
         dificultad=datos['dificultad'],
         imagen=datos['imagen'] or None,
-        categoria_id=categoria.id
+        categoria_id=categoria.id,
+        usuario_id=usuario_actual().id
     )
 
     db.session.add(nueva_receta)

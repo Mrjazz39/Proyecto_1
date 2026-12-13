@@ -52,8 +52,25 @@
     nav {
         min-height: auto;
         flex-wrap: wrap;
-        gap: var(--spacing-md);
-        padding: var(--spacing-md);
+        justify-content: center;
+        gap: 10px 18px;
+        padding: 14px 16px;
+    }
+
+    .nav-enlaces {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+    }
+
+    .nav-cuenta {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav .nav-logout {
+        padding: 0;
     }
 
     main {
@@ -154,11 +171,29 @@
     }
 
     nav {
-        gap: 12px;
+        gap: 8px;
+        padding: 12px 10px;
     }
 
     nav a {
         font-size: var(--font-xs);
+    }
+
+    .nav-enlaces {
+        gap: 8px 13px;
+    }
+
+    .nav-cuenta {
+        gap: 9px;
+    }
+
+    .nav-saludo {
+        font-size: var(--font-xs);
+    }
+
+    nav .nav-logout button {
+        min-height: 32px;
+        padding: 6px 12px;
     }
 
     main > section:first-child {

@@ -35,6 +35,12 @@
     Editar receta
 </a>
 
+<form action="{{ url_for('auth.alternar_favorito', receta_id=receta.id) }}" method="POST" style="display:inline;">
+    <button type="submit" class="boton">
+        {% if receta in usuario_actual().favoritos %}♥ Quitar de favoritos{% else %}♡ Marcar como favorita{% endif %}
+    </button>
+</form>
+
 <a href="{{ url_for('listar') }}" class="boton">
     Volver a las recetas
 </a>

@@ -27,10 +27,26 @@
     </header>
 
     <nav>
-        <a href="{{ url_for('index') }}">Inicio</a>
-        <a href="{{ url_for('listar') }}">Ver recetas</a>
-        <a href="{{ url_for('buscar') }}">Buscar</a>
-        <a href="{{ url_for('agregar') }}">Agregar receta</a>
+        <div class="nav-enlaces">
+            <a href="{{ url_for('index') }}">Inicio</a>
+            <a href="{{ url_for('buscar') }}">Buscar</a>
+        {% if usuario_actual() %}
+            <a href="{{ url_for('listar') }}">Mis recetas</a>
+            <a href="{{ url_for('auth.mis_favoritos') }}">Mis favoritos</a>
+            <a href="{{ url_for('agregar') }}">Agregar receta</a>
+        {% else %}
+            <a href="{{ url_for('auth.login') }}">Iniciar sesión</a>
+            <a href="{{ url_for('auth.registro') }}">Crear cuenta</a>
+        {% endif %}
+        </div>
+        {% if usuario_actual() %}
+        <div class="nav-cuenta">
+            <span class="nav-saludo">Hola, {{ usuario_actual().nombre }}</span>
+            <form class="nav-logout" action="{{ url_for('auth.logout') }}" method="POST">
+                <button type="submit">Salir</button>
+            </form>
+        </div>
+        {% endif %}
     </nav>
 
     <div class="container" style="margin-top: 20px;">

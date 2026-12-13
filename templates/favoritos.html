@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block titulo %}Mis favoritos{% endblock %}
+{% block contenido %}
+<div class="header-listar"><h2>Mis recetas favoritas</h2></div>
+{% if recetas %}
+<div class="grid-recetas">
+    {% for receta in recetas %}
+    <div class="tarjeta-receta">
+        <div class="card-imagen">
+            <img src="{{ receta.imagen or url_for('static', filename='img/comida.jpg') }}" alt="{{ receta.nombre }}" loading="lazy">
+        </div>
+        <div class="card-contenido">
+            <span class="badge-categoria">{{ receta.categoria.nombre }}</span>
+            <h3>{{ receta.nombre }}</h3>
+            <p class="descripcion-corta">{{ receta.descripcion[:100] }}</p>
+            <div class="acciones-tarjeta">
+                <a href="{{ url_for('detalle', id=receta.id) }}" class="boton boton-secundario">Ver</a>
+                <form action="{{ url_for('auth.alternar_favorito', receta_id=receta.id) }}" method="POST">
+                    <button type="submit" class="boton">Quitar de favoritos</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="tarjeta mensaje-vacio"><h3>Aún no tienes favoritos</h3><p>Marca con ♥ las recetas de tu colección para encontrarlas aquí.</p><a href="{{ url_for('listar') }}" class="boton">Ver mis recetas</a></div>
+{% endif %}
+{% endblock %}
