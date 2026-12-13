@@ -4,13 +4,13 @@ from flask import Flask, render_template, request, redirect, url_for, flash, abo
 from flask_wtf import FlaskForm
 from wtforms import StringField, TextAreaField, SelectField
 from wtforms.validators import DataRequired, Length, InputRequired, NumberRange
-from models import db, Receta, Categoria
+from models import db, Receta, Categoria, Usuario
 from auth import auth, login_required, usuario_actual
 from sqlalchemy import func, inspect, text
 from concurrent.futures import ThreadPoolExecutor
 from api_recetas import (
-    ErrorAPI, buscar_comidas, buscar_bebidas, recomendaciones,
-    obtener_por_id, normalizar
+    ErrorAPI, buscar_con_sugerencia, recomendaciones,
+    buscar_por_letra, obtener_por_id, normalizar
 )
 
 app = Flask(__name__)
@@ -130,11 +130,17 @@ def index():
 def listar():
 
     categoria_id = request.args.get('categoria_id', '').strip()
+    solo_favoritas = request.args.get('favoritas', '') == '1'
     pagina = request.args.get('pagina', 1, type=int)
 
     categorias = Categoria.query.order_by(Categoria.nombre.asc()).all()
 
     consulta = Receta.query.join(Categoria).filter(Receta.usuario_id == usuario_actual().id)
+
+    if solo_favoritas:
+        consulta = consulta.filter(
+            Receta.usuarios_favoritos.any(Usuario.id == usuario_actual().id)
+        )
 
     if categoria_id:
         if categoria_id.isdigit():
@@ -157,7 +163,8 @@ def listar():
         recetas=paginacion.items,
         categorias=categorias,
         paginacion=paginacion,
-        categoria_seleccionada=categoria_id
+        categoria_seleccionada=categoria_id,
+        solo_favoritas=solo_favoritas
     )
 
 
@@ -310,6 +317,14 @@ def consultar_api(funcion, *args):
         return [], True
 
 
+def consultar_busqueda_sugerida(tipo, texto):
+    """Preserva la forma (resultados, sugerencia) incluso ante un error API."""
+    try:
+        return buscar_con_sugerencia(tipo, texto), False
+    except ErrorAPI:
+        return ([], None), True
+
+
 def marcar_guardadas(recetas_api):
     """Agrega 'local_id' a cada receta de la API que ya esté en mi base."""
     existentes = {
@@ -323,6 +338,7 @@ def marcar_guardadas(recetas_api):
 
 
 @app.route('/buscar')
+@app.route('/explorar', endpoint='explorar')
 def buscar():
 
     q = request.args.get('q', '').strip()[:60]
@@ -340,20 +356,32 @@ def buscar():
     rec_comidas = []
     rec_bebidas = []
     error_api = False
+    sugerencias = []
+    hay_coincidencia_frase = False
 
     if q:
         # Los resultados de búsqueda vienen de las APIs; las recetas guardadas
         # por el usuario se administran en /listar y no se mezclan aquí.
         with ThreadPoolExecutor(max_workers=2) as pool:
-            futuro_comidas = pool.submit(consultar_api, buscar_comidas, q) if quiere_comidas else None
-            futuro_bebidas = pool.submit(consultar_api, buscar_bebidas, q) if quiere_bebidas else None
+            futuro_comidas = pool.submit(consultar_busqueda_sugerida, 'comida', q) if quiere_comidas else None
+            futuro_bebidas = pool.submit(consultar_busqueda_sugerida, 'bebida', q) if quiere_bebidas else None
 
             if futuro_comidas:
-                comidas, fallo = futuro_comidas.result()
+                (comidas, sugerencia), fallo = futuro_comidas.result()
                 error_api = error_api or fallo
+                if sugerencia:
+                    sugerencias.append(sugerencia)
+                if comidas and not sugerencia:
+                    hay_coincidencia_frase = True
             if futuro_bebidas:
-                bebidas, fallo = futuro_bebidas.result()
+                (bebidas, sugerencia), fallo = futuro_bebidas.result()
                 error_api = error_api or fallo
+                if sugerencia:
+                    sugerencias.append(sugerencia)
+                if bebidas and not sugerencia:
+                    hay_coincidencia_frase = True
+
+        sugerencias = list(dict.fromkeys(sugerencias))
 
         marcar_guardadas(comidas)
         marcar_guardadas(bebidas)
@@ -378,7 +406,31 @@ def buscar():
         bebidas=bebidas,
         rec_comidas=rec_comidas,
         rec_bebidas=rec_bebidas,
-        error_api=error_api
+        error_api=error_api,
+        sugerencias=sugerencias,
+        hay_coincidencia_frase=hay_coincidencia_frase
+    )
+
+
+@app.route('/recetas')
+def recetas_catalogo():
+    letra = request.args.get('letra', 'a').strip()[:1].lower()
+    if not letra.isalpha():
+        letra = 'a'
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        futura_comida = pool.submit(consultar_api, buscar_por_letra, 'comida', letra)
+        futura_bebida = pool.submit(consultar_api, buscar_por_letra, 'bebida', letra)
+        comidas, error_comidas = futura_comida.result()
+        bebidas, error_bebidas = futura_bebida.result()
+
+    marcar_guardadas(comidas)
+    marcar_guardadas(bebidas)
+    return render_template(
+        'buscar.html', q='', tipo='todo', locales=[], comidas=[], bebidas=[],
+        rec_comidas=[], rec_bebidas=[], error_api=error_comidas or error_bebidas,
+        catalogo=True, letra=letra, catalogo_comidas=comidas,
+        catalogo_bebidas=bebidas
     )
 
 
@@ -393,7 +445,7 @@ def detalle_api(tipo, id_api):
         receta = obtener_por_id(tipo, id_api)
     except ErrorAPI:
         flash('No se pudo conectar con la API. Revisa tu conexión a internet.', 'error')
-        return redirect(url_for('buscar'))
+        return redirect(url_for('explorar'))
 
     if not receta:
         abort(404)
@@ -415,7 +467,7 @@ def guardar_api(tipo, id_api):
         datos = obtener_por_id(tipo, id_api)
     except ErrorAPI:
         flash('No se pudo conectar con la API. Revisa tu conexión a internet.', 'error')
-        return redirect(url_for('buscar'))
+        return redirect(url_for('explorar'))
 
     if not datos:
         abort(404)
@@ -433,7 +485,7 @@ def guardar_api(tipo, id_api):
 
     if not categoria:
         flash('No se encontró la categoría para esta receta.', 'error')
-        return redirect(url_for('buscar'))
+        return redirect(url_for('explorar'))
 
     nueva_receta = Receta(
         nombre=datos['nombre'],

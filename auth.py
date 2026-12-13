@@ -92,9 +92,7 @@ def logout():
 @auth.route('/favoritos')
 @login_required
 def mis_favoritos():
-    usuario = usuario_actual()
-    recetas = sorted(usuario.favoritos, key=lambda receta: receta.nombre.casefold())
-    return render_template('favoritos.html', recetas=recetas)
+    return redirect(url_for('listar', favoritas=1))
 
 
 @auth.route('/favoritos/<int:receta_id>', methods=['POST'])
@@ -113,4 +111,4 @@ def alternar_favorito(receta_id):
         usuario.favoritos.append(receta)
         flash('Receta agregada a favoritos.', 'exito')
     db.session.commit()
-    return redirect(request.referrer or url_for('auth.mis_favoritos'))
+    return redirect(request.referrer or url_for('listar'))

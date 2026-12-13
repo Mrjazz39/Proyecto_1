@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block titulo %}Buscar recetas{% endblock %}
+{% block titulo %}Recetas y bebidas{% endblock %}
 
 {# ---------- Tarjeta de una receta que ya tengo guardada ---------- #}
 {% macro tarjeta_local(receta) %}
@@ -67,12 +67,15 @@
 
 {% block contenido %}
 
-<div class="header-listar">
-    <h2>Buscar recetas</h2>
-    <a href="{{ url_for('listar') }}" class="boton boton-secundario">Ver mis recetas</a>
+<div class="header-listar catalogo-header">
+    <div>
+        <h2>Catálogos de recetas</h2>
+        <p>Recetas, bebidas, tragos y cócteles consultados desde fuentes externas.</p>
+    </div>
+    {% if usuario_actual() %}<a href="{{ url_for('listar') }}" class="catalogo-coleccion">Mi colección <span aria-hidden="true">→</span></a>{% endif %}
 </div>
 
-<form method="GET" action="{{ url_for('buscar') }}" class="barra-filtros">
+<form method="GET" action="{{ url_for('explorar') }}" class="barra-filtros">
 
     <input
         type="text"
@@ -84,22 +87,47 @@
     >
 
     <select name="tipo" aria-label="Tipo de receta">
-        <option value="todo"   {% if tipo == 'todo' %}selected{% endif %}>Comidas y bebidas</option>
-        <option value="comida" {% if tipo == 'comida' %}selected{% endif %}>Solo comidas</option>
-        <option value="bebida" {% if tipo == 'bebida' %}selected{% endif %}>Solo bebidas</option>
+        <option value="todo"   {% if tipo == 'todo' %}selected{% endif %}>Todo</option>
+        <option value="comida" {% if tipo == 'comida' %}selected{% endif %}>Solo recetas</option>
+        <option value="bebida" {% if tipo == 'bebida' %}selected{% endif %}>Bebidas y cócteles</option>
     </select>
 
     <button type="submit" class="boton">Buscar</button>
 
     {% if q %}
-        <a href="{{ url_for('buscar') }}" class="boton boton-secundario">Limpiar</a>
+        <a href="{{ url_for('explorar') }}" class="boton boton-secundario">Limpiar</a>
     {% endif %}
 
 </form>
 
+{% if catalogo|default(false) %}
+<section class="catalogo-api">
+    <div class="catalogo-intro">
+        <h3>Recorre los catálogos</h3>
+        <p>Elige una letra para consultar las recetas y bebidas disponibles. Abre cualquier resultado para ver ingredientes e instrucciones.</p>
+    </div>
+    <div class="catalogo-letras" aria-label="Filtrar catálogo por letra">
+        {% for letra_opcion in 'abcdefghijklmnopqrstuvwxyz' %}
+            <a href="{{ url_for('recetas_catalogo', letra=letra_opcion) }}" class="{% if letra == letra_opcion %}activa{% endif %}" aria-label="Ver resultados con {{ letra_opcion|upper }}">{{ letra_opcion|upper }}</a>
+        {% endfor %}
+    </div>
+    <h3 class="seccion-titulo">Recetas <span class="catalogo-total">{{ catalogo_comidas|length }}</span></h3>
+    {% if catalogo_comidas %}
+    <div class="grid-recetas">{% for r in catalogo_comidas %}{{ tarjeta_api(r) }}{% endfor %}</div>
+    {% else %}<p class="catalogo-vacio">No hay recetas para esta letra.</p>{% endif %}
+
+    <h3 class="seccion-titulo">Bebidas, tragos y cócteles <span class="catalogo-total">{{ catalogo_bebidas|length }}</span></h3>
+    {% if catalogo_bebidas %}
+    <div class="grid-recetas">{% for r in catalogo_bebidas %}{{ tarjeta_api(r) }}{% endfor %}</div>
+    {% else %}<p class="catalogo-vacio">No hay bebidas para esta letra.</p>{% endif %}
+</section>
+
+<p class="fuente-api">Comidas de <a href="https://www.themealdb.com" target="_blank" rel="noopener">TheMealDB</a> y bebidas de <a href="https://www.thecocktaildb.com" target="_blank" rel="noopener">TheCocktailDB</a>.</p>
+{% else %}
+
 {% if error_api %}
     <div class="alert alert-error">
-        No se pudo conectar con la API de recetas. Revisa tu conexión a internet; mientras tanto se muestran solo tus recetas guardadas.
+        No se pudieron cargar los resultados externos. Revisa tu conexión e inténtalo de nuevo.
     </div>
 {% endif %}
 
@@ -108,7 +136,17 @@
 
     {% if locales or comidas or bebidas %}
 
-        <h3 class="seccion-titulo">Resultados para «{{ q }}»</h3>
+        {% if sugerencias %}
+            <div class="sugerencia-busqueda" role="status">
+                {% if hay_coincidencia_frase %}
+                    También encontramos opciones relacionadas con <strong>{{ sugerencias|join(', ') }}</strong>.
+                {% else %}
+                    No encontramos la frase completa «{{ q }}». Prueba con <strong>{{ sugerencias|join(', ') }}</strong>; aquí tienes opciones relacionadas.
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <h3 class="seccion-titulo">{% if sugerencias and not hay_coincidencia_frase %}Opciones relacionadas con «{{ q }}»{% else %}Resultados para «{{ q }}»{% endif %}</h3>
 
         {% if locales %}
             <h4 class="subseccion-titulo">En mis recetas</h4>
@@ -118,14 +156,14 @@
         {% endif %}
 
         {% if comidas %}
-            <h4 class="subseccion-titulo">Comidas</h4>
+            <h4 class="subseccion-titulo">Recetas</h4>
             <div class="grid-recetas">
                 {% for r in comidas %}{{ tarjeta_api(r) }}{% endfor %}
             </div>
         {% endif %}
 
         {% if bebidas %}
-            <h4 class="subseccion-titulo">Bebidas</h4>
+            <h4 class="subseccion-titulo">Bebidas, tragos y cócteles</h4>
             <div class="grid-recetas">
                 {% for r in bebidas %}{{ tarjeta_api(r) }}{% endfor %}
             </div>
@@ -150,14 +188,14 @@
     </h3>
 
     {% if rec_comidas %}
-        <h4 class="subseccion-titulo">Comidas</h4>
+        <h4 class="subseccion-titulo">Recetas</h4>
         <div class="grid-recetas">
             {% for r in rec_comidas %}{{ tarjeta_api(r) }}{% endfor %}
         </div>
     {% endif %}
 
     {% if rec_bebidas %}
-        <h4 class="subseccion-titulo">Bebidas</h4>
+        <h4 class="subseccion-titulo">Bebidas, tragos y cócteles</h4>
         <div class="grid-recetas">
             {% for r in rec_bebidas %}{{ tarjeta_api(r) }}{% endfor %}
         </div>
@@ -171,6 +209,8 @@
         y <a href="https://www.thecocktaildb.com" target="_blank" rel="noopener">TheCocktailDB</a>.
         El tiempo y la dificultad son estimados.
     </p>
+{% endif %}
+
 {% endif %}
 
 {% endblock %}

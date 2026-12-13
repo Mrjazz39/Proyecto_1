@@ -29,10 +29,9 @@
     <nav>
         <div class="nav-enlaces">
             <a href="{{ url_for('index') }}">Inicio</a>
-            <a href="{{ url_for('buscar') }}">Buscar</a>
+            <a href="{{ url_for('recetas_catalogo') }}">Recetas</a>
         {% if usuario_actual() %}
-            <a href="{{ url_for('listar') }}">Mis recetas</a>
-            <a href="{{ url_for('auth.mis_favoritos') }}">Mis favoritos</a>
+            <a href="{{ url_for('listar') }}">Mi colección</a>
             <a href="{{ url_for('agregar') }}">Agregar receta</a>
         {% else %}
             <a href="{{ url_for('auth.login') }}">Iniciar sesión</a>

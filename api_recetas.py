@@ -26,7 +26,6 @@ URL_COMIDAS = f"https://www.themealdb.com/api/json/v1/{CLAVE}"
 URL_BEBIDAS = f"https://www.thecocktaildb.com/api/json/v1/{CLAVE}"
 
 TIEMPO_ESPERA = 8             # segundos máximos por petición
-MAX_RESULTADOS = 12           # máximo de resultados por búsqueda y tipo
 SEGUNDOS_CACHE = 300          # las recomendaciones se guardan 5 minutos
 
 # Categoría de TheMealDB  ->  categoría de TU proyecto
@@ -218,7 +217,7 @@ def _convertir_lista(tipo, lista):
 # ---------------------------------------------------------------------------
 # BÚSQUEDA POR NOMBRE
 # ---------------------------------------------------------------------------
-def buscar(tipo, texto):
+def buscar_con_sugerencia(tipo, texto):
     """Busca por nombre. Prueba la versión traducida, la original y, si hace
     falta, cada palabra por separado. Lanza ErrorAPI si la API no responde."""
     info = TIPOS[tipo]
@@ -229,8 +228,15 @@ def buscar(tipo, texto):
     if normalizar(original) != normalizar(traducido):
         principales.append(original)
 
-    # Plan B: si la frase completa no da nada, probar cada palabra suelta
-    sueltas = [p for p in traducido.split() if len(p) > 2]
+    # Plan B: tras probar la frase, buscar cada palabra útil y conservar
+    # también su forma original para poder explicar la sugerencia al usuario.
+    sueltas = []
+    for palabra in (texto or '').strip().split():
+        palabra_traducida = traducir_busqueda(palabra)
+        if len(palabra_traducida) > 2 and all(
+            palabra_traducida != termino for _, termino in sueltas
+        ):
+            sueltas.append((palabra, palabra_traducida))
     if len(sueltas) <= 1:
         sueltas = []
 
@@ -246,13 +252,22 @@ def buscar(tipo, texto):
     for termino in principales:
         consultar(termino)
         if resultados:
-            break
+            return resultados, None
 
     if not resultados:
-        for termino in sueltas:
+        for palabra_original, termino in sueltas:
             consultar(termino)
+            if resultados:
+                return resultados, palabra_original
 
-    return resultados[:MAX_RESULTADOS]
+    # Muestra todos los resultados que devolvió la API para esta búsqueda.
+    return resultados, None
+
+
+def buscar(tipo, texto):
+    """Busca sin cambiar la interfaz de lista para los callers existentes."""
+    resultados, _ = buscar_con_sugerencia(tipo, texto)
+    return resultados
 
 
 def buscar_comidas(texto):
@@ -261,6 +276,16 @@ def buscar_comidas(texto):
 
 def buscar_bebidas(texto):
     return buscar("bebida", texto)
+
+
+def buscar_por_letra(tipo, letra):
+    """Devuelve todas las comidas o bebidas de la API que empiezan con letra."""
+    letra = (letra or "a").strip()[:1].lower()
+    if not letra.isalpha():
+        letra = "a"
+    info = TIPOS[tipo]
+    datos = pedir_json(f"{info['url']}/search.php?f={urllib.parse.quote(letra)}")
+    return _convertir_lista(tipo, (datos or {}).get(info["campo"]))
 
 
 # ---------------------------------------------------------------------------

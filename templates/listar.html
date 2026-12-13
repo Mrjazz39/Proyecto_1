@@ -5,8 +5,11 @@
 {% block contenido %}
 
 <div class="header-listar">
-    <h2>Mis Recetas</h2>
-    <a href="{{ url_for('agregar') }}" class="boton">+ Agregar Receta</a>
+    <div>
+        <h2>Mi colección</h2>
+        <p>Reúne aquí las recetas que creaste y las que guardaste desde Recetas.</p>
+    </div>
+    <a href="{{ url_for('agregar') }}" class="boton boton-agregar-coleccion">+ Agregar receta</a>
 </div>
 
 <form method="GET" action="{{ url_for('listar') }}" class="barra-filtros">
@@ -24,6 +27,12 @@
                 {{ categoria.nombre }}
             </option>
         {% endfor %}
+    </select>
+
+    <label for="favoritas">Mostrar:</label>
+    <select name="favoritas" id="favoritas">
+        <option value="" {% if not solo_favoritas %}selected{% endif %}>Todas</option>
+        <option value="1" {% if solo_favoritas %}selected{% endif %}>Favoritas</option>
     </select>
 
     <button type="submit" class="boton">Filtrar</button>
@@ -126,7 +135,7 @@
 
             {% if paginacion.has_prev %}
                 <a
-                    href="{{ url_for('listar', pagina=paginacion.prev_num, categoria_id=categoria_seleccionada) }}"
+                    href="{{ url_for('listar', pagina=paginacion.prev_num, categoria_id=categoria_seleccionada, favoritas='1' if solo_favoritas else '') }}"
                     class="boton boton-secundario"
                 >
                     ← Anterior
@@ -139,7 +148,7 @@
 
             {% if paginacion.has_next %}
                 <a
-                    href="{{ url_for('listar', pagina=paginacion.next_num, categoria_id=categoria_seleccionada) }}"
+                    href="{{ url_for('listar', pagina=paginacion.next_num, categoria_id=categoria_seleccionada, favoritas='1' if solo_favoritas else '') }}"
                     class="boton boton-secundario"
                 >
                     Siguiente →
@@ -154,7 +163,13 @@
 
     <div class="tarjeta mensaje-vacio">
 
-        {% if categoria_seleccionada %}
+        {% if solo_favoritas %}
+
+            <h3>No hay recetas favoritas con estos filtros.</h3>
+            <p>Prueba otra categoría o muestra toda tu colección.</p>
+            <a href="{{ url_for('listar') }}" class="boton">Ver mi colección</a>
+
+        {% elif categoria_seleccionada %}
 
             <h3>No se encontraron recetas en esta categoría.</h3>
             <p>Prueba seleccionando otra categoría.</p>
@@ -165,12 +180,12 @@
 
         {% else %}
 
-            <h3>Todavía no hay recetas registradas 🍽️</h3>
-            <p>¡Agrega tu primera receta para empezar!</p>
-
-            <a href="{{ url_for('agregar') }}" class="boton">
-                Crear Receta
-            </a>
+            <h3>Tu colección está vacía 🍽️</h3>
+            <p>Crea tu primera receta o guarda una desde Recetas para tenerla aquí.</p>
+            <div class="acciones-coleccion-vacia">
+                <a href="{{ url_for('agregar') }}" class="boton">Crear receta</a>
+                <a href="{{ url_for('recetas_catalogo') }}" class="boton boton-secundario">Ver recetas</a>
+            </div>
 
         {% endif %}
 
