@@ -51,42 +51,55 @@ def registro():
     if usuario_actual():
         return redirect(url_for('index'))
     form = RegistroForm()
-    if form.validate_on_submit():
-        correo = form.correo.data.strip().lower()
-        if '@' not in correo or correo.startswith('@') or correo.endswith('@'):
-            flash('Escribe un correo electrónico válido.', 'error')
-        elif Usuario.query.filter_by(correo=correo).first():
-            flash('Ya existe una cuenta con ese correo.', 'error')
-        else:
-            usuario = Usuario(nombre=form.nombre.data.strip(), correo=correo)
-            usuario.establecer_password(form.password.data)
-            db.session.add(usuario)
-            db.session.commit()
-            session.clear()
-            session['usuario_id'] = usuario.id
-            flash('Tu cuenta está lista.', 'exito')
-            return redirect(url_for('listar'))
-    return render_template('registro.html', form=form)
 
+    if request.method == 'POST':
+        if not form.validate_on_submit():
+            for campo in form:
+                for error in campo.errors:
+                    flash(error, 'error')
+            return redirect(url_for('auth.registro'), code=303)
+
+        correo = form.correo.data.strip().lower()
+        if Usuario.query.filter_by(correo=correo).first():
+            flash('Ya existe una cuenta con ese correo.', 'error')
+            return redirect(url_for('auth.registro'), code=303)
+
+        usuario = Usuario(nombre=form.nombre.data.strip(), correo=correo)
+        usuario.establecer_password(form.password.data)
+        db.session.add(usuario)
+        db.session.commit()
+        session.clear()
+        session['usuario_id'] = usuario.id
+        flash('Tu cuenta está lista.', 'exito')
+        return redirect(url_for('listar'), code=303)
+
+    return render_template('registro.html', form=form)
 
 @auth.route('/login', methods=['GET', 'POST'])
 def login():
     if usuario_actual():
         return redirect(url_for('index'))
     form = LoginForm()
-    if form.validate_on_submit():
-        correo = form.correo.data.strip().lower()
-        usuario = Usuario.query.filter_by(correo=correo).first()
-        if usuario and usuario.verificar_password(form.password.data):
-            session.clear()
-            session['usuario_id'] = usuario.id
-            destino = request.args.get('next', '')
-            if not destino.startswith('/') or destino.startswith('//'):
-                destino = url_for('listar')
-            return redirect(destino)
-        flash('Correo o contraseña incorrectos.', 'error')
-    return render_template('login.html', form=form)
 
+    if request.method == 'POST':
+        if form.validate_on_submit():
+            correo = form.correo.data.strip().lower()
+            usuario = Usuario.query.filter_by(correo=correo).first()
+            if usuario and usuario.verificar_password(form.password.data):
+                session.clear()
+                session['usuario_id'] = usuario.id
+                destino = request.args.get('next', '')
+                if not destino.startswith('/') or destino.startswith('//'):
+                    destino = url_for('listar')
+                return redirect(destino, code=303)
+            flash('Correo o contraseña incorrectos.', 'error')
+        else:
+            for campo in form:
+                for error in campo.errors:
+                    flash(error, 'error')
+        return redirect(url_for('auth.login'), code=303)
+
+    return render_template('login.html', form=form)
 
 @auth.route('/logout', methods=['POST'])
 def logout():

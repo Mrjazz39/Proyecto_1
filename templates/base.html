@@ -4,10 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block titulo %}Mis Recetas{% endblock %}</title>
+    <script>
+        try {
+            const introRunId = {{ intro_run_id|tojson }};
+            document.documentElement.dataset.introRunId = introRunId;
+            if (localStorage.getItem('chefsito-intro-v1') !== introRunId) {
+                document.documentElement.classList.add('intro-chefsito-pendiente');
+            }
+        } catch (error) {}
+    </script>
+    <style>
+        html.intro-chefsito-pendiente { min-height: 100%; background: #080808; }
+        html.intro-chefsito-pendiente body > *:not(.intro-chefsito) { visibility: hidden !important; }
+        html.intro-chefsito-pendiente body > .intro-chefsito { position: fixed; inset: 0; z-index: 10000; display: flex !important; align-items: center; justify-content: center; overflow: hidden; background: radial-gradient(ellipse at 50% 42%, #24170f 0%, #100d0b 45%, #080808 100%); color: #fff; }
+    </style>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
 </head>
 
 <body>
+    <section class="intro-chefsito" id="intro-chefsito" aria-label="Bienvenida a Chefsito">
+        <div class="intro-chefsito-resplandor" aria-hidden="true"></div>
+        <div class="intro-chefsito-contenido">
+            <span class="intro-chefsito-linea">UN ESPACIO PARA DISFRUTAR LA COCINA</span>
+            <img src="{{ url_for('static', filename='img/chefsito.png') }}" alt="" class="intro-chefsito-logo">
+            <h1>Bienvenido a <span>Chefsito</span></h1>
+            <p>Inspírate, descubre y guarda recetas para tu próxima comida.</p>
+            <div class="intro-chefsito-progreso" aria-hidden="true"><span></span></div>
+        </div>
+        <button class="intro-chefsito-omitir" id="omitir-intro-chefsito" type="button">Omitir intro</button>
+    </section>
 
     <!-- Decoraciones flotantes de fondo -->
     <img src="{{ url_for('static', filename='img/pan.png') }}" alt="" class="decoracion-pan flotar">
@@ -70,5 +95,6 @@
         <p>Mis Recetas - Sistema de gestión de recetas</p>
     </footer>
 
+    <script src="{{ url_for('static', filename='js/intro.js') }}" defer></script>
 </body>
 </html>

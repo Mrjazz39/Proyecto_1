@@ -1,4 +1,5 @@
 import os
+import uuid
 from types import SimpleNamespace
 
 from flask import Flask, render_template, request, redirect, url_for, flash, abort, jsonify
@@ -17,6 +18,24 @@ from api_recetas import (
 from tiempos import a_minutos, mostrar_tiempo
 
 app = Flask(__name__)
+INTRO_RUN_ID = uuid.uuid4().hex
+@app.context_processor
+def exponer_identificador_de_intro():
+    return {'intro_run_id': INTRO_RUN_ID}
+
+@app.after_request
+def evitar_reenvio_de_formularios(response):
+    if request.endpoint in {'agregar', 'editar', 'auth.registro', 'auth.login'}:
+        response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+        response.headers['Pragma'] = 'no-cache'
+    return response
+
+
+def redirigir_con_errores(form, endpoint, **valores):
+    for campo in form:
+        for error in campo.errors:
+            flash(error, 'error')
+    return redirect(url_for(endpoint, **valores), code=303)
 
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'chefsito-local-dev-key-change-before-deploy')
 
@@ -234,31 +253,30 @@ def listar():
 @app.route('/agregar', methods=['GET', 'POST'])
 @login_required
 def agregar():
-
     form = RecetaForm()
     categorias = Categoria.query.order_by(Categoria.nombre).all()
+    form.categoria_id.choices = [(0, 'Selecciona una categoría')] + [(c.id, c.nombre) for c in categorias]
 
-    form.categoria_id.choices = [
-        (0, 'Selecciona una categoría')
-    ] + [
-        (categoria.id, categoria.nombre)
-        for categoria in categorias
-    ]
+    if request.method == 'POST':
+        if not form.validate_on_submit():
+            return redirigir_con_errores(form, 'agregar')
 
-    if form.validate_on_submit():
+        nombre = form.nombre.data.strip()
+        duplicada = Receta.query.filter(
+            Receta.usuario_id == usuario_actual().id,
+            func.lower(Receta.nombre) == nombre.lower()
+        ).first()
+        if duplicada:
+            flash('Ya tienes una receta con ese nombre en tu colección.', 'error')
+            return redirect(url_for('listar'), code=303)
 
         categoria = db.session.get(Categoria, form.categoria_id.data)
-
         if not categoria:
             flash('La categoría seleccionada no es válida.', 'error')
-            return render_template(
-                'formulario.html',
-                form=form,
-                categorias=categorias
-            )
+            return redirect(url_for('agregar'), code=303)
 
         nueva_receta = Receta(
-            nombre=form.nombre.data.strip(),
+            nombre=nombre,
             descripcion=form.descripcion.data.strip(),
             ingredientes=form.ingredientes.data.strip(),
             preparacion=form.preparacion.data.strip(),
@@ -267,19 +285,12 @@ def agregar():
             dificultad=form.dificultad.data,
             usuario_id=usuario_actual().id
         )
-
         db.session.add(nueva_receta)
         db.session.commit()
-
         flash('¡Receta guardada exitosamente!', 'exito')
-        return redirect(url_for('listar'))
+        return redirect(url_for('listar'), code=303)
 
-    return render_template(
-        'formulario.html',
-        form=form,
-        categorias=categorias
-    )
-
+    return render_template('formulario.html', form=form, categorias=categorias)
 
 # DETALLE DE UNA RECETA
 @app.route('/detalle/<int:id>')
@@ -299,18 +310,10 @@ def detalle(id):
 @app.route('/editar/<int:id>', methods=['GET', 'POST'])
 @login_required
 def editar(id):
-
     receta = Receta.query.filter_by(id=id, usuario_id=usuario_actual().id).first_or_404()
     categorias = Categoria.query.order_by(Categoria.nombre).all()
-
     form = RecetaForm()
-
-    form.categoria_id.choices = [
-        (0, 'Selecciona una categoría')
-    ] + [
-        (categoria.id, categoria.nombre)
-        for categoria in categorias
-    ]
+    form.categoria_id.choices = [(0, 'Selecciona una categoría')] + [(c.id, c.nombre) for c in categorias]
 
     if request.method == 'GET':
         form.nombre.data = receta.nombre
@@ -320,40 +323,36 @@ def editar(id):
         form.categoria_id.data = receta.categoria_id
         form.tiempo.data = receta.tiempo
         form.dificultad.data = receta.dificultad
+        return render_template('formulario.html', form=form, categorias=categorias, receta=receta)
 
-    if form.validate_on_submit():
+    if not form.validate_on_submit():
+        return redirigir_con_errores(form, 'editar', id=receta.id)
 
-        categoria = db.session.get(Categoria, form.categoria_id.data)
+    nombre = form.nombre.data.strip()
+    duplicada = Receta.query.filter(
+        Receta.usuario_id == usuario_actual().id,
+        func.lower(Receta.nombre) == nombre.lower(),
+        Receta.id != receta.id
+    ).first()
+    if duplicada:
+        flash('Ya tienes otra receta con ese nombre en tu colección.', 'error')
+        return redirect(url_for('editar', id=receta.id), code=303)
 
-        if not categoria:
-            flash('La categoría seleccionada no es válida.', 'error')
-            return render_template(
-                'formulario.html',
-                form=form,
-                categorias=categorias,
-                receta=receta
-            )
+    categoria = db.session.get(Categoria, form.categoria_id.data)
+    if not categoria:
+        flash('La categoría seleccionada no es válida.', 'error')
+        return redirect(url_for('editar', id=receta.id), code=303)
 
-        receta.nombre = form.nombre.data.strip()
-        receta.descripcion = form.descripcion.data.strip()
-        receta.ingredientes = form.ingredientes.data.strip()
-        receta.preparacion = form.preparacion.data.strip()
-        receta.categoria_id = categoria.id
-        receta.tiempo = mostrar_tiempo(a_minutos(form.tiempo.data))
-        receta.dificultad = form.dificultad.data
-
-        db.session.commit()
-
-        flash('Receta actualizada correctamente.', 'exito')
-        return redirect(url_for('listar'))
-
-    return render_template(
-        'formulario.html',
-        form=form,
-        categorias=categorias,
-        receta=receta
-    )
-
+    receta.nombre = nombre
+    receta.descripcion = form.descripcion.data.strip()
+    receta.ingredientes = form.ingredientes.data.strip()
+    receta.preparacion = form.preparacion.data.strip()
+    receta.categoria_id = categoria.id
+    receta.tiempo = mostrar_tiempo(a_minutos(form.tiempo.data))
+    receta.dificultad = form.dificultad.data
+    db.session.commit()
+    flash('Receta actualizada correctamente.', 'exito')
+    return redirect(url_for('listar'), code=303)
 
 # ELIMINAR RECETA
 @app.route('/eliminar/<int:id>', methods=['POST'])
