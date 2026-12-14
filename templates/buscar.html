@@ -33,11 +33,7 @@
 {% macro tarjeta_api(r) %}
 <div class="tarjeta-receta">
     <div class="card-imagen">
-        <img
-            src="{{ r.imagen or url_for('static', filename='img/comida.jpg') }}"
-            alt="{{ r.nombre }}"
-            loading="lazy"
-        >
+        <img src="{{ r.imagen or url_for('static', filename='img/comida.jpg') }}" alt="{{ r.nombre }}" loading="lazy">
     </div>
     <div class="card-contenido">
         <span class="badge-categoria">{{ r.categoria }}</span>
@@ -48,17 +44,16 @@
             <span class="dato-receta">{{ r.dificultad }}</span>
         </div>
         <div class="acciones-tarjeta acciones-api">
+            <a href="{{ url_for('detalle_api', tipo=r.tipo, id_api=r.id) }}" class="boton boton-secundario">Ver receta</a>
             {% if r.local_id %}
-                <a href="{{ url_for('detalle', id=r.local_id) }}" class="boton boton-secundario">
-                    ✓ Guardada · Ver
-                </a>
-            {% else %}
-                <a href="{{ url_for('detalle_api', tipo=r.tipo, id_api=r.id) }}" class="boton boton-secundario">
-                    Ver receta
-                </a>
-                <form action="{{ url_for('guardar_api', tipo=r.tipo, id_api=r.id) }}" method="POST" class="form-eliminar">
-                    <button type="submit" class="boton">Guardar</button>
+                <button type="button" class="boton boton-guardado" disabled>✓ Guardada</button>
+            {% elif usuario_actual() %}
+                <form action="{{ url_for('guardar_api', tipo=r.tipo, id_api=r.id) }}" method="POST" class="form-guardar-api">
+                    <button type="submit" class="boton">Guardar en colección</button>
+                    <span class="estado-guardado" role="status" aria-live="polite"></span>
                 </form>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}" class="boton">Inicia sesión para guardar</a>
             {% endif %}
         </div>
     </div>
@@ -217,5 +212,7 @@
 {% endif %}
 
 {% endif %}
+
+<script src="{{ url_for('static', filename='js/catalogo.js') }}" defer></script>
 
 {% endblock %}

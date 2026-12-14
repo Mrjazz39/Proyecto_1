@@ -1,7 +1,7 @@
 import os
 from types import SimpleNamespace
 
-from flask import Flask, render_template, request, redirect, url_for, flash, abort
+from flask import Flask, render_template, request, redirect, url_for, flash, abort, jsonify
 from flask_wtf import FlaskForm
 from wtforms import StringField, TextAreaField, SelectField
 from wtforms.validators import DataRequired, Length, InputRequired, NumberRange, ValidationError
@@ -526,6 +526,8 @@ def detalle_api(tipo, id_api):
 @app.route('/guardar-api/<tipo>/<int:id_api>', methods=['POST'])
 @login_required
 def guardar_api(tipo, id_api):
+    es_ajax = request.headers.get('X-Requested-With') == 'XMLHttpRequest'
+    volver_a = request.referrer or url_for('explorar')
 
     if tipo not in ('comida', 'bebida'):
         abort(404)
@@ -533,8 +535,11 @@ def guardar_api(tipo, id_api):
     try:
         datos = obtener_por_id(tipo, id_api)
     except ErrorAPI:
-        flash('No se pudo conectar con la API. Revisa tu conexión a internet.', 'error')
-        return redirect(url_for('explorar'))
+        mensaje = 'No se pudo conectar con la API. Revisa tu conexión e inténtalo de nuevo.'
+        if es_ajax:
+            return jsonify(ok=False, mensaje=mensaje), 503
+        flash(mensaje, 'error')
+        return redirect(volver_a)
 
     if not datos:
         abort(404)
@@ -543,16 +548,20 @@ def guardar_api(tipo, id_api):
         func.lower(Receta.nombre) == datos['nombre'].lower(),
         Receta.usuario_id == usuario_actual().id
     ).first()
-
     if existente:
-        flash('Esa receta ya está en tus recetas.', 'exito')
-        return redirect(url_for('detalle', id=existente.id))
+        mensaje = 'Esta receta ya está en tu colección.'
+        if es_ajax:
+            return jsonify(ok=True, ya_guardada=True, id=existente.id, mensaje=mensaje)
+        flash(mensaje, 'exito')
+        return redirect(volver_a)
 
     categoria = Categoria.query.filter_by(nombre=datos['categoria']).first()
-
     if not categoria:
-        flash('No se encontró la categoría para esta receta.', 'error')
-        return redirect(url_for('explorar'))
+        mensaje = 'No se encontró la categoría para esta receta.'
+        if es_ajax:
+            return jsonify(ok=False, mensaje=mensaje), 400
+        flash(mensaje, 'error')
+        return redirect(volver_a)
 
     nueva_receta = Receta(
         nombre=datos['nombre'],
@@ -565,12 +574,14 @@ def guardar_api(tipo, id_api):
         categoria_id=categoria.id,
         usuario_id=usuario_actual().id
     )
-
     db.session.add(nueva_receta)
     db.session.commit()
 
-    flash('¡Receta guardada en tus recetas!', 'exito')
-    return redirect(url_for('detalle', id=nueva_receta.id))
+    mensaje = 'Receta guardada en tu colección.'
+    if es_ajax:
+        return jsonify(ok=True, ya_guardada=False, id=nueva_receta.id, mensaje=mensaje)
+    flash(mensaje, 'exito')
+    return redirect(volver_a)
 
 
 if __name__ == '__main__':

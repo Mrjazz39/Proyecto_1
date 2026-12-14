@@ -16,7 +16,13 @@
     <p>{{ receta.descripcion }}</p>
 
     <h3>Ingredientes</h3>
-    <p style="white-space: pre-line;">{{ receta.ingredientes }}</p>
+    <ul class="lista-ingredientes">
+    {% set texto_ingredientes = receta.ingredientes.rstrip('.').replace(';', '\n').replace('\r', '') %}
+    {% for ingrediente in texto_ingredientes.split('\n') %}
+        {% set limpio = ingrediente.strip().lstrip('-•* ').strip() %}
+        {% if limpio %}<li>{{ limpio }}</li>{% endif %}
+    {% endfor %}
+</ul>
 
     <h3>Preparación</h3>
     <p style="white-space: pre-line;">{{ receta.preparacion }}</p>

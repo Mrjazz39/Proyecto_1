@@ -18,8 +18,8 @@
             {% else %}
                 <a href="{{ url_for('detalle_api', tipo=item.tipo, id_api=item.id) }}" class="inicio-link-ver">Ver detalle <span aria-hidden="true">→</span></a>
                 {% if usuario_actual() %}
-                <form class="form-eliminar" action="{{ url_for('guardar_api', tipo=item.tipo, id_api=item.id) }}" method="POST">
-                    <button type="submit" class="inicio-guardar" aria-label="Guardar {{ item.nombre }} en mi colección">＋</button>
+                <form class="form-eliminar inicio-form-guardar form-guardar-api" action="{{ url_for('guardar_api', tipo=item.tipo, id_api=item.id) }}" method="POST">
+                    <button type="submit" class="inicio-guardar" aria-label="Guardar {{ item.nombre }} en mi colección" title="Guardar en mi colección">＋</button>
                 </form>
                 {% else %}
                 <a class="inicio-guardar" href="{{ url_for('auth.login') }}" aria-label="Inicia sesión para guardar {{ item.nombre }}">＋</a>
@@ -109,4 +109,6 @@
     </section>
     {% endif %}
 </div>
+<script src="{{ url_for('static', filename='js/catalogo.js') }}" defer></script>
+
 {% endblock %}
