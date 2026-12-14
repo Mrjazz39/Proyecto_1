@@ -5,7 +5,7 @@
 @import url('responsive.css');
 @import url('dashboard.css');
 
-/* Logo */
+
 .logo-chef {
     width: 230px;
     height: auto;
@@ -13,7 +13,7 @@
     margin: 0 auto;
 }
 
-/* Tarjeta de bienvenida */
+
 .bienvenida {
     position: relative;
     display: flex;
@@ -72,7 +72,7 @@
     margin-top: 30px;
 }
 
-/* Imágenes decorativas */
+
 .decoracion {
     position: absolute;
     z-index: 1;
@@ -114,7 +114,7 @@
     }
 }
 
-/* Panel principal */
+
 .panel-principal {
     text-align: center;
     margin: 40px auto;

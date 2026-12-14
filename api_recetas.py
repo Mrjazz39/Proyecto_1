@@ -1,13 +1,4 @@
-"""
-Consultas a TheMealDB (comidas) y TheCocktailDB (bebidas).
-
-Este módulo NO depende de Flask ni de la base de datos: solo pide datos a las
-APIs y los convierte al formato de tu modelo Receta. Lo usan:
-  - app.py            -> buscador y recomendaciones
-  - importar_api.py   -> importación masiva a la base de datos
-
-Se usa la clave de prueba "1" de ambas APIs (gratis, sin registro).
-"""
+"""Consultas y conversión de recetas de TheMealDB y TheCocktailDB."""
 import json
 import re
 import time
@@ -18,9 +9,6 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 
-# ---------------------------------------------------------------------------
-# CONFIGURACIÓN
-# ---------------------------------------------------------------------------
 CLAVE = "1"
 URL_COMIDAS = f"https://www.themealdb.com/api/json/v1/{CLAVE}"
 URL_BEBIDAS = f"https://www.thecocktaildb.com/api/json/v1/{CLAVE}"
@@ -28,7 +16,7 @@ URL_BEBIDAS = f"https://www.thecocktaildb.com/api/json/v1/{CLAVE}"
 TIEMPO_ESPERA = 8             # segundos máximos por petición
 SEGUNDOS_CACHE = 300          # las recomendaciones se guardan 5 minutos
 
-# Categoría de TheMealDB  ->  categoría de TU proyecto
+# Mapea las categorías externas a las categorías de la colección.
 MAPA_CATEGORIAS = {
     "Breakfast": "Desayuno",
     "Dessert": "Postre",
@@ -44,7 +32,7 @@ MAPA_CATEGORIAS = {
 }
 CATEGORIA_POR_DEFECTO = "Almuerzo"   # para Starter, Side, Miscellaneous...
 
-# Las APIs buscan en inglés: este mini diccionario traduce palabras comunes
+# Traduce ingredientes comunes al inglés porque las APIs buscan en ese idioma.
 DICCIONARIO = {
     "pollo": "chicken", "carne": "beef", "res": "beef", "cerdo": "pork",
     "cordero": "lamb", "pescado": "fish", "salmon": "salmon", "atun": "tuna",
@@ -74,9 +62,6 @@ class ErrorAPI(Exception):
     """La API no respondió o devolvió algo inválido."""
 
 
-# ---------------------------------------------------------------------------
-# UTILIDADES
-# ---------------------------------------------------------------------------
 def normalizar(texto):
     return str(texto).strip().casefold()
 
@@ -121,7 +106,7 @@ def numerar_pasos(instrucciones):
     texto = (instrucciones or "").replace("\r", "\n")
     pasos = [p.strip() for p in texto.split("\n") if p.strip()]
 
-    # Si vino todo en un solo párrafo, separar por oraciones
+    # Divide las instrucciones si la API las entrega en un solo párrafo.
     if len(pasos) <= 1:
         pasos = [p.strip() for p in re.split(r"(?<=[.!?])\s+", texto) if p.strip()]
 
@@ -147,9 +132,6 @@ def estimar_tiempo(num_pasos):
     return f"{minutos} minutos"
 
 
-# ---------------------------------------------------------------------------
-# CONVERSIÓN API -> FORMATO DE TU MODELO
-# ---------------------------------------------------------------------------
 def convertir_comida(datos, categoria_local=None):
     pasos = numerar_pasos(datos.get("strInstructions"))
     ingredientes = juntar_ingredientes(datos)
@@ -196,7 +178,7 @@ def convertir_bebida(datos):
     }
 
 
-# Datos de cada tipo: dónde consultar, qué campo trae la lista y cómo convertir
+# Configura endpoints y conversores para cada tipo de receta.
 TIPOS = {
     "comida": {"url": URL_COMIDAS, "campo": "meals", "convertir": convertir_comida},
     "bebida": {"url": URL_BEBIDAS, "campo": "drinks", "convertir": convertir_bebida},
@@ -214,9 +196,6 @@ def _convertir_lista(tipo, lista):
     return resultados
 
 
-# ---------------------------------------------------------------------------
-# BÚSQUEDA POR NOMBRE
-# ---------------------------------------------------------------------------
 def buscar_con_sugerencia(tipo, texto):
     """Busca por nombre. Prueba la versión traducida, la original y, si hace
     falta, cada palabra por separado. Lanza ErrorAPI si la API no responde."""
@@ -228,8 +207,7 @@ def buscar_con_sugerencia(tipo, texto):
     if normalizar(original) != normalizar(traducido):
         principales.append(original)
 
-    # Plan B: tras probar la frase, buscar cada palabra útil y conservar
-    # también su forma original para poder explicar la sugerencia al usuario.
+    # Si la frase no coincide, busca cada palabra útil y conserva el original para mostrar la sugerencia.
     sueltas = []
     for palabra in (texto or '').strip().split():
         palabra_traducida = traducir_busqueda(palabra)
@@ -260,7 +238,7 @@ def buscar_con_sugerencia(tipo, texto):
             if resultados:
                 return resultados, palabra_original
 
-    # Muestra todos los resultados que devolvió la API para esta búsqueda.
+    # Devuelve todos los resultados recibidos para la búsqueda.
     return resultados, None
 
 
@@ -286,8 +264,7 @@ def buscar_por_ingrediente(tipo, texto):
     if not palabras:
         return [], None
 
-    # Prioriza ingredientes reconocidos para que frases como "tasajo de pollo"
-    # puedan sugerir pollo cuando el ingrediente compuesto no exista en la API.
+    # Prioriza ingredientes reconocidos para sugerir coincidencias parciales.
     palabras.sort(key=lambda p: p not in DICCIONARIO)
     for palabra in palabras:
         ingrediente = DICCIONARIO.get(palabra, palabra)
@@ -327,9 +304,6 @@ def buscar_por_letra(tipo, letra):
     return _convertir_lista(tipo, (datos or {}).get(info["campo"]))
 
 
-# ---------------------------------------------------------------------------
-# UNA RECETA POR ID
-# ---------------------------------------------------------------------------
 def obtener_por_id(tipo, id_api):
     """Devuelve la receta convertida, o None si no existe."""
     info = TIPOS[tipo]
@@ -340,9 +314,6 @@ def obtener_por_id(tipo, id_api):
     return info["convertir"](lista[0])
 
 
-# ---------------------------------------------------------------------------
-# RECOMENDACIONES (recetas al azar, guardadas unos minutos en memoria)
-# ---------------------------------------------------------------------------
 _cache = {"hora": 0.0, "datos": None}
 
 

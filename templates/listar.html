@@ -29,7 +29,7 @@
         {% endfor %}
     </select>
 
-    <!-- NUEVO FILTRO DE TIEMPO (Integrante 3) -->
+
     <label for="tiempo">Tiempo:</label>
     <select name="tiempo" id="tiempo">
         <option value="">Cualquier tiempo</option>
@@ -37,7 +37,7 @@
         <option value="medio" {% if filtro_tiempo == 'medio' %}selected{% endif %}>Medias (31-60 min)</option>
         <option value="largo" {% if filtro_tiempo == 'largo' %}selected{% endif %}>Largas (Más de 1 hora)</option>
     </select>
-    <!-- FIN NUEVO FILTRO -->
+
 
     <label for="favoritas">Mostrar:</label>
     <select name="favoritas" id="favoritas">
@@ -143,7 +143,7 @@
 
         <div class="paginacion">
 
-            <!-- PAGINACION ACTUALIZADA CON EL FILTRO DE TIEMPO -->
+
             {% if paginacion.has_prev %}
                 <a
                     href="{{ url_for('listar', pagina=paginacion.prev_num, categoria_id=categoria_seleccionada, favoritas='1' if solo_favoritas else '', tiempo=filtro_tiempo) }}"

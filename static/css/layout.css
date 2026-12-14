@@ -1,10 +1,10 @@
-/* Contenedor principal */
+
 .container {
     width: min(100% - 40px, var(--container-width));
     margin: 0 auto;
 }
 
-/* Encabezado */
+
 header {
     position: relative;
     padding: var(--spacing-xl) 20px;
@@ -31,7 +31,7 @@ header p {
     margin-bottom: 0;
 }
 
-/* Navegación principal */
+
 nav {
     min-height: 64px;
     display: flex;
@@ -120,7 +120,7 @@ nav a:hover::after {
     width: 100%;
 }
 
-/* Contenido principal */
+
 main {
     width: min(100% - 40px, var(--container-width));
     min-height: 65vh;
@@ -128,12 +128,12 @@ main {
     padding: var(--spacing-2xl) 0;
 }
 
-/* Distribución de secciones */
+
 main section {
     margin-bottom: var(--spacing-2xl);
 }
 
-/* Cuadrículas */
+
 .grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -146,7 +146,7 @@ main section {
     gap: var(--spacing-md);
 }
 
-/* Pie de página */
+
 footer {
     padding: var(--spacing-xl) 20px;
     text-align: center;
@@ -158,16 +158,14 @@ footer p {
     color: var(--color-text-muted);
     font-size: var(--font-sm);
     margin: 0;
-}/* =========================================
-   TAMAÑO E INTEGRACIÓN DE LAS IMÁGENES
-   ========================================= */
+}
 .logo-chef {
     display: block;
-    width: 320px !important; /* !important fuerza el cambio */
+    width: 320px !important;
     height: auto;
     margin: 0 auto 15px;
     object-fit: contain;
-    filter: drop-shadow(0px 15px 30px rgba(255, 87, 34, 0.5)) !important; 
+    filter: drop-shadow(0px 15px 30px rgba(255, 87, 34, 0.5)) !important;
 }
 
 .decoracion-remy {
@@ -189,7 +187,7 @@ footer p {
     object-fit: contain;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.35 !important; 
+    opacity: 0.35 !important;
     filter: blur(3px) drop-shadow(0px 0px 40px rgba(255, 152, 0, 0.3)) !important;
     transition: all 0.5s ease;
 }
@@ -206,7 +204,7 @@ footer p {
     transform: rotate(15deg);
 }
 
-/* Mejoramos la barra de navegación con efecto de cristal */
+
 nav {
     background: rgba(8, 8, 8, 0.6) !important;
     backdrop-filter: blur(20px) !important;
@@ -216,7 +214,7 @@ nav {
     z-index: 100;
 }
 
-/* Hacemos que las imágenes de decoración floten */
+
 .flotar {
     animation: flotarAnimacion 4s ease-in-out infinite;
 }
@@ -227,28 +225,26 @@ nav {
     100% { transform: translateY(0px); }
 }
 
-/* =========================================
-   CUBIERTOS EN LAS ESQUINAS DEL HEADER
-   ========================================= */
+
 
 .cubierto-decorativo {
     position: absolute;
-    top: 50%; 
-    transform: translateY(-50%); 
-    width: 420px; 
+    top: 50%;
+    transform: translateY(-50%);
+    width: 420px;
     height: auto;
     object-fit: contain;
-    
-   
-    mix-blend-mode: screen; 
-    
-    /* Brillo naranja */
+
+
+    mix-blend-mode: screen;
+
+
     filter: drop-shadow(0px 0px 25px rgba(255, 152, 0, 0.6));
     transition: all 0.5s ease;
     z-index: 1;
 }
 
-/* Efecto al pasar el mouse */
+
 .cubierto-decorativo:hover {
     transform: translateY(-50%) scale(1.1);
     filter: drop-shadow(0px 0px 40px rgba(255, 152, 0, 0.9));
@@ -256,25 +252,25 @@ nav {
 
 
 .cubierto-izq {
-    left: 3%; /* Antes 5% */
+    left: 3%;
 }
 
 .cubierto-der {
-    right: 3%; /* Antes 5% */
+    right: 3%;
 }
 
-/* Ajuste para Tablets */
+
 @media (max-width: 1024px) {
     .cubierto-decorativo {
         width: 150px;
     }
 }
 
-/* Ajuste para celulares  */
+
 @media (max-width: 900px) {
     .cubierto-decorativo {
-        width: 90px; 
-        opacity: 0.5; 
+        width: 90px;
+        opacity: 0.5;
     }
     .cubierto-izq { left: 1%; }
     .cubierto-der { right: 1%; }

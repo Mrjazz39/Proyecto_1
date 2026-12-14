@@ -14,19 +14,13 @@ def ver_dashboard():
         Receta.usuario_id == usuario_id
     ).scalar()
     tiempo_promedio = round(float(tiempo_promedio_sql), 1) if tiempo_promedio_sql is not None else 0
-
-    # Estadisticas por categoria
     stats_categorias = db.session.query(
         Categoria.nombre, db.func.count(Receta.id)
     ).join(Receta, Categoria.id == Receta.categoria_id).filter(
         Receta.usuario_id == usuario_id
     ).group_by(Categoria.nombre).all()
-    
-    # Convertimos a listas asegurando que los numeros sean enteros
     categorias_labels = [str(cat[0]) for cat in stats_categorias]
     categorias_data = [int(cat[1]) for cat in stats_categorias]
-
-    # Total de recetas favoritas
     total_favoritos = Receta.query.filter(
         Receta.usuario_id == usuario_id,
         Receta.usuarios_favoritos.any(Usuario.id == usuario_id)

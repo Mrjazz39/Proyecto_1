@@ -1,4 +1,4 @@
-/* BOTONES */
+
 
 .boton,
 button {
@@ -49,7 +49,7 @@ button:hover {
 }
 
 
-/* TARJETAS GENERALES */
+
 
 .tarjeta,
 .card {
@@ -77,7 +77,7 @@ button:hover {
 }
 
 
-/* FORMULARIOS */
+
 
 form {
     width: 100%;
@@ -130,7 +130,7 @@ textarea::placeholder {
 }
 
 
-/* SELECTORES */
+
 
 select {
     appearance: none;
@@ -152,7 +152,7 @@ select option {
 }
 
 
-/* ELEMENTOS GENERALES */
+
 
 hr {
     height: 1px;
@@ -172,7 +172,7 @@ hr {
 }
 
 
-/* MENSAJES FLASH */
+
 
 .alert {
     margin-bottom: 20px;
@@ -195,7 +195,7 @@ hr {
 }
 
 
-/* LISTADO DE RECETAS */
+
 
 .header-listar {
     display: flex;
@@ -270,7 +270,7 @@ hr {
 }
 
 
-/* TARJETAS DE RECETAS */
+
 
 .tarjeta-receta {
     display: flex;
@@ -353,7 +353,7 @@ hr {
 }
 
 
-/* INFORMACIÓN DE LA RECETA */
+
 
 .info-receta {
     display: flex;
@@ -386,7 +386,7 @@ hr {
 }
 
 
-/* ACCIONES DE LAS TARJETAS */
+
 
 .acciones-tarjeta {
     display: grid;
@@ -429,7 +429,7 @@ form.form-favorito-inline {
 }
 
 
-/* FILTROS DEL LISTADO */
+
 
 .barra-filtros {
     display: flex;
@@ -464,7 +464,7 @@ form.form-favorito-inline {
 }
 
 
-/* PAGINACIÓN */
+
 
 .paginacion {
     display: flex;
@@ -476,7 +476,7 @@ form.form-favorito-inline {
 }
 
 
-/* ESTADO VACÍO */
+
 
 .mensaje-vacio {
     padding: 50px;
@@ -488,7 +488,7 @@ form.form-favorito-inline {
 }
 
 
-/* TARJETAS DE PRECIOS */
+
 
 .pricing-grid {
     display: grid;
@@ -517,7 +517,7 @@ form.form-favorito-inline {
 }
 
 
-/* INICIO */
+
 
 .inicio-hero {
     display: flex;
@@ -557,7 +557,7 @@ form.form-favorito-inline {
 }
 
 
-/* BANNER PRINCIPAL */
+
 
 .hero-visual {
     flex: 1;
@@ -598,7 +598,7 @@ form.form-favorito-inline {
 }
 
 
-/* RESPONSIVE */
+
 
 @media (max-width: 900px) {
 
@@ -683,7 +683,7 @@ form.form-favorito-inline {
 }
 
 
-/* BUSCADOR Y RECETAS DE LA API */
+
 
 .barra-filtros {
     flex-wrap: wrap;
@@ -742,7 +742,7 @@ form.form-inline {
     width: auto;
 }
 
-/* Favoritos: lista compacta con acciones alineadas */
+
 .favoritos-pagina {
     max-width: 1040px;
     margin: 0 auto;
@@ -1071,7 +1071,7 @@ form.form-favorito {
     color: var(--color-text-muted);
 }
 
-/* Textura de queso para registro y formularios de recetas */
+
 .auth-form-panel,
 .formulario-receta-panel {
     width: min(100%, 800px);
@@ -1110,7 +1110,7 @@ form.formulario-control {
     box-shadow: none;
 }
 
-/* Portada: inspiración de la API y acceso rápido a la colección */
+
 .sr-only {
     position: absolute;
     width: 1px;
@@ -1572,7 +1572,7 @@ form.form-eliminar.inicio-form-guardar,
     }
 }
 
-/* Guardado asíncrono de recetas del catálogo */
+
 .acciones-api form.form-guardar-api {
     display: flex;
     width: 100%;
@@ -1594,7 +1594,7 @@ form.form-eliminar.inicio-form-guardar,
 .inicio-guardar.guardando, .form-guardar-api button.guardando { opacity: .62; cursor: wait; }
 .inicio-guardar.inicio-guardado svg { display: block; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Intro de bienvenida: aparece una sola vez por navegador */
+
 .intro-chefsito { position: fixed; inset: 0; z-index: 10000; display: none; align-items: center; justify-content: center; overflow: hidden; background: radial-gradient(ellipse at 50% 42%, #24170f 0%, #100d0b 45%, #080808 100%); color: #fff; opacity: 1; transition: opacity .45s ease, transform .45s ease; }
 html.intro-chefsito-pendiente .intro-chefsito { display: flex; animation: intro-aparece .55s ease both; }
 .intro-chefsito-salida { opacity: 0; transform: scale(1.025); pointer-events: none; }

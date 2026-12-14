@@ -109,7 +109,7 @@
     .dashboard-kpi { transition: none; }
 }
 
-/* Gráfico circular y SVG del panel */
+
 .dashboard-sello { width: 190px; height: 190px; right: 10%; top: 4px; }
 .kpi-icono svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .dashboard-grafico-categorias { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); align-items: center; gap: clamp(28px, 7vw, 80px); max-width: 780px; margin: 0 auto; }

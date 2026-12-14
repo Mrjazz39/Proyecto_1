@@ -35,7 +35,6 @@ class Categoria(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     nombre = db.Column(db.String(50), nullable=False, unique=True)
 
-    # Relación con las recetas
     recetas = db.relationship('Receta', back_populates='categoria')
 
 
@@ -52,18 +51,15 @@ class Receta(db.Model):
     dificultad = db.Column(db.String(30), nullable=False)
     imagen = db.Column(db.String(500), nullable=True)
 
-    # Nullable para conservar las filas antiguas de la base local; las recetas
-    # creadas desde ahora siempre pertenecen al usuario autenticado.
+    # Se permite NULL para conservar recetas preexistentes sin propietario.
     usuario_id = db.Column(db.Integer, db.ForeignKey('Usuarios.id'), nullable=True, index=True)
 
-    # Clave foránea
     categoria_id = db.Column(
         db.Integer,
         db.ForeignKey('Categorias.id'),
         nullable=False
     )
 
-    # Relación con la categoría
     categoria = db.relationship('Categoria', back_populates='recetas')
     usuario = db.relationship('Usuario', back_populates='recetas')
     usuarios_favoritos = db.relationship('Usuario', secondary=favoritos, back_populates='favoritos')

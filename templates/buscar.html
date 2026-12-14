@@ -2,7 +2,7 @@
 
 {% block titulo %}Recetas y bebidas{% endblock %}
 
-{# ---------- Tarjeta de una receta que viene de la API ---------- #}
+
 {% macro tarjeta_api(r) %}
 <div class="tarjeta-receta">
     <div class="card-imagen">
@@ -104,7 +104,7 @@
     </div>
 {% endif %}
 
-{# ---------------- RESULTADOS DE LA BÚSQUEDA ---------------- #}
+
 {% if q %}
 
     {% if comidas or bebidas %}
@@ -146,7 +146,7 @@
 
 {% endif %}
 
-{# ---------------- RECOMENDACIONES ---------------- #}
+
 {% if rec_comidas or rec_bebidas %}
 
     <h3 class="seccion-titulo">

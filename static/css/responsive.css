@@ -1,4 +1,4 @@
-/* Tablets */
+
 @media (max-width: 1024px) {
     :root {
         --font-3xl: 2.5rem;
@@ -17,7 +17,7 @@
         width: min(100% - 32px, var(--container-width));
     }
 
-    /* Ajuste proporcional de imágenes para Tablets */
+
     .logo-chef {
         width: 240px;
     }
@@ -28,11 +28,11 @@
     .decoracion-pan,
     .decoracion-tacos {
         width: 260px;
-        opacity: 0.25; /* Un poco más sutiles */
+        opacity: 0.25;
     }
 }
 
-/* Dispositivos móviles (Celulares) */
+
 @media (max-width: 768px) {
 
     .hero-imagen-contenedor {
@@ -86,7 +86,7 @@
         padding: var(--spacing-lg);
     }
 
-    /* Grillas a 1 columna */
+
     .grid,
     .features,
     .testimonials,
@@ -113,14 +113,14 @@
         padding: var(--spacing-lg) 15px;
     }
 
-    /* El header de la lista (Título y botón de agregar) se apila */
+
     .header-listar {
         flex-direction: column;
         align-items: flex-start;
         gap: 15px;
     }
 
-    /* Ajuste proporcional de imágenes para Celulares */
+
     .logo-chef {
         width: 200px;
     }
@@ -133,10 +133,10 @@
     .decoracion-tacos {
         width: 180px;
         bottom: -20px;
-        opacity: 0.15; /* Muy sutiles para no molestar al leer */
+        opacity: 0.15;
     }
-    
-    /* Ajustamos el fondo de la bienvenida en el index */
+
+
     section[style*="display: flex"] {
         flex-direction: column !important;
         text-align: center;
@@ -159,7 +159,7 @@
     }
 }
 
-/* Móviles pequeños */
+
 @media (max-width: 480px) {
     :root {
         --font-3xl: 1.75rem;
@@ -214,7 +214,7 @@
         font-size: var(--font-xs);
     }
 
-    /* Imágenes aún más pequeñas */
+
     .logo-chef {
         width: 170px;
     }

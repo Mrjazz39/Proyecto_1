@@ -38,7 +38,6 @@ def redirigir_con_errores(form, endpoint, **valores):
 
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'chefsito-local-dev-key-change-before-deploy')
 
-# Configuración de la base de datos
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///recetas.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
@@ -46,10 +45,8 @@ db.init_app(app)
 app.register_blueprint(auth)
 app.jinja_env.globals['usuario_actual'] = usuario_actual
 
-# Registrar el modulo del dashboard
 app.register_blueprint(dashboard_bp)
 
-# Formulario de recetas
 class RecetaForm(FlaskForm):
 
     nombre = StringField(
@@ -122,8 +119,7 @@ class RecetaForm(FlaskForm):
 with app.app_context():
     db.create_all()
 
-    # db.create_all() no añade columnas a tablas existentes. Esta migración
-    # conserva el catálogo local anterior y añade la nueva relación nullable.
+    # Añade usuario_id a bases existentes, ya que db.create_all() no modifica tablas.
     columnas_receta = {columna['name'] for columna in inspect(db.engine).get_columns('Recetas')}
     if 'usuario_id' not in columnas_receta:
         db.session.execute(text(
@@ -131,7 +127,7 @@ with app.app_context():
         ))
         db.session.commit()
 
-    # Guarda el tiempo en minutos para filtrar y calcular promedios directamente en SQL.
+    # Guarda minutos para filtrar y calcular promedios directamente en SQL.
     if 'tiempo_minutos' not in columnas_receta:
         db.session.execute(text('ALTER TABLE "Recetas" ADD COLUMN tiempo_minutos INTEGER'))
         db.session.commit()
@@ -163,7 +159,6 @@ with app.app_context():
     db.session.commit()
 
 
-# INICIO
 @app.route('/')
 def index():
     usuario = usuario_actual()
@@ -197,7 +192,6 @@ def index():
     )
 
 
-# LISTAR RECETAS
 @app.route('/listar')
 @login_required
 def listar():
@@ -240,11 +234,10 @@ def listar():
         paginacion=paginacion,
         categoria_seleccionada=categoria_id,
         solo_favoritas=solo_favoritas,
-        filtro_tiempo=filtro_tiempo # Pasamos la variable al template
+        filtro_tiempo=filtro_tiempo
     )
 
 
-# CREAR RECETA
 @app.route('/crear', methods=['GET', 'POST'])
 @app.route('/agregar', methods=['GET', 'POST'])
 @login_required
@@ -290,7 +283,6 @@ def agregar():
 
     return render_template('formulario.html', form=form, categorias=categorias)
 
-# DETALLE DE UNA RECETA
 @app.route('/detalle/<int:id>')
 @login_required
 def detalle(id):
@@ -303,7 +295,6 @@ def detalle(id):
     return render_template('detalle.html', receta=receta)
 
 
-# ACTUALIZAR RECETA
 @app.route('/actualizar/<int:id>', methods=['GET', 'POST'])
 @app.route('/editar/<int:id>', methods=['GET', 'POST'])
 @login_required
@@ -354,7 +345,6 @@ def editar(id):
     flash('Receta actualizada correctamente.', 'exito')
     return redirect(url_for('listar'), code=303)
 
-# ELIMINAR RECETA
 @app.route('/eliminar/<int:id>', methods=['POST'])
 @login_required
 def eliminar(id):
@@ -368,7 +358,6 @@ def eliminar(id):
     return redirect(url_for('listar'))
 
 
-# BUSCADOR (recomendaciones + búsqueda en mis recetas y en la API)
 def consultar_api(funcion, *args):
     """Ejecuta una consulta a la API; si falla devuelve ([], True)."""
     try:
@@ -424,7 +413,6 @@ def buscar():
     hay_coincidencia_frase = False
 
     if q:
-        # Las recetas de la colección se administran desde /listar.
         with ThreadPoolExecutor(max_workers=2) as pool:
             futuro_comidas = pool.submit(consultar_busqueda_sugerida, 'comida', q, modo_busqueda) if quiere_comidas else None
             futuro_bebidas = pool.submit(consultar_busqueda_sugerida, 'bebida', q, modo_busqueda) if quiere_bebidas else None
@@ -449,7 +437,7 @@ def buscar():
         marcar_guardadas(comidas)
         marcar_guardadas(bebidas)
 
-    # 3) Recomendaciones: al entrar sin buscar, o si no se encontró nada
+    # Carga recomendaciones al abrir el catálogo o cuando no hay coincidencias.
     if not (comidas or bebidas):
         datos, fallo = consultar_api(recomendaciones)
         error_api = error_api or fallo
@@ -497,7 +485,6 @@ def recetas_catalogo():
     )
 
 
-# VER UNA RECETA DE LA API (antes de guardarla)
 @app.route('/receta-api/<tipo>/<int:id_api>')
 def detalle_api(tipo, id_api):
 
@@ -518,7 +505,6 @@ def detalle_api(tipo, id_api):
     return render_template('detalle_api.html', receta=receta)
 
 
-# GUARDAR UNA RECETA DE LA API EN MI BASE DE DATOS
 @app.route('/guardar-api/<tipo>/<int:id_api>', methods=['POST'])
 @login_required
 def guardar_api(tipo, id_api):
