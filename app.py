@@ -1,18 +1,20 @@
 import os
+from types import SimpleNamespace
 
 from flask import Flask, render_template, request, redirect, url_for, flash, abort
 from flask_wtf import FlaskForm
 from wtforms import StringField, TextAreaField, SelectField
-from wtforms.validators import DataRequired, Length, InputRequired, NumberRange
+from wtforms.validators import DataRequired, Length, InputRequired, NumberRange, ValidationError
 from models import db, Receta, Categoria, Usuario
 from auth import auth, login_required, usuario_actual
 from sqlalchemy import func, inspect, text
 from concurrent.futures import ThreadPoolExecutor
 from dashboard import dashboard_bp
 from api_recetas import (
-    ErrorAPI, buscar_con_sugerencia, recomendaciones,
+    ErrorAPI, buscar_con_sugerencia, buscar_por_ingrediente, recomendaciones,
     buscar_por_letra, obtener_por_id, normalizar
 )
+from tiempos import a_minutos, mostrar_tiempo
 
 app = Flask(__name__)
 
@@ -43,21 +45,24 @@ class RecetaForm(FlaskForm):
     descripcion = TextAreaField(
         'Descripción',
         validators=[
-            DataRequired(message='La descripción es obligatoria.')
+            DataRequired(message='La descripción es obligatoria.'),
+            Length(max=2000, message='La descripción no puede superar 2000 caracteres.')
         ]
     )
 
     ingredientes = TextAreaField(
         'Ingredientes',
         validators=[
-            DataRequired(message='Los ingredientes son obligatorios.')
+            DataRequired(message='Los ingredientes son obligatorios.'),
+            Length(max=10000, message='Los ingredientes no pueden superar 10000 caracteres.')
         ]
     )
 
     preparacion = TextAreaField(
         'Preparación',
         validators=[
-            DataRequired(message='La preparación es obligatoria.')
+            DataRequired(message='La preparación es obligatoria.'),
+            Length(max=20000, message='La preparación no puede superar 20000 caracteres.')
         ]
     )
 
@@ -90,6 +95,10 @@ class RecetaForm(FlaskForm):
             DataRequired(message='Selecciona una dificultad.')
         ]
     )
+
+    def validate_tiempo(self, field):
+        if field.data and a_minutos(field.data) is None:
+            raise ValidationError('Escribe minutos o horas, por ejemplo: 30 minutos o 1 hora (máximo 24 horas).')
 
 
 with app.app_context():
@@ -161,7 +170,7 @@ def index():
 def listar():
     categoria_id = request.args.get('categoria_id', '').strip()
     solo_favoritas = request.args.get('favoritas', '') == '1'
-    filtro_tiempo = request.args.get('tiempo', '').strip() # NUEVO FILTRO
+    filtro_tiempo = request.args.get('tiempo', '').strip()
     pagina = request.args.get('pagina', 1, type=int)
 
     categorias = Categoria.query.order_by(Categoria.nombre.asc()).all()
@@ -179,20 +188,34 @@ def listar():
         else:
             categoria_id = ''
 
-    # Logica del filtro por tiempo
-    if filtro_tiempo == 'rapido':
-        consulta = consulta.filter(Receta.tiempo.like('%15%') | Receta.tiempo.like('%20%') | Receta.tiempo.like('%25%') | Receta.tiempo.like('%30%'))
-    elif filtro_tiempo == 'medio':
-        consulta = consulta.filter(Receta.tiempo.like('%40%') | Receta.tiempo.like('%45%') | Receta.tiempo.like('%50%') | Receta.tiempo.like('%60%'))
-    elif filtro_tiempo == 'largo':
-        consulta = consulta.filter(Receta.tiempo.like('%hora%') | Receta.tiempo.like('%90%') | Receta.tiempo.like('%120%'))
-
     consulta = consulta.order_by(Receta.nombre.asc())
 
-    paginacion = consulta.paginate(
-        page=max(1, pagina),
-        per_page=12,
-        error_out=False
+    recetas_filtradas = consulta.all()
+    if filtro_tiempo in ('rapido', 'medio', 'largo'):
+        def coincide_por_tiempo(receta):
+            minutos = a_minutos(receta.tiempo)
+            if minutos is None:
+                return False
+            return (
+                filtro_tiempo == 'rapido' and minutos <= 30 or
+                filtro_tiempo == 'medio' and 30 < minutos <= 60 or
+                filtro_tiempo == 'largo' and minutos > 60
+            )
+        recetas_filtradas = [r for r in recetas_filtradas if coincide_por_tiempo(r)]
+
+    por_pagina = 12
+    total = len(recetas_filtradas)
+    paginas = max(1, (total + por_pagina - 1) // por_pagina)
+    pagina = min(max(1, pagina), paginas)
+    inicio = (pagina - 1) * por_pagina
+    paginacion = SimpleNamespace(
+        items=recetas_filtradas[inicio:inicio + por_pagina],
+        pages=paginas,
+        page=pagina,
+        has_prev=pagina > 1,
+        has_next=pagina < paginas,
+        prev_num=pagina - 1,
+        next_num=pagina + 1,
     )
 
     return render_template(
@@ -240,7 +263,7 @@ def agregar():
             ingredientes=form.ingredientes.data.strip(),
             preparacion=form.preparacion.data.strip(),
             categoria_id=categoria.id,
-            tiempo=form.tiempo.data.strip(),
+            tiempo=mostrar_tiempo(a_minutos(form.tiempo.data)),
             dificultad=form.dificultad.data,
             usuario_id=usuario_actual().id
         )
@@ -316,7 +339,7 @@ def editar(id):
         receta.ingredientes = form.ingredientes.data.strip()
         receta.preparacion = form.preparacion.data.strip()
         receta.categoria_id = categoria.id
-        receta.tiempo = form.tiempo.data.strip()
+        receta.tiempo = mostrar_tiempo(a_minutos(form.tiempo.data))
         receta.dificultad = form.dificultad.data
 
         db.session.commit()
@@ -355,9 +378,11 @@ def consultar_api(funcion, *args):
         return [], True
 
 
-def consultar_busqueda_sugerida(tipo, texto):
+def consultar_busqueda_sugerida(tipo, texto, modo='nombre'):
     """Preserva la forma (resultados, sugerencia) incluso ante un error API."""
     try:
+        if modo == 'ingrediente':
+            return buscar_por_ingrediente(tipo, texto), False
         return buscar_con_sugerencia(tipo, texto), False
     except ErrorAPI:
         return ([], None), True
@@ -381,6 +406,9 @@ def buscar():
 
     q = request.args.get('q', '').strip()[:60]
     tipo = request.args.get('tipo', 'todo')
+    modo_busqueda = request.args.get('modo', 'nombre')
+    if modo_busqueda not in ('nombre', 'ingrediente'):
+        modo_busqueda = 'nombre'
 
     if tipo not in ('todo', 'comida', 'bebida'):
         tipo = 'todo'
@@ -401,22 +429,22 @@ def buscar():
         # Los resultados de búsqueda vienen de las APIs; las recetas guardadas
         # por el usuario se administran en /listar y no se mezclan aquí.
         with ThreadPoolExecutor(max_workers=2) as pool:
-            futuro_comidas = pool.submit(consultar_busqueda_sugerida, 'comida', q) if quiere_comidas else None
-            futuro_bebidas = pool.submit(consultar_busqueda_sugerida, 'bebida', q) if quiere_bebidas else None
+            futuro_comidas = pool.submit(consultar_busqueda_sugerida, 'comida', q, modo_busqueda) if quiere_comidas else None
+            futuro_bebidas = pool.submit(consultar_busqueda_sugerida, 'bebida', q, modo_busqueda) if quiere_bebidas else None
 
             if futuro_comidas:
                 (comidas, sugerencia), fallo = futuro_comidas.result()
                 error_api = error_api or fallo
                 if sugerencia:
                     sugerencias.append(sugerencia)
-                if comidas and not sugerencia:
+                if comidas and not sugerencia and modo_busqueda == 'nombre':
                     hay_coincidencia_frase = True
             if futuro_bebidas:
                 (bebidas, sugerencia), fallo = futuro_bebidas.result()
                 error_api = error_api or fallo
                 if sugerencia:
                     sugerencias.append(sugerencia)
-                if bebidas and not sugerencia:
+                if bebidas and not sugerencia and modo_busqueda == 'nombre':
                     hay_coincidencia_frase = True
 
         sugerencias = list(dict.fromkeys(sugerencias))
@@ -439,6 +467,7 @@ def buscar():
         'buscar.html',
         q=q,
         tipo=tipo,
+        modo_busqueda=modo_busqueda,
         locales=locales,
         comidas=comidas,
         bebidas=bebidas,

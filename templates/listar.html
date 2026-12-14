@@ -33,8 +33,8 @@
     <label for="tiempo">Tiempo:</label>
     <select name="tiempo" id="tiempo">
         <option value="">Cualquier tiempo</option>
-        <option value="rapido" {% if filtro_tiempo == 'rapido' %}selected{% endif %}>Rápidas (15-30 min)</option>
-        <option value="medio" {% if filtro_tiempo == 'medio' %}selected{% endif %}>Medias (40-60 min)</option>
+        <option value="rapido" {% if filtro_tiempo == 'rapido' %}selected{% endif %}>Rápidas (hasta 30 min)</option>
+        <option value="medio" {% if filtro_tiempo == 'medio' %}selected{% endif %}>Medias (31-60 min)</option>
         <option value="largo" {% if filtro_tiempo == 'largo' %}selected{% endif %}>Largas (Más de 1 hora)</option>
     </select>
     <!-- FIN NUEVO FILTRO -->

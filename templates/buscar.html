@@ -86,6 +86,11 @@
         aria-label="Buscar receta"
     >
 
+    <select name="modo" aria-label="Buscar por nombre o ingrediente">
+        <option value="nombre" {% if modo_busqueda|default('nombre') == 'nombre' %}selected{% endif %}>Por nombre</option>
+        <option value="ingrediente" {% if modo_busqueda|default('nombre') == 'ingrediente' %}selected{% endif %}>Por ingrediente</option>
+    </select>
+
     <select name="tipo" aria-label="Tipo de receta">
         <option value="todo"   {% if tipo == 'todo' %}selected{% endif %}>Todo</option>
         <option value="comida" {% if tipo == 'comida' %}selected{% endif %}>Solo recetas</option>

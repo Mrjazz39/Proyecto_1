@@ -278,6 +278,45 @@ def buscar_bebidas(texto):
     return buscar("bebida", texto)
 
 
+def buscar_por_ingrediente(tipo, texto):
+    """Busca recetas por ingrediente y carga los detalles para las primeras opciones."""
+    info = TIPOS[tipo]
+    palabras = [p for p in quitar_acentos(texto).casefold().split()
+                if p not in {"de", "del", "la", "el", "con", "y", "en"}]
+    if not palabras:
+        return [], None
+
+    # Prioriza ingredientes reconocidos para que frases como "tasajo de pollo"
+    # puedan sugerir pollo cuando el ingrediente compuesto no exista en la API.
+    palabras.sort(key=lambda p: p not in DICCIONARIO)
+    for palabra in palabras:
+        ingrediente = DICCIONARIO.get(palabra, palabra)
+        url = f"{info['url']}/filter.php?i={urllib.parse.quote(ingrediente)}"
+        datos = pedir_json(url)
+        candidatos = (datos or {}).get(info["campo"]) or []
+        if not isinstance(candidatos, list):
+            continue
+        candidatos = [item for item in candidatos if isinstance(item, dict)]
+        if not candidatos:
+            continue
+
+        ids = [item.get("idMeal" if tipo == "comida" else "idDrink") for item in candidatos]
+        ids = [identificador for identificador in ids if identificador][:12]
+
+        def cargar(identificador):
+            try:
+                return obtener_por_id(tipo, identificador)
+            except ErrorAPI:
+                return None
+
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            resultados = [r for r in pool.map(cargar, ids) if r]
+        sugerencia = None if len(palabras) == 1 and palabra == palabras[0] else palabra
+        return resultados, sugerencia
+
+    return [], None
+
+
 def buscar_por_letra(tipo, letra):
     """Devuelve todas las comidas o bebidas de la API que empiezan con letra."""
     letra = (letra or "a").strip()[:1].lower()

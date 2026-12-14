@@ -52,7 +52,7 @@
         {% endfor %}
 
         <label>Tiempo de preparación:</label>
-        {{ form.tiempo(placeholder='Ejemplo: 30 minutos') }}
+        {{ form.tiempo(placeholder='Ejemplo: 30 minutos o 1 hora 30 min') }}
 
         {% for error in form.tiempo.errors %}
             <div class="alert alert-error">{{ error }}</div>

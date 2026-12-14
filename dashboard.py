@@ -1,20 +1,9 @@
 from flask import Blueprint, render_template
 from models import db, Receta, Categoria, Usuario
 from auth import login_required, usuario_actual
-import re
+from tiempos import a_minutos
 
 dashboard_bp = Blueprint('dashboard', __name__)
-
-def extraer_minutos(texto_tiempo):
-    if not texto_tiempo: 
-        return 0
-    numeros = re.findall(r'\d+', str(texto_tiempo))
-    if not numeros: 
-        return 0
-    minutos = int(numeros[0])
-    if 'hora' in texto_tiempo.lower():
-        minutos *= 60
-    return minutos
 
 @dashboard_bp.route('/dashboard')
 @login_required
@@ -37,7 +26,11 @@ def ver_dashboard():
     categorias_data = [int(cat[1]) for cat in stats_categorias]
 
     # Tiempo promedio
-    tiempos = [extraer_minutos(r.tiempo) for r in recetas if extraer_minutos(r.tiempo) > 0]
+    tiempos = []
+    for receta in recetas:
+        minutos = a_minutos(receta.tiempo)
+        if minutos is not None:
+            tiempos.append(minutos)
     tiempo_promedio = round(sum(tiempos) / len(tiempos), 1) if tiempos else 0
 
     # Total de recetas favoritas
@@ -46,9 +39,25 @@ def ver_dashboard():
         Receta.usuarios_favoritos.any(Usuario.id == usuario_id)
     ).count()
 
-    return render_template('dashboard.html', 
-                           total_recetas=total_recetas, 
+    total_categorias = sum(categorias_data)
+    colores = ['#ff6b35', '#ffad42', '#ffd166', '#f27d42', '#d95d39', '#a94b35']
+    categorias = [
+        {'nombre': nombre, 'cantidad': cantidad, 'color': colores[indice % len(colores)],
+         'porcentaje': round(cantidad * 100 / total_categorias) if total_categorias else 0}
+        for indice, (nombre, cantidad) in enumerate(zip(categorias_labels, categorias_data))
+    ]
+    segmentos = []
+    inicio = 0.0
+    for categoria in categorias:
+        fin = inicio + categoria['cantidad'] * 100 / total_categorias
+        segmentos.append(f"{categoria['color']} {inicio:.2f}% {fin:.2f}%")
+        inicio = fin
+    grafico_gradiente = ', '.join(segmentos) or '#292929 0% 100%'
+
+    return render_template('dashboard.html',
+                           total_recetas=total_recetas,
                            tiempo_promedio=tiempo_promedio,
                            total_favoritos=total_favoritos,
-                           categorias_labels=categorias_labels,
-                           categorias_data=categorias_data)
+                           categorias=categorias,
+                           total_categorias=total_categorias,
+                           grafico_gradiente=grafico_gradiente)

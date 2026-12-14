@@ -3,88 +3,58 @@
 {% block titulo %}Dashboard - Chefsito{% endblock %}
 
 {% block contenido %}
-
-<div class="banner-seccion" style="margin-bottom: 30px;">
-    <div class="banner-contenido">
-        <div class="banner-texto">
-            <h1 class="banner-titulo">Panel de Control</h1>
-            <p class="banner-subtitulo">Estadisticas de tu recetario personal.</p>
+<section class="panel-dashboard">
+    <div class="dashboard-portada">
+        <div>
+            <span class="dashboard-eyebrow">TU ESPACIO DE COCINA</span>
+            <h1>Tu recetario, en un vistazo</h1>
+            <p>Revisa tus recetas, favoritas y tiempos de preparación.</p>
         </div>
+        <a href="{{ url_for('listar') }}" class="boton dashboard-cta">Ver mi colección <span aria-hidden="true">→</span></a>
+        <svg class="dashboard-sello" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 5 70 43 104 20 82 54 118 65 79 73 99 108 66 86 53 119 48 80 10 98 34 66 2 48 41 46Z" fill="currentColor"/></svg>
     </div>
-</div>
-
-<div class="dashboard-grid">
-    <div class="stat-card">
-        <div class="stat-icon">Total</div>
-        <div class="stat-info">
-            <h3>{{ total_recetas }}</h3>
-            <p>Recetas Creadas</p>
+    <div class="dashboard-resumen" aria-label="Resumen del recetario">
+        <article class="dashboard-kpi kpi-recetas">
+            <div class="kpi-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v13a.5.5 0 0 1-.8.4L17 17.5l-2.7 1.9a.5.5 0 0 1-.6 0L11 17.5l-2.7 1.9a.5.5 0 0 1-.6 0L5 17.5l-2.7 1.9a.5.5 0 0 1-.8-.4V6A1.5 1.5 0 0 1 3 4.5Z"/><path d="M7 8h10M7 11.5h10M7 15h3"/></svg></div>
+            <div><p>En mi colección</p><strong>{{ total_recetas }}</strong><span>recetas guardadas</span></div>
+        </article>
+        <article class="dashboard-kpi kpi-favoritas">
+            <div class="kpi-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.4 4.4 0 0 1 12 6.5a4.4 4.4 0 0 1 8.8 2.2Z"/></svg></div>
+            <div><p>Favoritas</p><strong>{{ total_favoritos }}</strong><span>para volver a preparar</span></div>
+        </article>
+        <article class="dashboard-kpi kpi-tiempo">
+            <div class="kpi-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></div>
+            <div><p>Tiempo promedio</p><strong>{{ tiempo_promedio }} <small>min</small></strong><span>por receta con tiempo válido</span></div>
+        </article>
+    </div>
+    <section class="dashboard-categorias" aria-labelledby="categorias-titulo">
+        <div class="dashboard-seccion-cabecera">
+            <div><span class="dashboard-eyebrow">ORGANIZACIÓN</span><h2 id="categorias-titulo">Recetas por categoría</h2></div>
+            <span class="dashboard-total-categorias">{{ categorias|length }} categorías</span>
         </div>
-    </div>
-
-    <div class="stat-card">
-        <div class="stat-icon">Tiempo</div>
-        <div class="stat-info">
-            <h3>{{ tiempo_promedio }} min</h3>
-            <p>Promedio de Preparacion</p>
-        </div>
-    </div>
-
-    <div class="stat-card">
-        <div class="stat-icon">Favoritas</div>
-        <div class="stat-info">
-            <h3>{{ total_favoritos }}</h3>
-            <p>En Favoritos</p>
-        </div>
-    </div>
-</div>
-
-<div class="grafico-container">
-    <h2>Recetas por Categoria</h2>
-    <canvas id="graficoCategorias"></canvas>
-</div>
-
-<!-- Cargamos Chart.js -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<script>
-    // Esperamos a que la pagina cargue por completo
-    document.addEventListener("DOMContentLoaded", function() {
-        
-        // Convertimos los datos de Python a JSON seguro usando JSON.parse
-        const labelsRaw = JSON.parse('{{ categorias_labels | tojson | safe }}');
-        const dataRaw = JSON.parse('{{ categorias_data | tojson | safe }}');
-
-        // Verificamos que haya datos
-        if (labelsRaw.length > 0 && dataRaw.length > 0) {
-            const ctx = document.getElementById('graficoCategorias').getContext('2d');
-            
-            new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: labelsRaw,
-                    datasets: [{
-                        data: dataRaw,
-                        backgroundColor: [
-                            '#FF5722', '#FF9800', '#FFC107', '#E64A19', '#F57C00'
-                        ],
-                        borderColor: 'rgba(20, 20, 20, 0.85)',
-                        borderWidth: 2
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    plugins: {
-                        legend: {
-                            labels: { color: '#FFFFFF' }
-                        }
-                    }
-                }
-            });
-        } else {
-            // Si no hay recetas, borramos el canvas y mostramos un mensaje
-            document.getElementById('graficoCategorias').outerHTML = '<p style="text-align:center; color:gray; padding: 20px;">No hay datos suficientes para mostrar el grafico. Agrega algunas recetas primero.</p>';
-        }
-    });
-</script>
+        {% if categorias %}
+            <div class="dashboard-grafico-categorias">
+                <div class="grafico-dona" role="img" aria-label="Distribución circular de {{ total_categorias }} recetas por categoría" style="background: conic-gradient({{ grafico_gradiente }});">
+                    <div class="grafico-centro"><strong>{{ total_categorias }}</strong><span>recetas</span></div>
+                </div>
+                <div class="categorias-leyenda">
+                    {% for categoria in categorias %}
+                    <div class="leyenda-fila">
+                        <span class="leyenda-color" style="--categoria-color: {{ categoria.color }}"></span>
+                        <span class="leyenda-nombre">{{ categoria.nombre }}</span>
+                        <strong>{{ categoria.cantidad }}</strong><small>{{ categoria.porcentaje }}%</small>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% else %}
+            <div class="dashboard-vacio">
+                <svg class="vacio-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.2 7.1L21 6l-4.2 6 5.2 3.2-7.2.3L12 22l-2.1-6.5-7-.2 5.5-3.8L5 5l6.2 4.2Z"/></svg>
+                <h3>Empieza a llenar tu recetario</h3>
+                <p>Cuando agregues recetas, aquí verás cómo se distribuyen por categoría.</p>
+                <a href="{{ url_for('agregar') }}" class="boton">Agregar primera receta</a>
+            </div>
+        {% endif %}
+    </section>
+</section>
 {% endblock %}

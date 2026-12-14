@@ -1,9 +1,10 @@
 from functools import wraps
+import re
 
 from flask import Blueprint, flash, redirect, render_template, request, session, url_for
 from flask_wtf import FlaskForm
 from wtforms import PasswordField, StringField, SubmitField
-from wtforms.validators import DataRequired, EqualTo, Length
+from wtforms.validators import DataRequired, EqualTo, Length, ValidationError
 
 from models import Usuario, db
 
@@ -16,6 +17,11 @@ class RegistroForm(FlaskForm):
     password = PasswordField('Contraseña', validators=[DataRequired(), Length(min=8, max=128)])
     confirmar = PasswordField('Confirmar contraseña', validators=[DataRequired(), EqualTo('password', message='Las contraseñas no coinciden.')])
     submit = SubmitField('Crear cuenta')
+
+    def validate_correo(self, field):
+        correo = (field.data or '').strip()
+        if not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', correo):
+            raise ValidationError('Escribe un correo electrónico válido.')
 
 
 class LoginForm(FlaskForm):
