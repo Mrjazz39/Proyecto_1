@@ -1,7 +1,6 @@
 from flask import Blueprint, render_template
 from models import db, Receta, Categoria, Usuario
 from auth import login_required, usuario_actual
-from tiempos import a_minutos
 
 dashboard_bp = Blueprint('dashboard', __name__)
 
@@ -10,10 +9,12 @@ dashboard_bp = Blueprint('dashboard', __name__)
 def ver_dashboard():
     usuario_id = usuario_actual().id
     
-    # Obtenemos solo las recetas del usuario actual
-    recetas = Receta.query.filter_by(usuario_id=usuario_id).all()
-    total_recetas = len(recetas)
-    
+    total_recetas = Receta.query.filter_by(usuario_id=usuario_id).count()
+    tiempo_promedio_sql = db.session.query(db.func.avg(Receta.tiempo_minutos)).filter(
+        Receta.usuario_id == usuario_id
+    ).scalar()
+    tiempo_promedio = round(float(tiempo_promedio_sql), 1) if tiempo_promedio_sql is not None else 0
+
     # Estadisticas por categoria
     stats_categorias = db.session.query(
         Categoria.nombre, db.func.count(Receta.id)
@@ -24,14 +25,6 @@ def ver_dashboard():
     # Convertimos a listas asegurando que los numeros sean enteros
     categorias_labels = [str(cat[0]) for cat in stats_categorias]
     categorias_data = [int(cat[1]) for cat in stats_categorias]
-
-    # Tiempo promedio
-    tiempos = []
-    for receta in recetas:
-        minutos = a_minutos(receta.tiempo)
-        if minutos is not None:
-            tiempos.append(minutos)
-    tiempo_promedio = round(sum(tiempos) / len(tiempos), 1) if tiempos else 0
 
     # Total de recetas favoritas
     total_favoritos = Receta.query.filter(

@@ -1,6 +1,5 @@
 import os
 import uuid
-from types import SimpleNamespace
 
 from flask import Flask, render_template, request, redirect, url_for, flash, abort, jsonify
 from flask_wtf import FlaskForm
@@ -132,6 +131,21 @@ with app.app_context():
         ))
         db.session.commit()
 
+    # Guarda el tiempo en minutos para filtrar y calcular promedios directamente en SQL.
+    if 'tiempo_minutos' not in columnas_receta:
+        db.session.execute(text('ALTER TABLE "Recetas" ADD COLUMN tiempo_minutos INTEGER'))
+        db.session.commit()
+
+        filas_tiempo = db.session.execute(text(
+            'SELECT id, tiempo FROM "Recetas" WHERE tiempo_minutos IS NULL'
+        )).all()
+        for fila in filas_tiempo:
+            minutos = a_minutos(fila.tiempo)
+            if minutos is not None:
+                db.session.execute(text(
+                    'UPDATE "Recetas" SET tiempo_minutos = :minutos WHERE id = :id'
+                ), {'minutos': minutos, 'id': fila.id})
+        db.session.commit()
     categorias_iniciales = [
         'Desayuno',
         'Almuerzo',
@@ -207,36 +221,18 @@ def listar():
         else:
             categoria_id = ''
 
-    consulta = consulta.order_by(Receta.nombre.asc())
+    if filtro_tiempo == 'rapido':
+        consulta = consulta.filter(Receta.tiempo_minutos <= 30)
+    elif filtro_tiempo == 'medio':
+        consulta = consulta.filter(Receta.tiempo_minutos.between(31, 60))
+    elif filtro_tiempo == 'largo':
+        consulta = consulta.filter(Receta.tiempo_minutos > 60)
 
-    recetas_filtradas = consulta.all()
-    if filtro_tiempo in ('rapido', 'medio', 'largo'):
-        def coincide_por_tiempo(receta):
-            minutos = a_minutos(receta.tiempo)
-            if minutos is None:
-                return False
-            return (
-                filtro_tiempo == 'rapido' and minutos <= 30 or
-                filtro_tiempo == 'medio' and 30 < minutos <= 60 or
-                filtro_tiempo == 'largo' and minutos > 60
-            )
-        recetas_filtradas = [r for r in recetas_filtradas if coincide_por_tiempo(r)]
-
-    por_pagina = 12
-    total = len(recetas_filtradas)
-    paginas = max(1, (total + por_pagina - 1) // por_pagina)
-    pagina = min(max(1, pagina), paginas)
-    inicio = (pagina - 1) * por_pagina
-    paginacion = SimpleNamespace(
-        items=recetas_filtradas[inicio:inicio + por_pagina],
-        pages=paginas,
-        page=pagina,
-        has_prev=pagina > 1,
-        has_next=pagina < paginas,
-        prev_num=pagina - 1,
-        next_num=pagina + 1,
+    paginacion = consulta.order_by(Receta.nombre.asc()).paginate(
+        page=max(1, pagina),
+        per_page=12,
+        error_out=False
     )
-
     return render_template(
         'listar.html',
         recetas=paginacion.items,
@@ -275,13 +271,15 @@ def agregar():
             flash('La categoría seleccionada no es válida.', 'error')
             return redirect(url_for('agregar'), code=303)
 
+        minutos = a_minutos(form.tiempo.data)
         nueva_receta = Receta(
             nombre=nombre,
             descripcion=form.descripcion.data.strip(),
             ingredientes=form.ingredientes.data.strip(),
             preparacion=form.preparacion.data.strip(),
             categoria_id=categoria.id,
-            tiempo=mostrar_tiempo(a_minutos(form.tiempo.data)),
+            tiempo=mostrar_tiempo(minutos),
+            tiempo_minutos=minutos,
             dificultad=form.dificultad.data,
             usuario_id=usuario_actual().id
         )
@@ -343,12 +341,14 @@ def editar(id):
         flash('La categoría seleccionada no es válida.', 'error')
         return redirect(url_for('editar', id=receta.id), code=303)
 
+    minutos = a_minutos(form.tiempo.data)
     receta.nombre = nombre
     receta.descripcion = form.descripcion.data.strip()
     receta.ingredientes = form.ingredientes.data.strip()
     receta.preparacion = form.preparacion.data.strip()
     receta.categoria_id = categoria.id
-    receta.tiempo = mostrar_tiempo(a_minutos(form.tiempo.data))
+    receta.tiempo = mostrar_tiempo(minutos)
+    receta.tiempo_minutos = minutos
     receta.dificultad = form.dificultad.data
     db.session.commit()
     flash('Receta actualizada correctamente.', 'exito')
@@ -415,7 +415,6 @@ def buscar():
     quiere_comidas = tipo in ('todo', 'comida')
     quiere_bebidas = tipo in ('todo', 'bebida')
 
-    locales = []
     comidas = []
     bebidas = []
     rec_comidas = []
@@ -425,8 +424,7 @@ def buscar():
     hay_coincidencia_frase = False
 
     if q:
-        # Los resultados de búsqueda vienen de las APIs; las recetas guardadas
-        # por el usuario se administran en /listar y no se mezclan aquí.
+        # Las recetas de la colección se administran desde /listar.
         with ThreadPoolExecutor(max_workers=2) as pool:
             futuro_comidas = pool.submit(consultar_busqueda_sugerida, 'comida', q, modo_busqueda) if quiere_comidas else None
             futuro_bebidas = pool.submit(consultar_busqueda_sugerida, 'bebida', q, modo_busqueda) if quiere_bebidas else None
@@ -467,7 +465,6 @@ def buscar():
         q=q,
         tipo=tipo,
         modo_busqueda=modo_busqueda,
-        locales=locales,
         comidas=comidas,
         bebidas=bebidas,
         rec_comidas=rec_comidas,
@@ -493,7 +490,7 @@ def recetas_catalogo():
     marcar_guardadas(comidas)
     marcar_guardadas(bebidas)
     return render_template(
-        'buscar.html', q='', tipo='todo', locales=[], comidas=[], bebidas=[],
+        'buscar.html', q='', tipo='todo', comidas=[], bebidas=[],
         rec_comidas=[], rec_bebidas=[], error_api=error_comidas or error_bebidas,
         catalogo=True, letra=letra, catalogo_comidas=comidas,
         catalogo_bebidas=bebidas
@@ -568,6 +565,7 @@ def guardar_api(tipo, id_api):
         ingredientes=datos['ingredientes'],
         preparacion=datos['preparacion'],
         tiempo=datos['tiempo'],
+        tiempo_minutos=a_minutos(datos['tiempo']),
         dificultad=datos['dificultad'],
         imagen=datos['imagen'] or None,
         categoria_id=categoria.id,

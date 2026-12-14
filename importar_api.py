@@ -12,8 +12,9 @@ import urllib.parse
 
 from app import app
 from models import db, Receta, Categoria
+from tiempos import a_minutos
 from api_recetas import (
-    ErrorAPI, MAPA_CATEGORIAS, TIPOS, URL_COMIDAS, URL_BEBIDAS,
+    ErrorAPI, MAPA_CATEGORIAS, URL_COMIDAS, URL_BEBIDAS,
     convertir_comida, convertir_bebida, normalizar, pedir_json,
 )
 
@@ -95,6 +96,7 @@ def guardar(recetas):
                 ingredientes=datos["ingredientes"],
                 preparacion=datos["preparacion"],
                 tiempo=datos["tiempo"],
+                tiempo_minutos=a_minutos(datos["tiempo"]),
                 dificultad=datos["dificultad"],
                 imagen=datos["imagen"] or None,
                 categoria_id=categoria.id,

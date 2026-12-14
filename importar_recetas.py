@@ -3,6 +3,7 @@ from pathlib import Path
 
 from app import app
 from models import db, Receta, Categoria
+from tiempos import a_minutos
 
 
 RUTA_JSON = Path(__file__).parent / "data" / "recetas.json"
@@ -81,6 +82,7 @@ def importar_recetas():
                     ingredientes=datos["ingredientes"].strip(),
                     preparacion=datos["preparacion"].strip(),
                     tiempo=str(datos["tiempo"]).strip(),
+                    tiempo_minutos=a_minutos(datos["tiempo"]),
                     dificultad=datos["dificultad"].strip(),
                     imagen=imagen or None,
                     categoria_id=categoria.id

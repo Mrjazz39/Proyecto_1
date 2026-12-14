@@ -48,6 +48,7 @@ class Receta(db.Model):
     ingredientes = db.Column(db.Text, nullable=False)
     preparacion = db.Column(db.Text, nullable=False)
     tiempo = db.Column(db.String(50), nullable=False)
+    tiempo_minutos = db.Column(db.Integer, nullable=True)
     dificultad = db.Column(db.String(30), nullable=False)
     imagen = db.Column(db.String(500), nullable=True)
 

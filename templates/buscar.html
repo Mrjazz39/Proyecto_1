@@ -2,33 +2,6 @@
 
 {% block titulo %}Recetas y bebidas{% endblock %}
 
-{# ---------- Tarjeta de una receta que ya tengo guardada ---------- #}
-{% macro tarjeta_local(receta) %}
-<div class="tarjeta-receta">
-    <div class="card-imagen">
-        <img
-            src="{% if receta.imagen and 'loremflickr' not in receta.imagen %}{{ receta.imagen }}{% else %}{{ url_for('static', filename='img/comida.jpg') }}{% endif %}"
-            alt="{{ receta.nombre }}"
-            loading="lazy"
-        >
-    </div>
-    <div class="card-contenido">
-        <span class="badge-categoria">{{ receta.categoria.nombre }}</span>
-        <h3>{{ receta.nombre }}</h3>
-        <p class="descripcion-corta">
-            {{ receta.descripcion[:80] }}{% if receta.descripcion|length > 80 %}...{% endif %}
-        </p>
-        <div class="info-receta">
-            <span class="dato-receta">{{ receta.tiempo }}</span>
-            <span class="dato-receta">{{ receta.dificultad }}</span>
-        </div>
-        <div class="acciones-tarjeta acciones-api">
-            <a href="{{ url_for('detalle', id=receta.id) }}" class="boton boton-secundario">Ver</a>
-        </div>
-    </div>
-</div>
-{% endmacro %}
-
 {# ---------- Tarjeta de una receta que viene de la API ---------- #}
 {% macro tarjeta_api(r) %}
 <div class="tarjeta-receta">
@@ -134,7 +107,7 @@
 {# ---------------- RESULTADOS DE LA BÚSQUEDA ---------------- #}
 {% if q %}
 
-    {% if locales or comidas or bebidas %}
+    {% if comidas or bebidas %}
 
         {% if sugerencias %}
             <div class="sugerencia-busqueda" role="status">
@@ -147,13 +120,6 @@
         {% endif %}
 
         <h3 class="seccion-titulo">{% if sugerencias and not hay_coincidencia_frase %}Opciones relacionadas con «{{ q }}»{% else %}Resultados para «{{ q }}»{% endif %}</h3>
-
-        {% if locales %}
-            <h4 class="subseccion-titulo">En mis recetas</h4>
-            <div class="grid-recetas">
-                {% for receta in locales %}{{ tarjeta_local(receta) }}{% endfor %}
-            </div>
-        {% endif %}
 
         {% if comidas %}
             <h4 class="subseccion-titulo">Recetas</h4>
